@@ -784,6 +784,40 @@ startClozeQuiz({
 CSS 的 `none` —— 畫面整片空白，而且**測試如果只檢查 `style.display` 會驗不出來**
 （行內屬性是 `''`，確實不等於 `'none'`）。要用 `getComputedStyle()`。
 
+## 英文朗讀（`speech.js` ＋ `tools/tts/build_audio.py`）
+
+全站二十幾頁都用 `speechSynthesis` 唸英文，各頁各自挑聲音（大多沒挑）—— iPad 上會落到
+最陽春的 Samantha 精簡版，課文頁還預設挑男聲。`speech.js` 不改那些頁面，而是包住
+`SpeechSynthesis.prototype.speak`，所以**每一頁自動生效**（`menu.js` 會帶進來，v3 自己載）：
+
+1. **有預先產生的音檔就播音檔**：`audio/clips.json` 查得到這句話 → 播 `audio/clips/*.mp3`。
+   頁面的 `onstart` / `onend` 照樣觸發，`speechSynthesis.cancel()` 也會停掉音檔。
+2. **沒有就用裝置上最好的美式女聲**：Ava / Zoe（高品質）→ Edge 的自然語音（Ava、Jenny、Aria）→
+   增強版 → Google US English → Samantha。男聲和 macOS 的搞笑聲音（Zarvox、Bells…）不挑。
+   挑法的規則固定在 `tests/run.js`「英文朗讀 speech.js」那幾條。
+3. 只動英文；`lang` 是中文的（或沒設 lang 但句子有中文字）照舊。
+
+爸媽可以在 ☰ 選單最上面的「🔊 英文朗讀」換聲音、試聽；聲音不夠好時那裡會告訴他們
+iPad 要去哪裡下載 Ava（高品質）。
+
+### 預先產生音檔（Google Cloud Text-to-Speech，Chirp 3 HD）
+
+```bash
+python3 tools/tts/build_audio.py --list            # 會唸哪些句子和字（不呼叫 API）
+python3 tools/tts/build_audio.py --sample OUTDIR   # 幾個候選女聲各唸同一段，給爸媽挑
+python3 tools/tts/build_audio.py                   # 產生缺的音檔、更新 audio/clips.json
+```
+
+- 會唸的內容：`tools/lessons/*.py` 的句子、單字、挑戰題，加上媽媽做的兩課裡的句子和單字。
+  新增一課之後再跑一次就好，句子沒變的不會重做（檔名是正規化句子的 SHA-1）。
+- 聲音和速度在檔案最上面的 `VOICE` / `RATE`；換了會整批重做。
+- 金鑰**不要**寫進檔案：雲端環境用 Network secrets（`texttospeech.googleapis.com`、
+  header `x-goog-api-key`），自己的電腦用 `GOOGLE_TTS_API_KEY` 環境變數。
+- ⚠️ 正規化規則（小寫、統一引號和省略號、空白）`speech.js` 的 `norm()` 和
+  `build_audio.py` 的 `norm()` 必須一模一樣，不然查不到音檔，會默默退回內建語音。
+- 音檔不預先快取：聽過的才由 Service Worker 存起來。`<audio>` 用 Range 分段抓，
+  回來是 206，`cache.put()` 存不了，所以 `sw.js` 對帶 `Range` 的 request 直接放行。
+
 ## 課文教學（`lesson_hub.html` / `lesson_*.html`）
 
 逐句帶讀的課文學習單（不是測驗）：故事快覽 → 逐句精讀（🔊、中文＋注音可開關、

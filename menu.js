@@ -82,6 +82,11 @@ function buildMenuMarkup() {
   const foot = `<div class="dm-ver">
       <span>版本 ${ver}</span>
       <button id="dm-refresh" type="button">強制更新</button>
+    </div>
+    <div class="dm-voice">
+      <label for="dm-vsel">🔊 英文朗讀</label>
+      <div class="dm-vrow"><select id="dm-vsel"></select><button id="dm-vtest" type="button">試聽</button></div>
+      <small id="dm-vhint"></small>
     </div>`;
 
   return `<button class="dm-btn" id="dm-btn" aria-label="選單" aria-expanded="false">☰</button>
@@ -148,6 +153,13 @@ function injectMenuStyles() {
 .dm-ver button{border:1.5px solid #e3dff0;background:#fff;color:#7b1fa2;border-radius:99px;
   padding:5px 11px;font-size:.7rem;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
 .dm-ver button:active{background:#f6f1fb}
+.dm-voice{border-bottom:1px solid #f0eef8;margin-bottom:4px;padding:4px 8px 10px;font-size:.72rem;color:#5c5873}
+.dm-voice label{font-weight:700;display:block;margin-bottom:4px}
+.dm-vrow{display:flex;gap:6px}
+.dm-vrow select{flex:1;min-width:0;font-size:.72rem;padding:4px 6px;border:1.5px solid #e3dff0;border-radius:10px;background:#fff;font-family:inherit}
+.dm-vrow button{border:1.5px solid #e3dff0;background:#fff;color:#7b1fa2;border-radius:99px;padding:4px 10px;font-size:.7rem;font-weight:700;cursor:pointer;font-family:inherit}
+.dm-voice small{display:block;margin-top:5px;color:#8b88a0;line-height:1.45}
+.dm-voice small:empty{display:none}
 .dm-stale span{color:#d6336c;font-weight:700}
 .dm-stale span::before{content:"有新版本　"}
 .dm-stale button{border-color:#f06595;background:#ffe8ef;color:#c2255c}
@@ -284,9 +296,57 @@ function initMenu() {
   const refresh = document.getElementById("dm-refresh");
   if (refresh) refresh.addEventListener("click", () => window.daisyForceRefresh(refresh));
 
+  initVoicePicker();
   checkForUpdate();
   back.addEventListener("click", () => setOpen(false));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+}
+
+// ── 英文朗讀的聲音 ──────────────────────────────────────────
+// speech.js 會自動挑這台裝置上最好的美式女聲；這裡讓爸媽想換的時候可以換，
+// 並在聲音不夠好的時候，告訴他們去哪裡下載高品質的聲音。
+function initVoicePicker() {
+  const sel = document.getElementById("dm-vsel");
+  const test = document.getElementById("dm-vtest");
+  const hint = document.getElementById("dm-vhint");
+  if (!sel) return;
+  const S = () => window.daisySpeech;
+  const fill = () => {
+    const sp = S();
+    if (!sp || !sp.available) { sel.innerHTML = "<option>這個瀏覽器不能朗讀</option>"; sel.disabled = true; return; }
+    let pref = "";
+    try { pref = localStorage.getItem("daisy_en_voice") || ""; } catch (e) { }
+    const names = sp.choices();
+    sel.innerHTML = `<option value="">自動（${sp.current() || "預設"}）</option>`
+      + names.map((n) => `<option value="${n.replace(/"/g, "&quot;")}">${n}</option>`).join("");
+    sel.value = names.indexOf(pref) >= 0 ? pref : "";
+    const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const clips = sp.clipCount();
+    hint.textContent = (clips ? `課文有 ${clips} 句用錄好的老師聲音。` : "")
+      + (sp.isGood() ? "" : ios
+        ? "想要更自然的聲音：設定 → 輔助使用 → 朗讀內容 → 聲音 → 英文 → 下載 Ava（高品質），再回來選它。"
+        : "這台裝置的內建聲音比較普通；用 Edge 或 Chrome 打開會有比較自然的女聲。");
+  };
+  fill();
+  if (window.speechSynthesis && speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", fill);
+  setTimeout(fill, 1500);                      // 音檔對照表和聲音清單都是非同步來的
+  sel.addEventListener("change", () => { S() && S().setVoice(sel.value); fill(); });
+  test.addEventListener("click", () => {
+    if (!window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance("Hi Daisy! Let's read the story together.");
+    u.lang = "en-US"; u.rate = 0.9;
+    speechSynthesis.speak(u);
+  });
+}
+
+// 每一頁都要用到朗讀，跟 audio.js 一樣由 menu.js 帶進來
+function loadSpeechJs() {
+  if (window.daisySpeech) return;
+  if (document.querySelector('script[src$="speech.js"]')) return;
+  const s = document.createElement("script");
+  s.src = "./speech.js";
+  document.head.appendChild(s);
 }
 
 // ── 音效 ────────────────────────────────────────────────────
@@ -320,6 +380,7 @@ if (typeof window !== "undefined" && typeof window.snd !== "function") {
 }
 
 if (typeof document !== "undefined") {
+  loadSpeechJs();
   loadAudioJs();
   document.readyState === "loading"
     ? document.addEventListener("DOMContentLoaded", initMenu)
