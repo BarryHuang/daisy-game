@@ -50,13 +50,19 @@ def build(name, show_zy=False):
         t, b, kb, kt, mz, diff, tip, wk = w
         return dict(id=wid, t=t, b=b, kb=kb, kt=kt, zh=mz, z=zy(mz), diff=diff, tip=tip, fet=wk, s=n, sec=sec)
 
+    # 句子掛的單字可以寫成 'move=moving'：卡片是 move，這一句標的是 moving。
+    # 沒寫 = 的就標單字卡的課本寫法（W 的第一欄）。
     sentences, words = [], {}
     for i, (en, zh, ids) in enumerate(L.S, 1):
-        sentences.append(dict(n=i, en=en, zh=zh, z=zy(zh), w=ids, sec=sect_of(i)))
-        for wid in ids:
-            assert L.W[wid][0] in en, (wid, L.W[wid][0], en)
+        wids, forms = [], []
+        for item in ids:
+            wid, _, form = item.partition('=')
+            form = form or L.W[wid][0]
+            assert form in en, (wid, form, en)
+            wids.append(wid); forms.append(form)
             if wid not in words:
                 words[wid] = card(wid, L.W[wid], i, sect_of(i))
+        sentences.append(dict(n=i, en=en, zh=zh, z=zy(zh), w=wids, f=forms, sec=sect_of(i)))
     unused = set(L.W) - set(words)
     assert not unused, '這些單字卡沒有掛在任何句子上：%s' % unused
     for wid, w in getattr(L, 'EXTRA', {}).items():

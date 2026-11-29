@@ -828,14 +828,14 @@ KK 音標給媽媽，中文＋注音給她。
 |---|---|---|
 | `lesson_big_swim.html` | The Big Swim（CET Wk 14–17） | `tools/lessons/build.py bigswim` |
 | `lesson_arnold_apple_tree.html` | The Seasons of Arnold's Apple Tree（FET Wk 13–14） | `tools/lessons/build.py arnold` |
-| `lesson_stars_planets.html` | Stars, Planets, and Their Patterns（myON） | 媽媽做的單檔 HTML，原檔照放，只改 `<title>`、掛上全站選單 |
+| `lesson_stars_planets.html` | Stars, Planets, and Their Patterns（myON） | `tools/lessons/build.py stars`（內容來自媽媽做的單檔 HTML：句子、翻譯、單字、KK、小技巧） |
 | `lesson_dancing_around.html` | Dancing Around（CET Wk 10–13） | 媽媽做的，打包好的 React 原檔照放 |
 | `lesson_home_prairie.html` | A Home on the Prairie（FET Wk 10–12） | 同上 |
 
 ### 新增一課
 
 1. 照 `tools/lessons/bigswim.py` 寫一個 `<name>.py`：`META`（標題、週次、挑戰的分類…）、
-   `SECTIONS`（故事快覽的幾站）、`S`（句子、中文、這句掛哪些單字卡）、`W`（單字卡：
+   `SECTIONS`（故事快覽的幾站）、`S`（句子、中文、這句掛哪些單字卡；同一張卡在這句是別的寫法就寫 `'move=moving'`）、`W`（單字卡：
    課本寫法、原形、KK、中文、差異、技巧、是哪一週的單字）、`GRAMMAR`、`EVENTS`（挑戰題）。
 2. `python3 tools/lessons/build.py <name> --zy` —— `--zy` 會把所有注音印出來，**一定要掃一遍**。
    pypinyin 會讀錯破音字（「長出來」ㄔㄤˊ、「用力地」ㄉㄧˋ、「都會」ㄉㄨ），

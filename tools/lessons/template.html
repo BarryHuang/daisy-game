@@ -175,7 +175,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:40px}
   <div class="legend">
     🟠 <span class="hl">橘色底</span>：新單字，點開看卡片<br>
     🟠 <span class="hl seen">橘色字白底</span>：前面已經出現過的單字，點了一樣看得到卡片<br>
-    ⭐ 右上角有星星：{{WEEKS}} 的單字
+    <span id="starLegend">⭐ 右上角有星星：{{WEEKS}} 的單字</span>
   </div>
   <div id="sents"></div>
   </section>
@@ -254,8 +254,8 @@ const DATA = /*__DATA__*/null;
     // 依課本寫法在句子裡標出單字；同一個字第一次出現是橘底，之後是橘字
     let html = esc(s.en);
     const marks = [];
-    s.w.forEach((id) => {
-      const w = WORD[id]; const t = esc(w.t);
+    s.w.forEach((id, k) => {
+      const w = WORD[id]; const t = esc((s.f && s.f[k]) || w.t);
       const i = html.indexOf(t);
       if (i < 0) return;
       const cls = 'hl' + (seen.has(id) ? ' seen' : '') + (w.fet ? ' fet' : '');
@@ -281,7 +281,7 @@ const DATA = /*__DATA__*/null;
         + '<div><div class="num">' + s.n + '</div><button class="say" data-say="' + s.n + '" aria-label="唸這一句">🔊</button></div>'
         + '<div><div class="en-line en">' + markSentence(s, seen) + '</div>'
         + '<div class="zh-line">' + zyHtml(s.zh, s.z) + '</div>'
-        + (s.w.length ? '<div class="chips">' + s.w.map((id) => '<span class="chip">' + esc(WORD[id].t) + '</span>').join('') + '</div>' : '')
+        + (s.w.length ? '<div class="chips">' + s.w.map((id, k) => '<span class="chip">' + esc((s.f && s.f[k]) || WORD[id].t) + '</span>').join('') + '</div>' : '')
         + (fet.length ? '<div class="fetbar">⭐ ' + M.tag + ' 單字：' + fet.map(esc).join('、') + '</div>' : '')
         + '</div></div>';
     });
@@ -357,7 +357,9 @@ const DATA = /*__DATA__*/null;
 
   // ── 單字探險 ──
   let filter = 'all';
-  const FILTERS = [['all', '全部']].concat(DATA.sections.map((s) => [s.id, s.emoji + ' ' + s.id]), [['fet', '⭐ ' + M.tag], ['todo', '還沒會']]);
+  const FILTERS = [['all', '全部']].concat(DATA.sections.map((s) => [s.id, s.emoji + ' ' + s.id]), (DATA.words.some((w) => w.fet) ? [['fet', '⭐ ' + M.tag]] : []), [['todo', '還沒會']]);
+  // 沒有週次單字的課（例如 myON 文章）就不顯示 ⭐ 的說明
+  if (!DATA.words.some((w) => w.fet)) { const l = document.getElementById('starLegend'); if (l) { l.previousElementSibling && l.previousElementSibling.tagName === 'BR' && l.previousElementSibling.remove(); l.remove(); } }
   function renderWords() {
     const list = DATA.words.filter((w) => filter === 'all' || w.sec === filter || (filter === 'fet' && w.fet) || (filter === 'todo' && !learned.has(w.id)));
     $('#filters').innerHTML = FILTERS.map((f) => {

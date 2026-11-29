@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daisy-20261129-1104';
+const CACHE_NAME = 'daisy-20261129-1200';
 
 const LOCAL_ASSETS = [
   './',
