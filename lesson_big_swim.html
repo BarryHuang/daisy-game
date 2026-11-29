@@ -154,9 +154,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:40px}
   </div></div>
 
   <details class="voice" id="voice">
-    <summary>🎧 語音設定（選男聲更好聽）▶ <small>David / Mark / Alex 是溫柔男聲</small></summary>
+    <summary>🎧 語音設定 ▶ <small>聲音統一在左上角 ☰ 選單裡選</small></summary>
     <div class="body">
-      <label>聲音<select id="voiceSel"></select></label>
+      <div id="voiceNow" style="color:var(--muted)"></div>
       <label>速度：<span id="rateVal"></span><input type="range" id="rate" min="0.5" max="1.2" step="0.05"></label>
       <button class="tog" id="voiceTest">🔊 試聽："Can I please have another bowl of sugar cereal, Nana?" asked Olivia.</button>
     </div>
@@ -220,30 +220,25 @@ const DATA = {"meta": {"key": "bigswim", "tag": "CET"}, "sections": [{"id": "A",
 
   // ── 語音 ──
   const synth = window.speechSynthesis;
-  let voices = [];
   let rate = store.get('rate', 0.8);
-  function loadVoices() {
-    if (!synth) return;
-    voices = synth.getVoices().filter((v) => /^en/i.test(v.lang));
-    const pref = store.get('voice', '');
-    const sel = $('#voiceSel');
-    sel.innerHTML = voices.map((v) => '<option value="' + esc(v.name) + '">' + esc(v.name + ' (' + v.lang + ')') + '</option>').join('')
-      || '<option>（這台裝置沒有英文語音）</option>';
-    const guess = voices.find((v) => v.name === pref) || voices.find((v) => /David|Mark|Alex|Daniel/.test(v.name)) || voices.find((v) => /en-US/i.test(v.lang));
-    if (guess) sel.value = guess.name;
+  // 聲音由全站的 speech.js 決定：有錄好的音檔就播音檔，沒有就用這台裝置最好的美式女聲。
+  // 這裡只管速度。
+  function showVoice() {
+    const sp = window.daisySpeech;
+    $('#voiceNow').textContent = !sp ? '' : (sp.hasClip(DATA.sentences[0].en)
+      ? '🎙️ 課文句子用錄好的老師聲音' : '目前的聲音：' + (sp.current() || '裝置預設'));
   }
   function say(text, onend) {
     if (!synth) return;
     synth.cancel();
     const u = new SpeechSynthesisUtterance(text.replace(/\s*\.\s*\.\s*\./g, '…'));
-    const v = voices.find((x) => x.name === $('#voiceSel').value);
-    if (v) u.voice = v; else u.lang = 'en-US';
+    u.lang = 'en-US';
     u.rate = rate;
     if (onend) u.onend = u.onerror = onend;
     synth.speak(u);
   }
-  if (synth) { loadVoices(); synth.onvoiceschanged = loadVoices; }
-  $('#voiceSel').onchange = (e) => store.set('voice', e.target.value);
+  setTimeout(showVoice, 1200);
+  $('#voice').addEventListener('toggle', showVoice);
   $('#rate').value = rate; $('#rateVal').textContent = rate + 'x';
   $('#rate').oninput = (e) => { rate = +e.target.value; $('#rateVal').textContent = rate + 'x'; store.set('rate', rate); };
   $('#voiceTest').onclick = () => say(DATA.sentences[0].en);

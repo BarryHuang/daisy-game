@@ -290,6 +290,41 @@ describe("記憶模型：跨裝置合併", () => {
 });
 
 // ════════════════════════════════════════════════════════════════════
+describe("英文朗讀 speech.js：挑聲音", () => {
+  // 在假的瀏覽器裡載入 speech.js，給它一份聲音清單，看它挑誰。
+  // 真的瀏覽器測不了（無頭瀏覽器沒有內建語音），所以挑聲音的規則在這裡固定下來。
+  const vm = require("vm");
+  const src = fs.readFileSync(path.join(ROOT, "speech.js"), "utf8");
+  const pick = (list, pref) => {
+    const store = pref ? { daisy_en_voice: pref } : {};
+    class SpeechSynthesis { speak() {} cancel() {} getVoices() { return list.map(([name, lang]) => ({ name, lang })); } }
+    const synth = new SpeechSynthesis();
+    const win = { speechSynthesis: synth, SpeechSynthesis,
+      localStorage: { getItem: (k) => store[k] || null, setItem() {}, removeItem() {} } };
+    win.window = win;
+    vm.runInNewContext(src, Object.assign(win, { document: { currentScript: null }, fetch: () => Promise.reject(new Error("offline")) }));
+    return win.daisySpeech.current();
+  };
+  it("iPad：有 Ava（高品質）就挑它，不挑男聲、不挑搞笑聲音", () => {
+    assert.strictEqual(pick([["Alex", "en-US"], ["Samantha", "en-US"], ["Ava (Premium)", "en-US"], ["Zarvox", "en-US"], ["Daniel", "en-GB"]]), "Ava (Premium)");
+  });
+  it("iPad 沒下載高品質聲音：挑 Samantha，不挑 Alex / Fred", () => {
+    assert.strictEqual(pick([["Alex", "en-US"], ["Fred", "en-US"], ["Samantha", "en-US"], ["Mei-Jia", "zh-TW"]]), "Samantha");
+  });
+  it("Edge：挑線上的自然女聲", () => {
+    assert.strictEqual(pick([["Microsoft David - English (United States)", "en-US"], ["Microsoft Zira - English (United States)", "en-US"],
+      ["Microsoft Guy Online (Natural) - English (United States)", "en-US"], ["Microsoft Ava Online (Natural) - English (United States)", "en-US"]]),
+      "Microsoft Ava Online (Natural) - English (United States)");
+  });
+  it("Chrome 桌機：挑 Google US English，不挑 UK Male", () => {
+    assert.strictEqual(pick([["Google UK English Male", "en-GB"], ["Google US English", "en-US"], ["Microsoft David", "en-US"]]), "Google US English");
+  });
+  it("爸媽在選單裡指定的聲音優先", () => {
+    assert.strictEqual(pick([["Ava (Premium)", "en-US"], ["Samantha", "en-US"]], "Samantha"), "Samantha");
+  });
+});
+
+// ════════════════════════════════════════════════════════════════════
 describe("v1 相容性", () => {
   it("getWeakWords 回傳的形狀不變（v1 的遊戲靠它）", () => {
     fresh(); setDay(20261019);

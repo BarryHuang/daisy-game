@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daisy-20261129-0906';
+const CACHE_NAME = 'daisy-20261129-1104';
 
 const LOCAL_ASSETS = [
   './',
@@ -8,10 +8,12 @@ const LOCAL_ASSETS = [
   './daisy_dictionary.html',
   './story_hub.html',
   './lesson_hub.html',
+  './speech.js',
   './lesson_dancing_around.html',
   './lesson_home_prairie.html',
   './lesson_arnold_apple_tree.html',
   './lesson_big_swim.html',
+  './lesson_stars_planets.html',
   './manifest.json',
   './style.css',
   './words.js',
@@ -200,6 +202,9 @@ self.addEventListener('activate', (event) => {
 // Stale-while-revalidate：先回快取讓畫面秒開，背景抓新版蓋掉，下次開就是新的
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  // 音檔是 <audio> 用 Range 分段抓的，回來的是 206 部分內容 —— cache.put() 存不了 206，
+  // 會讓整個 respondWith 失敗、音檔播不出來。交給瀏覽器自己處理（它有自己的 HTTP 快取）。
+  if (event.request.headers.has('range')) return;
 
   // 帶查詢字串的一律直接走網路，也不進快取。
   // 目前是選單那支 version.js?ts=… 在用它核對有沒有新版：那本來就是要問網路的，
