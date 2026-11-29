@@ -41,6 +41,7 @@ SAMPLE_TEXT = ("Hi Daisy! Let's read the story together. "
                "Arnold watches the small buds grow on his apple tree.")
 
 LESSON_PAGES = ['lesson_dancing_around.html', 'lesson_home_prairie.html']   # 媽媽做的打包檔
+MYON_PAGES = ['lesson_stars_planets.html']                                 # 媽媽做的 myON 單檔頁
 EXTRA_TEXTS = ["Hi Daisy! Let's read the story together.",                  # 選單的「試聽」
                "Welcome to the prairie! Let's explore together."]           # Prairie 頁的「試聽」
 
@@ -76,6 +77,12 @@ def collect():
         # 句子是 {n:1,en:"…"}（Dancing Around）或 {id:1,en:"…"}（Prairie）；單字卡唸 base，也可能唸課本寫法
         for m in re.finditer(r'\{(?:n|id):\d+,en:"((?:[^"\\]|\\.)*)"', s): out.append((js_unescape(m.group(1)), page))
         for m in re.finditer(r'(?:base|storyForm):"((?:[^"\\]|\\.)*)"', s): out.append((js_unescape(m.group(1)), page))
+    # 媽媽做的 myON 單檔頁：sentsData = [[0, "英文", "中文", …]]、vocabData = [["原形", "課本形", "[KK]", …]]
+    for page in MYON_PAGES:
+        s = open(os.path.join(ROOT, page), encoding='utf-8').read()
+        for m in re.finditer(r'\[\d+, "((?:[^"\\]|\\.)*)", "', s): out.append((js_unescape(m.group(1)), page))
+        for m in re.finditer(r'\["((?:[^"\\]|\\.)*)", "((?:[^"\\]|\\.)*)", "\[', s):
+            out.append((js_unescape(m.group(1)), page)); out.append((js_unescape(m.group(2)), page))
     for t in EXTRA_TEXTS: out.append((t, 'menu'))
     seen, uniq = set(), []
     for t, src in out:

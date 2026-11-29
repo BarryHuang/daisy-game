@@ -828,6 +828,7 @@ KK 音標給媽媽，中文＋注音給她。
 |---|---|---|
 | `lesson_big_swim.html` | The Big Swim（CET Wk 14–17） | `tools/lessons/build.py bigswim` |
 | `lesson_arnold_apple_tree.html` | The Seasons of Arnold's Apple Tree（FET Wk 13–14） | `tools/lessons/build.py arnold` |
+| `lesson_stars_planets.html` | Stars, Planets, and Their Patterns（myON） | 媽媽做的單檔 HTML，原檔照放，只改 `<title>`、掛上全站選單 |
 | `lesson_dancing_around.html` | Dancing Around（CET Wk 10–13） | 媽媽做的，打包好的 React 原檔照放 |
 | `lesson_home_prairie.html` | A Home on the Prairie（FET Wk 10–12） | 同上 |
 
