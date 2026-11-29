@@ -792,15 +792,25 @@ KK 音標給媽媽，中文＋注音給她。
 
 | 頁面 | 課文 | 怎麼來的 |
 |---|---|---|
+| `lesson_big_swim.html` | The Big Swim（CET Wk 14–17） | `tools/lessons/build.py bigswim` |
+| `lesson_arnold_apple_tree.html` | The Seasons of Arnold's Apple Tree（FET Wk 13–14） | `tools/lessons/build.py arnold` |
 | `lesson_dancing_around.html` | Dancing Around（CET Wk 10–13） | 媽媽做的，打包好的 React 原檔照放 |
 | `lesson_home_prairie.html` | A Home on the Prairie（FET Wk 10–12） | 同上 |
-| `lesson_arnold_apple_tree.html` | The Seasons of Arnold's Apple Tree（FET Wk 13–14） | 照上面那份的版面手寫，由 `tools/lesson_arnold/build.py` 產生 |
 
-Arnold 那份的內容全在 `tools/lesson_arnold/data.py`（37 句、譯文、72 張單字卡、
-文法、季節挑戰），版面在 `template.html`。改完跑
-`python3 tools/lesson_arnold/build.py --zy` 重建，`--zy` 會把所有注音印出來給人工校對
-—— pypinyin 讀「長出來」會讀成 ㄔㄤˊ，這種破音字要加到 `build.py` 的 `FIX`。
-FET Wk 13 的 slowly 課文沒有出現，單字卡放在單字探險最後並註明。
+### 新增一課
+
+1. 照 `tools/lessons/bigswim.py` 寫一個 `<name>.py`：`META`（標題、週次、挑戰的分類…）、
+   `SECTIONS`（故事快覽的幾站）、`S`（句子、中文、這句掛哪些單字卡）、`W`（單字卡：
+   課本寫法、原形、KK、中文、差異、技巧、是哪一週的單字）、`GRAMMAR`、`EVENTS`（挑戰題）。
+2. `python3 tools/lessons/build.py <name> --zy` —— `--zy` 會把所有注音印出來，**一定要掃一遍**。
+   pypinyin 會讀錯破音字（「長出來」ㄔㄤˊ、「用力地」ㄉㄧˋ、「都會」ㄉㄨ），
+   在 `META['fix']` 逐字指定讀音。
+3. `lesson_hub.html` 加一張卡片、`sw.js` 加進離線清單、`python3 tools/stamp_version.py`。
+
+版面在 `tools/lessons/template.html`，所有課共用；改了版面要把每一課都重建一次
+（`build.py arnold bigswim`）。`META['key']` 是 localStorage 前綴（我會了、語音設定），
+課出去之後不要改，改了她勾過的紀錄會不見。
+課文裡沒出現、但單字表上有的字放 `EXTRA`（例如 Arnold 那課的 slowly）。
 
 ## CET 課文練習（`daisy_cet_read*` / `daisy_cet_cloze` / `daisy_cet_dictation`）
 

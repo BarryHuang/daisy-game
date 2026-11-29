@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>🍎 The Seasons of Arnold's Apple Tree</title>
+<title>{{EMOJI}} {{TITLE}}</title>
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <!--
-  The Seasons of Arnold's Apple Tree（Gail Gibbons，myView 2.1 p.299–321，FET Wk 13–14）學習單。
+  {{TITLE}}（{{SOURCE}}）學習單。
   版面照 lesson_home_prairie.html（媽媽做的那份）：故事快覽 → 逐句精讀 → 文法小偵探 →
   單字探險 → 挑戰。差別是這份是手寫的單檔 HTML，不是打包過的 React，資料在最下面的 DATA。
-  這個檔由 tools/lesson_arnold/build.py 產生（資料在 data.py，注音用 tools/zhuyin_build.py），
+  這個檔由 tools/lessons/build.py {{NAME}} 產生（資料在 tools/lessons/{{NAME}}.py，注音用 tools/zhuyin_build.py），
   要改內容就改資料再重建，不要直接改這個檔。
 -->
 <style>
@@ -125,7 +125,7 @@ body.no-zy .zy-rail{display:none}
 .chal{background:#fff;border:1px solid var(--line);border-radius:26px;padding:18px;text-align:center}
 .chal .ev{font-size:46px;margin:6px 0}
 .chal .q{font-size:19px;font-weight:700;line-height:1.5;min-height:58px}
-.seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.seasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px;margin-top:14px}
 .seasons button{border:0;border-radius:16px;padding:12px 4px;font-weight:800;font-size:14px;color:#fff}
 .seasons button .s{display:block;font-size:22px}
 .chal .fb{min-height:26px;margin-top:10px;font-weight:700}
@@ -142,15 +142,15 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:40px}
 </head>
 <body>
 <div class="top" id="top">
-  <h1>🍎 The Seasons of Arnold's Apple Tree — 阿諾的蘋果樹四季</h1>
-  <span class="sub">37 句課文學習單，附 KK 音標（給媽媽）、中文＋注音（給女兒）・FET Wk 13–14・蘋果樹四季風</span>
+  <h1>{{EMOJI}} {{TITLE}} — {{ZH_TITLE}}</h1>
+  <span class="sub">{{N}} 句課文學習單，附 KK 音標（給媽媽）、中文＋注音（給女兒）・{{WEEKS}}・{{STYLE}}</span>
 </div>
 
 <div class="wrap">
   <div class="tip"><div class="ic">💡</div><div>
     <b>給媽媽的小提醒：</b>每張單字卡都會標 <span class="tag base">原形</span> 和 <span class="tag book">課本寫法</span>，例如
-    <b>leaves</b> 是 <b>leaf</b> 的複數、<b>watches</b> 是 <b>watch</b> 加 es。KK 音標幫媽媽唸對，中文＋注音幫女兒秒懂。
-    有 ⭐ 的是 <span class="tag fet">FET Wk 13・14 拼字單字</span>，這兩週的二十個字都在這一課裡（只有 slowly 課文沒有出現，放在單字探險最後）。
+    {{TIP_EXAMPLE}}。KK 音標幫媽媽唸對，中文＋注音幫女兒秒懂。
+    有 ⭐ 的是 <span class="tag fet">{{WEEKS}} 的單字</span>，{{TIP_LIST}}
   </div></div>
 
   <details class="voice" id="voice">
@@ -158,24 +158,24 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:40px}
     <div class="body">
       <label>聲音<select id="voiceSel"></select></label>
       <label>速度：<span id="rateVal"></span><input type="range" id="rate" min="0.5" max="1.2" step="0.05"></label>
-      <button class="tog" id="voiceTest">🔊 試聽：Arnold climbs up high into the branches of the apple tree.</button>
+      <button class="tog" id="voiceTest">🔊 試聽：{{FIRST}}</button>
     </div>
   </details>
 
   <h2>📖 故事快覽 Story Map</h2>
   <div class="map" id="map"></div>
-  <div class="cycle">🌸 春 → ☀️ 夏 → 🍎 秋 → ⛄ 冬 → 🌸 又是春天！蘋果樹陪阿諾過完一整年</div>
+  <div class="cycle">{{CYCLE}}</div>
 
   <section id="read">
   <div class="bar" id="bar">
-    <h2>✨ 逐句精讀 <span class="en" style="font-size:15px;color:var(--muted)">37 句</span></h2>
+    <h2>✨ 逐句精讀 <span class="en" style="font-size:15px;color:var(--muted)">{{N}} 句</span></h2>
     <button class="tog on" id="tZh">👁️ 中文 開</button>
     <button class="tog on" id="tZy">ㄅ 注音 開</button>
   </div>
   <div class="legend">
     🟠 <span class="hl">橘色底</span>：新單字，點開看卡片<br>
     🟠 <span class="hl seen">橘色字白底</span>：前面已經出現過的單字，點了一樣看得到卡片<br>
-    ⭐ 右上角有星星：FET Wk 13・14 的拼字單字
+    ⭐ 右上角有星星：{{WEEKS}} 的單字
   </div>
   <div id="sents"></div>
   </section>
@@ -188,15 +188,13 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:40px}
   <div class="stat"><span id="learnedStat"></span><span>點卡片看詳細・點 ☐ 我會了 打勾</span></div>
   <div class="wgrid" id="wgrid"></div>
 
-  <h2>🏆 四季挑戰 Seasons Challenge</h2>
+  <h2>🏆 {{CHAL_TITLE}}</h2>
   <div class="chal" id="chal"></div>
   <div class="extra">
-    <div><b>🗣️ 唸給媽媽聽</b>挑一個季節，把那一段的句子唸給媽媽聽。卡住的字點橘色字聽發音。</div>
-    <div><b>✍️ 拼拼看 ⭐</b>媽媽唸 FET 單字（swing、shelter、armful…），妳拼出來，再點卡片對答案。</div>
-    <div><b>🎨 我的樹</b>如果妳也有一棵樹，春夏秋冬妳會和它一起做什麼？用英文說一句：In spring, I ___.</div>
+{{EXTRA}}
   </div>
 
-  <footer>🍎 The Seasons of Arnold's Apple Tree 學習單・蘋果樹四季風・37 句・<span id="fcount"></span>・媽媽的 KK ＋ 女兒的注音</footer>
+  <footer>{{EMOJI}} {{TITLE}} 學習單・{{STYLE}}・{{N}} 句・<span id="fcount"></span>・媽媽的 KK ＋ 女兒的注音</footer>
 </div>
 
 <div class="mask" id="mask"><div class="card" id="card"></div></div>
@@ -205,11 +203,12 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:40px}
 const DATA = /*__DATA__*/null;
 (function () {
   'use strict';
+  const M = DATA.meta;
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const store = {
-    get(k, d) { try { const v = localStorage.getItem('arnold_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem('arnold_' + k, JSON.stringify(v)); } catch (e) {} },
+    get(k, d) { try { const v = localStorage.getItem(DATA.meta.key + '_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(DATA.meta.key + '_' + k, JSON.stringify(v)); } catch (e) {} },
   };
   const SEC = {}; DATA.sections.forEach((s) => { SEC[s.id] = s; });
   const WORD = {}; DATA.words.forEach((w) => { WORD[w.id] = w; });
@@ -288,7 +287,7 @@ const DATA = /*__DATA__*/null;
         + '<div><div class="en-line en">' + markSentence(s, seen) + '</div>'
         + '<div class="zh-line">' + zyHtml(s.zh, s.z) + '</div>'
         + (s.w.length ? '<div class="chips">' + s.w.map((id) => '<span class="chip">' + esc(WORD[id].t) + '</span>').join('') + '</div>' : '')
-        + (fet.length ? '<div class="fetbar">⭐ FET 單字：' + fet.map(esc).join('、') + '</div>' : '')
+        + (fet.length ? '<div class="fetbar">⭐ ' + M.tag + ' 單字：' + fet.map(esc).join('、') + '</div>' : '')
         + '</div></div>';
     });
     $('#sents').innerHTML = html;
@@ -330,13 +329,13 @@ const DATA = /*__DATA__*/null;
     $('#card').innerHTML =
       '<button class="x" data-x aria-label="關閉">✕</button>'
       + '<span class="tag base">原形 ' + esc(w.b) + '</span><span class="tag book">課本 ' + esc(w.t) + '</span>'
-      + (w.fet ? '<span class="tag fet">⭐ FET ' + esc(w.fet) + '</span>' : '')
+      + (w.fet ? '<span class="tag fet">⭐ ' + M.tag + ' ' + esc(w.fet) + '</span>' : '')
       + (sec ? '<span class="tag" style="background:' + soft(sec.color) + '">' + sec.emoji + ' ' + w.sec + '</span>' : '')
       + '<div class="word">' + esc(w.b) + '<span class="kk">' + esc(w.kb) + '</span></div>'
       + (w.t.toLowerCase() !== w.b.toLowerCase() ? '<div class="kk" style="margin:0 0 4px">課本寫法 <b>' + esc(w.t) + '</b> ' + esc(w.kt) + '</div>' : '')
       + '<div class="mean">' + zyHtml(w.zh, w.z) + '</div>'
       + (s ? '<div class="box src"><b>課文原句 第' + s.n + '句</b><i class="en">"' + esc(s.en) + '"</i>' + esc(s.zh) + '</div>'
-           : '<div class="box src"><b>課文裡沒有這個字</b>FET 單字表上有，所以一起放進來。</div>')
+           : '<div class="box src"><b>課文裡沒有這個字</b>' + M.tag + ' 單字表上有，所以一起放進來。</div>')
       + '<div class="box diff">🔄 <b>原形 vs 課本寫法：</b>' + esc(w.diff) + '</div>'
       + '<div class="box how">💡 <b>記憶小技巧：</b>' + esc(w.tip) + '</div>'
       + '<div class="acts"><button class="play" data-play>🔊 聽發音 ' + esc(w.kb) + '</button>'
@@ -363,7 +362,7 @@ const DATA = /*__DATA__*/null;
 
   // ── 單字探險 ──
   let filter = 'all';
-  const FILTERS = [['all', '全部']].concat(DATA.sections.map((s) => [s.id, s.emoji + ' ' + s.id]), [['fet', '⭐ FET'], ['todo', '還沒會']]);
+  const FILTERS = [['all', '全部']].concat(DATA.sections.map((s) => [s.id, s.emoji + ' ' + s.id]), [['fet', '⭐ ' + M.tag], ['todo', '還沒會']]);
   function renderWords() {
     const list = DATA.words.filter((w) => filter === 'all' || w.sec === filter || (filter === 'fet' && w.fet) || (filter === 'todo' && !learned.has(w.id)));
     $('#filters').innerHTML = FILTERS.map((f) => {
@@ -384,8 +383,8 @@ const DATA = /*__DATA__*/null;
   $('#wgrid').onclick = (e) => { const b = e.target.closest('[data-w]'); if (b) openCard(b.dataset.w); };
   renderWords();
 
-  // ── 四季挑戰：這件事發生在哪個季節？ ──
-  const SEAS = [['spring', '🌸', 'Spring', '#ec407a'], ['summer', '☀️', 'Summer', '#43a047'], ['fall', '🍎', 'Fall', '#ef6c00'], ['winter', '⛄', 'Winter', '#1e88e5']];
+  // ── 挑戰：課文裡的事 → 分類（季節、心情…，由資料決定）──
+  const C = DATA.challenge; const SEAS = C.cats;
   let round = [], idx = 0, score = 0, locked = false;
   function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
   function startChal() {
@@ -396,13 +395,13 @@ const DATA = /*__DATA__*/null;
     if (idx >= round.length) {
       const best = Math.max(store.get('best', 0), score); store.set('best', best);
       $('#chal').innerHTML = '<div class="ev">' + (score === round.length ? '🏆' : score >= 6 ? '🌟' : '🍏') + '</div>'
-        + '<div class="q">答對 ' + score + ' / ' + round.length + ' 題！' + (score === round.length ? '四季小專家！' : '再玩一次會更厲害喔') + '</div>'
-        + '<div class="fb">最高紀錄 ' + best + ' / 8</div><button class="go" data-start>再玩一次</button>';
+        + '<div class="q">答對 ' + score + ' / ' + round.length + ' 題！' + (score === round.length ? C.win : '再玩一次會更厲害喔') + '</div>'
+        + '<div class="fb">最高紀錄 ' + best + ' / ' + round.length + '</div><button class="go" data-start>再玩一次</button>';
       return;
     }
     const ev = round[idx];
     $('#chal').innerHTML = '<div class="prog"><div style="width:' + (idx / round.length * 100) + '%"></div></div>'
-      + '<div style="font-size:13px;color:var(--muted)">第 ' + (idx + 1) + ' / ' + round.length + ' 題・這件事發生在哪個季節？</div>'
+      + '<div style="font-size:13px;color:var(--muted)">第 ' + (idx + 1) + ' / ' + round.length + ' 題・' + esc(C.ask) + '</div>'
       + '<div class="ev">' + ev[0] + '</div><div class="q en">' + esc(ev[1]) + ' <button class="tog" data-sayq>🔊</button></div>'
       + '<div class="seasons">' + SEAS.map((s) => '<button data-s="' + s[0] + '" style="background:' + s[3] + '"><span class="s">' + s[1] + '</span>' + s[2] + '</button>').join('') + '</div>'
       + '<div class="fb" id="fb"></div>';
@@ -420,7 +419,7 @@ const DATA = /*__DATA__*/null;
     say(ok ? 'Yes! ' + right[2] + '!' : 'It is ' + right[2] + '.');
     setTimeout(() => { idx++; showQ(); }, ok ? 900 : 1700);
   };
-  $('#chal').innerHTML = '<div class="ev">🌸☀️🍎⛄</div><div class="q">課文裡的事，發生在哪個季節？<br><small style="font-weight:400;color:var(--muted)">每次 8 題，看句子選季節</small></div><button class="go" data-start>開始挑戰</button>';
+  $('#chal').innerHTML = '<div class="ev">' + SEAS.map((s) => s[1]).join('') + '</div><div class="q">' + esc(C.intro) + '<br><small style="font-weight:400;color:var(--muted)">每次 8 題，看句子選季節</small></div><button class="go" data-start>開始挑戰</button>';
 })();
 </script>
 <script src="./version.js"></script>
