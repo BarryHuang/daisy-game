@@ -164,3 +164,32 @@ EVENTS = [
  ('🏰','He builds a snow fort.','winter'),
  ('⛄','Arnold builds a snowman.','winter'),
 ]
+
+META = dict(
+  out='lesson_arnold_apple_tree.html',
+  key='arnold',                       # localStorage 前綴（我會了、語音設定），不要改，改了紀錄會不見
+  tag='FET',
+  emoji='🍎',
+  title="The Seasons of Arnold's Apple Tree",
+  zh_title='阿諾的蘋果樹四季',
+  source='Gail Gibbons，myView 2.1 p.299–321，FET Wk 13–14',
+  weeks='FET Wk 13–14',
+  style='蘋果樹四季風',
+  tip_example='<b>leaves</b> 是 <b>leaf</b> 的複數、<b>watches</b> 是 <b>watch</b> 加 es',
+  tip_list='這兩週的二十個字都在這一課裡（只有 slowly 課文沒有出現，放在單字探險最後）。',
+  cycle='🌸 春 → ☀️ 夏 → 🍎 秋 → ⛄ 冬 → 🌸 又是春天！蘋果樹陪阿諾過完一整年',
+  fix={'禿': 'ㄊㄨ', '長': 'ㄓㄤˇ'},   # 這課的「長」都是生長
+  challenge=dict(
+    title='四季挑戰 Seasons Challenge',
+    intro='課文裡的事，發生在哪個季節？',
+    ask='這件事發生在哪個季節？',
+    win='四季小專家！',
+    cats=[['spring', '🌸', 'Spring', '#ec407a'], ['summer', '☀️', 'Summer', '#43a047'],
+          ['fall', '🍎', 'Fall', '#ef6c00'], ['winter', '⛄', 'Winter', '#1e88e5']],
+  ),
+  extra=[
+    ('🗣️ 唸給媽媽聽', '挑一個季節，把那一段的句子唸給媽媽聽。卡住的字點橘色字聽發音。'),
+    ('✍️ 拼拼看 ⭐', '媽媽唸 FET 單字（swing、shelter、armful…），妳拼出來，再點卡片對答案。'),
+    ('🎨 我的樹', '如果妳也有一棵樹，春夏秋冬妳會和它一起做什麼？用英文說一句：In spring, I ___.'),
+  ],
+)
