@@ -1,94 +1,427 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>⭐ Stars, Planets, and Their Patterns</title>
 <link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<!--
+  Stars, Planets, and Their Patterns（myON，媽媽整理的全本 63 句、54 字）學習單。
+  版面照 lesson_home_prairie.html（媽媽做的那份）：故事快覽 → 逐句精讀 → 文法小偵探 →
+  單字探險 → 挑戰。差別是這份是手寫的單檔 HTML，不是打包過的 React，資料在最下面的 DATA。
+  這個檔由 tools/lessons/build.py stars 產生（資料在 tools/lessons/stars.py，注音用 tools/zhuyin_build.py），
+  要改內容就改資料再重建，不要直接改這個檔。
+-->
 <style>
-*{box-sizing:border-box} body{font-family:'Noto Sans TC',sans-serif;max-width:520px;margin:0 auto;background:#F3EEF8;color:#2B2B2B;line-height:1.65;-webkit-font-smoothing:antialiased}
-.hero{background:#5E35B1;color:#fff;padding:22px 18px 18px;text-align:center}.hero h1{margin:0;font-size:22px;line-height:1.3}.hero p{margin:8px 0 0;font-size:13px;opacity:.92}.hero .badge{display:inline-block;margin-top:10px;background:rgba(255,255,255,.22);padding:4px 10px;border-radius:20px;font-size:12px}
-.sticky{position:sticky;top:0;z-index:20;background:#F3EEF8;padding:10px 12px 8px}.searchBox{width:100%;padding:11px 14px;border-radius:12px;border:1.5px solid #B39DDB;background:#fff;font-size:15px;outline:none}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.chip{padding:5px 12px;border-radius:20px;border:1.2px solid #5E35B1;background:#fff;color:#5E35B1;font-size:13px;cursor:pointer}.chip.active{background:#5E35B1;color:#fff}
-.card{background:#fff;margin:10px 12px;padding:14px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.06);border:1px solid #EDE7F6}.cardHeader{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.cardId{font-size:11px;color:#5E35B1;font-weight:700;background:#EDE7F6;padding:2px 8px;border-radius:10px}.tbtn{border:none;background:#EDE7F6;color:#5E35B1;padding:4px 8px;border-radius:8px;font-size:12px;cursor:pointer}
-.raw{font-size:16px;font-weight:500;line-height:1.7;color:#1A1A1A}.zh{font-size:14px;color:#666;margin-top:6px}.zy{font-size:12px;color:#999;margin-top:2px}
-.pill{display:inline-block;padding:1px 9px;border-radius:999px;margin:1px 2px;font-size:.92em;cursor:pointer;font-weight:700;white-space:nowrap;vertical-align:baseline;line-height:1.6;background:#5E35B1;color:#fff;border:1px solid #5E35B1}
-.pill-seen{background:transparent;color:#5E35B1;border:none;padding:0 2px;font-weight:700;white-space:nowrap}
-.pill-phrase{white-space:nowrap}
-.vocabSection{padding:8px 12px 20px}.vItem{background:#fff;border-radius:12px;padding:12px;border:1px solid #E0E0E0;display:flex;justify-content:space-between;gap:8px;margin-bottom:8px}.vB{font-weight:700;font-size:15px}.vMeta{font-size:12px;color:#555;margin-top:3px}.vBtn{border:none;background:#EDE7F6;color:#5E35B1;padding:4px 8px;border-radius:8px;font-size:11px;cursor:pointer;white-space:nowrap}
-.modalOverlay{display:none;position:fixed;left:0;right:0;top:0;bottom:0;z-index:100;background:rgba(0,0,0,.35)}.modalOverlay.show{display:block}.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);max-width:440px;width:90%;background:#fff;border-radius:16px;padding:18px 16px 20px;max-height:82vh;overflow-y:auto;z-index:101;box-shadow:0 8px 32px rgba(0,0,0,.25)}.closeBtn{border:none;background:#F5F5F5;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer}.kk{font-family:monospace;background:#EDE7F6;padding:2px 6px;border-radius:6px;font-size:13px}.tag{display:inline-block;padding:2px 8px;border-radius:10px;background:#EDE7F6;color:#5E35B1;font-size:11px;margin-right:4px}.speakRow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.speakBtn{border:1.2px solid #5E35B1;background:#fff;color:#5E35B1;padding:6px 12px;border-radius:20px;font-size:13px;cursor:pointer}.speakBtn.primary{background:#5E35B1;color:#fff}.t{margin-top:10px;background:#F3EEF8;padding:10px;border-radius:10px;font-size:13px;border:1px dashed #B39DDB}.footer{padding:18px;text-align:center;font-size:11px;color:#AAA}
-</style></head><body>
-<div class="hero"><h1>⭐ STARS, PLANETS, and Their Patterns</h1><p>星星、行星和它們的圖案 · 親子共讀</p><div class="badge">全本 63 句 · 單字 54 字 · 點紫字開詳情 · 可發音</div></div>
-<div class="sticky"><input id="searchBox" class="searchBox" placeholder="搜尋 英文/中文/注音… 例如 constellation / 赤道 / 望遠鏡">
-<div class="chips" id="chips"><button class="chip active" data-c="all">全部</button><button class="chip" data-c="space">🌌 space太空</button><button class="chip" data-c="action">🏃 action動作</button><button class="chip" data-c="feeling">😌 feeling感受</button><button class="chip" data-c="place">🌍 place場景</button><button class="chip" data-c="science">🔬 science科學</button><button class="chip" data-c="phrase">💬 phrase片語</button></div></div>
-<div id="sentences"></div>
-<div class="vocabSection"><h2>📚 單字總表 <span style="font-size:12px;color:#999;font-weight:400" id="vocabCount"></span></h2><div id="vocabGrid"></div></div>
-<div class="modalOverlay" id="modalOverlay"></div>
+:root{
+  --bg:#fffaf0; --card:#ffffff; --ink:#4a3b2a; --muted:#8a7a66; --line:#f1e6d3;
+  --orange:#fb8c00; --orange-d:#e65100; --orange-soft:#fff1de;
+  --green:#43a047; --green-soft:#e8f5e9; --apple:#e53935; --apple-soft:#ffebee;
+  --spring:#ec407a; --summer:#43a047; --fall:#ef6c00; --winter:#1e88e5; --tree:#8d6e63;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC",sans-serif;
+  background-image:radial-gradient(#f3e4c6 1px,transparent 1px);background-size:22px 22px;
+  -webkit-text-size-adjust:100%;}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 80px}
+.en{font-family:"Baloo 2","Noto Sans TC",sans-serif}
+h2{font-size:20px;font-weight:900;margin:34px 0 14px;display:flex;align-items:center;gap:8px}
+button{font-family:inherit;cursor:pointer}
+
+/* ── 頁首 ── */
+.top{position:sticky;top:0;z-index:20;background:linear-gradient(90deg,#fde3e7,#e8f5e9 45%,#fff3e0 75%,#e3f2fd);
+  border-bottom:1px solid var(--line);padding:12px 16px 12px 70px}
+.top h1{margin:0;font-size:20px;line-height:1.25;font-weight:900}
+.top .sub{display:inline-block;margin-top:6px;font-size:12px;background:#fffc;border-radius:999px;padding:3px 10px;color:var(--muted)}
+.tip{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-top:18px;box-shadow:0 4px 14px #0000000a;font-size:14px;line-height:1.75}
+.tip .ic{flex:0 0 40px;height:40px;border-radius:50%;background:#fff8d6;display:grid;place-items:center;font-size:20px}
+.tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700;margin:0 2px}
+.tag.base{background:#fff1de;color:#a65b00}.tag.book{background:#e8f5e9;color:#2e7d32}
+.tag.fet{background:#fde3e7;color:#ad1457}
+.voice{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 4px 14px #0000000a}
+.voice summary{list-style:none;padding:14px 16px;font-weight:700;display:flex;align-items:center;gap:8px;cursor:pointer}
+.voice summary::-webkit-details-marker{display:none}
+.voice summary small{font-weight:400;color:var(--muted);margin-left:auto;font-size:12px}
+.voice .body{padding:0 16px 16px;display:grid;gap:10px;font-size:14px}
+.voice select,.voice input{width:100%;font-size:15px;padding:8px;border-radius:12px;border:1px solid var(--line);background:#fff}
+
+/* ── 故事快覽 ── */
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.mcard{position:relative;overflow:hidden;text-align:left;border:0;border-radius:22px;padding:16px;min-height:150px;
+  background:var(--soft);box-shadow:0 4px 14px #0000000d;color:var(--ink)}
+.mcard .em{font-size:28px}.mcard .t{font-weight:900;font-size:17px;margin-top:6px}
+.mcard .e{font-size:12px;color:var(--muted)}.mcard .d{font-size:13px;margin-top:6px;line-height:1.5}
+.mcard .r{display:inline-block;margin-top:10px;background:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.mcard .bg{position:absolute;right:-6px;bottom:-12px;font-size:64px;opacity:.13}
+.cycle{margin-top:14px;text-align:center;font-size:14px;color:var(--muted);background:#fff;border-radius:18px;padding:10px;border:1px dashed var(--line)}
+
+/* ── 逐句精讀 ── */
+.bar{position:sticky;top:var(--toph,74px);z-index:10;background:var(--bg);padding:8px 0;display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+.bar h2{margin:0;flex:1 1 auto;white-space:nowrap}
+.bar .tog{padding:5px 10px;font-size:13px}
+.tog{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;color:var(--ink)}
+.tog.on{background:var(--green-soft);border-color:#c8e6c9}
+.legend{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-size:13px;line-height:2}
+.sec{margin:22px 0 10px;border-radius:16px;padding:10px 14px;font-weight:900;background:var(--soft);display:flex;justify-content:space-between;align-items:center;scroll-margin-top:130px}
+.sec small{font-weight:700;color:var(--muted)}
+.sent{display:grid;grid-template-columns:44px 1fr;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;margin-bottom:12px;box-shadow:0 3px 10px #0000000a}
+.sent.playing{outline:3px solid #ffcc80}
+.num{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:var(--soft);font-size:15px}
+.say{margin-top:8px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:16px}
+.en-line{font-size:18px;line-height:1.85}
+.zh-line{margin-top:6px;font-size:16px;line-height:1.9;color:#5d4a36}
+.zh-line .zy{font-size:17px;margin-right:.04em}
+body.hide-zh .zh-line{filter:blur(6px);cursor:pointer;user-select:none}
+body.hide-zh .zh-line.peek{filter:none}
+body.no-zy .zy-rail{display:none}
+.hl{border:0;font:inherit;font-weight:700;padding:0 8px;border-radius:999px;background:var(--orange);color:#fff;line-height:1.6;display:inline-block;margin:1px 0}
+.hl.seen{background:transparent;color:var(--orange-d);padding:0 1px;text-decoration:underline dotted 2px;text-underline-offset:4px}
+.hl.fet::after{content:"⭐";font-size:11px;vertical-align:super;margin-left:1px}
+.chips{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid #f3dfbf;background:#fffaf0;border-radius:999px;padding:2px 10px;font-size:13px;color:#7a5a2f}
+.fetbar{margin-top:8px;font-size:12px;color:#ad1457}
+
+/* ── 文法 ── */
+.gram{background:linear-gradient(160deg,#fff8e1,#f1f8e9);border-radius:26px;padding:16px;border:1px solid var(--line)}
+.gitem{background:#ffffffd9;border-radius:18px;padding:14px;margin-bottom:12px;border:1px solid var(--line);line-height:1.8;font-size:15px}
+.gitem:last-child{margin-bottom:0}
+.gitem h3{margin:0 0 6px;font-size:16px}
+
+/* ── 單字探險 ── */
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.f{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-weight:700;font-size:13px;color:var(--ink)}
+.f.on{background:#3b2f22;color:#fff;border-color:#3b2f22}
+.stat{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;font-size:12px}
+.stat span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.wc{text-align:left;border:1px solid var(--line);background:#fff;border-radius:18px;padding:12px;color:var(--ink);position:relative}
+.wc.learned{background:#f1f8e9;border-color:#c5e1a5}
+.wc .w{font-family:"Baloo 2",sans-serif;font-size:19px;font-weight:800;line-height:1.2}
+.wc .k{font-size:12px;color:var(--muted)}
+.wc .m{margin-top:6px;font-size:15px}
+.wc .b{position:absolute;top:8px;right:8px;font-size:11px}
+
+/* ── 單字卡（彈出）── */
+.mask{position:fixed;inset:0;background:#3b2f2266;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:50;display:none;align-items:flex-end;justify-content:center;padding:12px}
+.mask.show{display:flex}
+.card{width:100%;max-width:560px;max-height:88vh;overflow:auto;background:#fff;border-radius:26px;padding:18px;box-shadow:0 10px 40px #0003;animation:up .22s ease}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.card .x{float:right;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fffaf0;font-size:16px}
+.card .word{font-family:"Baloo 2",sans-serif;font-size:30px;font-weight:800;margin-top:8px}
+.card .kk{font-family:ui-monospace,Menlo,monospace;color:var(--muted);font-size:15px;margin-left:6px;font-weight:400}
+.card .mean{font-size:22px;font-weight:900;margin:4px 0 12px}
+.card .box{border-radius:16px;padding:12px 14px;margin-bottom:10px;font-size:14px;line-height:1.75;border:1px solid var(--line)}
+.box.src{background:#fffaf0}.box.src i{display:block;font-size:16px;color:#5d4a36}
+.box.diff{background:#f1f8e9;border-color:#dcedc8}.box.how{background:#fff8e1;border-color:#ffecb3}
+.card .acts{display:flex;gap:10px;margin-top:6px}
+.card .play{flex:1;border:0;border-radius:999px;background:#3b2f22;color:#fff;font-weight:700;padding:12px;font-size:15px}
+.card .got{border:1px solid var(--line);border-radius:999px;background:#fff;font-weight:700;padding:12px 16px;font-size:15px}
+.card .got.on{background:var(--green);color:#fff;border-color:var(--green)}
+
+/* ── 挑戰 ── */
+.chal{background:#fff;border:1px solid var(--line);border-radius:26px;padding:18px;text-align:center}
+.chal .ev{font-size:46px;margin:6px 0}
+.chal .q{font-size:19px;font-weight:700;line-height:1.5;min-height:58px}
+.seasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px;margin-top:14px}
+.seasons button{border:0;border-radius:16px;padding:12px 4px;font-weight:800;font-size:14px;color:#fff}
+.seasons button .s{display:block;font-size:22px}
+.chal .fb{min-height:26px;margin-top:10px;font-weight:700}
+.chal .go{margin-top:6px;border:0;border-radius:999px;background:var(--orange);color:#fff;font-weight:800;padding:12px 24px;font-size:16px}
+.prog{height:8px;background:#f3e9d9;border-radius:999px;overflow:hidden;margin:6px 0 4px}
+.prog div{height:100%;background:linear-gradient(90deg,var(--spring),var(--summer),var(--fall),var(--winter));width:0;transition:width .3s}
+.extra{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:12px}
+.extra div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;font-size:14px;line-height:1.7}
+.extra b{display:block;font-size:16px;margin-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:40px}
+@media (max-width:420px){.en-line{font-size:17px}.top h1{font-size:18px}}
+</style>
+<script src="./zhuyin.js"></script>
+</head>
+<body>
+<div class="top" id="top">
+  <h1>⭐ Stars, Planets, and Their Patterns — 星星、行星和它們的圖案</h1>
+  <span class="sub">63 句課文學習單，附 KK 音標（給媽媽）、中文＋注音（給女兒）・myON・星空風</span>
+</div>
+
+<div class="wrap">
+  <div class="tip"><div class="ic">💡</div><div>
+    <b>給媽媽的小提醒：</b>每張單字卡都會標 <span class="tag base">原形</span> 和 <span class="tag book">課本寫法</span>，例如
+    例如 <b>gases</b> 是 <b>gas</b> 的複數（s 結尾加 es）、<b>larger</b> 是 <b>large</b> 的比較級。KK 音標幫媽媽唸對，中文＋注音幫女兒秒懂。
+    有 ⭐ 的是 <span class="tag fet">myON 的單字</span>，這篇是 myON 的文章，不是每週單字表，所以沒有星星標記。
+  </div></div>
+
+  <details class="voice" id="voice">
+    <summary>🎧 語音設定 ▶ <small>聲音統一在左上角 ☰ 選單裡選</small></summary>
+    <div class="body">
+      <div id="voiceNow" style="color:var(--muted)"></div>
+      <label>速度：<span id="rateVal"></span><input type="range" id="rate" min="0.5" max="1.2" step="0.05"></label>
+      <button class="tog" id="voiceTest">🔊 試聽：STARS, PLANETS, and Their Patterns</button>
+    </div>
+  </details>
+
+  <h2>📖 故事快覽 Story Map</h2>
+  <div class="map" id="map"></div>
+  <div class="cycle">⭐ 星星 → ✨ 星座 → 🌍 地球在轉 → 🔆 誰比較亮 → 🪐 行星 → 🔭 看得到哪些行星</div>
+
+  <section id="read">
+  <div class="bar" id="bar">
+    <h2>✨ 逐句精讀 <span class="en" style="font-size:15px;color:var(--muted)">63 句</span></h2>
+    <button class="tog on" id="tZh">👁️ 中文 開</button>
+    <button class="tog on" id="tZy">ㄅ 注音 開</button>
+  </div>
+  <div class="legend">
+    🟠 <span class="hl">橘色底</span>：新單字，點開看卡片<br>
+    🟠 <span class="hl seen">橘色字白底</span>：前面已經出現過的單字，點了一樣看得到卡片<br>
+    <span id="starLegend">⭐ 右上角有星星：myON 的單字</span>
+  </div>
+  <div id="sents"></div>
+  </section>
+
+  <h2>🔍 文法小偵探 Grammar Detective</h2>
+  <div class="gram" id="gram"></div>
+
+  <h2>🌳 單字探險 <span class="en" id="wcount"></span></h2>
+  <div class="filters" id="filters"></div>
+  <div class="stat"><span id="learnedStat"></span><span>點卡片看詳細・點 ☐ 我會了 打勾</span></div>
+  <div class="wgrid" id="wgrid"></div>
+
+  <h2>🏆 是星星、行星，還是地球？ Star, Planet, or Earth?</h2>
+  <div class="chal" id="chal"></div>
+  <div class="extra">
+    <div><b>🗣️ 唸給媽媽聽</b>挑一個小標題（What Are Stars? / Do Planets Move?…），把那一段唸給媽媽聽，再用中文說說答案是什麼。</div>
+    <div><b>🔭 今晚看星星</b>晚上和爸媽一起看天空：找找看最亮的是星星還是行星？過幾個小時再看一次，星星是不是換位置了？</div>
+    <div><b>✍️ 拼拼看</b>媽媽唸 constellation、equator、telescope…，妳拼出來，再點卡片對答案。</div>
+  </div>
+
+  <footer>⭐ Stars, Planets, and Their Patterns 學習單・星空風・63 句・<span id="fcount"></span>・媽媽的 KK ＋ 女兒的注音</footer>
+</div>
+
+<div class="mask" id="mask"><div class="card" id="card"></div></div>
+
 <script>
-const vocabData=[["star", "stars", "[stɑr]", "/stɑːr/", "星星", "ㄒㄧㄥ ㄒㄧㄥ", "space", "n.名詞", "原型 star，課本形 stars（複數）。Stars are huge... 星星是巨大的..."], ["planet", "planets", "[ˋplænɪt]", "/ˈplæn.ɪt/", "行星", "ㄒㄧㄥˊ ㄒㄧㄥ", "space", "n.名詞", "原型 planet，課本形 planets。Planets are large... 行星是..."], ["pattern", "patterns", "[ˋpætɚn]", "/ˈpæt.ən/", "圖案、花紋、模式", "ㄊㄨˊ ㄢˋ", "space", "n.名詞", "原型 pattern，課本形 patterns。form patterns 形成圖案。"], ["sky", "sky", "[skaɪ]", "/skaɪ/", "天空", "ㄊㄧㄢ ㄎㄨㄥ", "place", "n.名詞", "Look up at the sky 抬頭看天空。"], ["clear", "clear", "[klɪr]", "/klɪər/", "晴朗的、清楚的", "ㄑㄧㄥˊ ㄌㄤˇ ㄉㄜ˙", "feeling", "adj.", "a clear night 晴朗的夜晚。"], ["dot", "dots", "[dɑt]", "/dɒt/", "小圓點", "ㄒㄧㄠˇ ㄩㄢˊ ㄉㄧㄢˇ", "thing", "n.名詞", "原型 dot，課本形 dots。dots of light 光點。"], ["huge", "huge", "[hjudʒ]", "/hjuːdʒ/", "巨大的", "ㄐㄩˋ ㄉㄚˋ ㄉㄜ˙", "feeling", "adj.", "Stars are huge 星星是巨大的。"], ["glow", "glowing", "[ɡlo]", "/ɡləʊ/", "發光", "ㄈㄚ ㄍㄨㄤ", "action", "v.動詞", "原型 glow，課本形 glowing。glowing balls 正在發光的球。glow 是動詞「發光」。"], ["ball", "balls", "[bɔl]", "/bɔːl/", "球", "ㄑㄧㄡˊ", "thing", "n.名詞", "原型 ball，課本形 balls。balls of gases 氣體球。"], ["gas", "gases", "[ɡæs]", "/ɡæs/", "氣體", "ㄑㄧˋ ㄊㄧˇ", "science", "n.名詞", "原型 gas，課本形 gases（複數）。hot gases 熱氣體。"], ["heat", "heat", "[hit]", "/hiːt/", "熱、熱量", "ㄖㄜˋ", "science", "n.名詞", "They make their own heat and light 它們自己產生熱和光。"], ["usually", "usually", "[ˋjuʒʊəli]", "/ˈjuː.ʒu.ə.li/", "通常", "ㄊㄨㄥ ㄔㄤˊ", "time", "adv.", "We usually only see stars at night 我們通常只在晚上看到星星。"], ["constellation", "constellations", "[ˌkɑnstəˋleʃən]", "/ˌkɒn.stəˈleɪ.ʃən/", "星座", "ㄒㄧㄥ ㄗㄨㄛˋ", "space", "n.名詞", "原型 constellation，課本形 constellations。These are called constellations 這些叫做星座。"], ["appear", "appear", "[əˋpɪr]", "/əˈpɪər/", "看起來、出現", "ㄎㄢˋ ㄑㄧˇ ㄌㄞˊ", "action", "v.動詞", "Groups of stars appear to form patterns 星群看起來形成圖案。"], ["form", "form", "[fɔrm]", "/fɔːm/", "形成", "ㄒㄧㄥˊ ㄔㄥˊ", "action", "v.動詞", "form patterns 形成圖案。"], ["object", "objects", "[ˋɑbdʒɪkt]", "/ˈɒb.dʒɪkt/", "物體、物品", "ㄨˋ ㄊㄧˇ", "thing", "n.名詞", "原型 object，課本形 objects。They can look like objects... 它們看起來可以像物品... / Planets are large, round objects 行星是又大又圓的物體。"], ["official", "official", "[əˋfɪʃəl]", "/əˈfɪʃ.əl/", "官方的、正式的", "ㄍㄨㄢ ㄈㄤ ㄉㄜ˙", "feeling", "adj.", "88 official constellations 88 個官方認定的星座。"], ["close", "closer", "[klos]", "/kləʊs/", "靠近的、近的", "ㄎㄠˋ ㄐㄧㄣˋ ㄉㄜ˙", "place", "adj.", "原型 close，課本形 closer（比較級）。close together 靠得很近。closer to us 離我們更近。"], ["far away", "farther away", "[fɑr əˋwe]", "/ˌfɑːr əˈweɪ/", "很遠、遙遠", "ㄏㄣˇ ㄩㄢˇ", "place", "adv.片語", "原型 far away，課本形 farther away（比較級）。very far away 非常遠。"], ["each other", "each other", "[itʃ ˋʌðɚ]", "/ˌiːtʃ ˈʌð.ər/", "彼此、互相", "ㄅㄧˇ ㄘˇ", "people", "pron.片語", "far away from each other 彼此相距很遠。要整組背。"], ["move", "moving", "[muv]", "/muːv/", "移動", "ㄧˊ ㄉㄨㄥˋ", "action", "v.動詞", "原型 move，課本形 moving / moves。The stars aren't moving 星星沒有在移動。"], ["movement", "movements", "[ˋmuvmənt]", "/ˈmuːv.mənt/", "移動、運動", "ㄧˊ ㄉㄨㄥˋ", "action", "n.名詞", "原型 movement，課本形 movements。These movements make planets appear... 這些移動讓行星出現... move 動詞 → movement 名詞。"], ["spin", "spins", "[spɪn]", "/spɪn/", "旋轉、自轉", "ㄒㄩㄢˋ ㄓㄨㄢˋ", "action", "v.動詞", "原型 spin，課本形 spins。Earth spins 地球在自轉。"], ["seem", "seem", "[sim]", "/siːm/", "似乎、看起來", "ㄙˋ ㄏㄨ", "feeling", "v.動詞", "Stars seem to be in the same place 星星似乎在同一個地方。"], ["across", "across", "[əˋkrɔs]", "/əˈkrɒs/", "穿過、橫過", "ㄔㄨㄢ ㄍㄨㄛˋ", "place", "prep.", "moving across the sky 穿過天空。"], ["throughout", "throughout", "[θruˋaʊt]", "/θruːˈaʊt/", "遍及、整個…期間", "ㄅㄧㄢˋ ㄐㄧˊ", "time", "prep.", "throughout the year 一整年。"], ["equator", "equator", "[ɪˋkwetɚ]", "/ɪˈkweɪ.tər/", "赤道", "ㄔˋ ㄉㄠˋ", "place", "n.名詞", "That is the equator 那就是赤道。"], ["imaginary", "imaginary", "[ɪˋmædʒəˌnɛri]", "/ɪˈmædʒ.ɪ.nər.i/", "想像的、假想的", "ㄒㄧㄤˇ ㄒㄧㄤˋ ㄉㄜ˙", "feeling", "adj.", "an imaginary line 一條假想的線。"], ["divide", "divides", "[dɪˋvaɪd]", "/dɪˈvaɪd/", "分開、劃分", "ㄈㄣ ㄎㄞ", "action", "v.動詞", "原型 divide，課本形 divides。It divides our planet into two hemispheres 它把我們的星球分成兩個半球。"], ["hemisphere", "hemispheres", "[ˋhɛmɪˌsfɪr]", "/ˈhem.ɪ.sfɪər/", "半球", "ㄅㄢˋ ㄑㄧㄡˊ", "place", "n.名詞", "原型 hemisphere，課本形 hemispheres。northern hemisphere 北半球，southern hemisphere 南半球。"], ["depend on", "depends on", "[dɪˋpɛnd ɑn]", "/dɪˈpend ɒn/", "取決於、依靠", "ㄑㄩˇ ㄐㄩㄝˊ ㄩˊ", "action", "phr. v.", "原型 depend on，課本形 depends on。depends on how far north... 取決於離赤道多遠。"], ["temperature", "temperatures", "[ˋtɛmpɚətʃɚ]", "/ˈtem.prə.tʃər/", "溫度", "ㄨㄣ ㄉㄨˋ", "science", "n.名詞", "原型 temperature，課本形 temperatures。different temperatures 不同的溫度。"], ["shine", "shine", "[ʃaɪn]", "/ʃaɪn/", "發光、照耀", "ㄈㄚ ㄍㄨㄤ", "action", "v.動詞", "That makes them shine brighter 那讓它們發出更亮的光。"], ["likely", "likely", "[ˋlaɪkli]", "/ˈlaɪk.li/", "很可能的", "ㄏㄣˇ ㄎㄜˇ ㄋㄥˊ ㄉㄜ˙", "feeling", "adv.", "it is likely hotter 它很可能更熱。"], ["solar system", "solar system", "[ˋsolɚ ˋsɪstəm]", "/ˈsəʊ.lər ˌsɪs.təm/", "太陽系", "ㄊㄞˋ ㄧㄤˊ ㄒㄧˋ", "space", "n.片語", "solar 太陽的 + system 系統 = 太陽系。要整組背。"], ["include", "includes", "[ɪnˋklud]", "/ɪnˈkluːd/", "包括", "ㄅㄠ ㄎㄨㄛˋ", "action", "v.動詞", "原型 include，課本形 includes。That includes Earth and seven other planets 那包括地球和其他七顆行星。"], ["is made up of", "is made up of", "[ɪz med ʌp əv]", "/ɪz ˌmeɪd ˈʌp əv/", "由…組成", "ㄧㄡˊ … ㄗㄨˇ ㄔㄥˊ", "phrase", "phr.片語", "Our solar system is made up of... 我們的太陽系是由...組成的。要整組背，is 不能拆掉。"], ["telescope", "telescope", "[ˋtɛləˌskop]", "/ˈtel.ɪ.skəʊp/", "望遠鏡", "ㄨㄤˋ ㄩㄢˇ ㄐㄧㄥˋ", "thing", "n.名詞", "without a telescope 沒有望遠鏡就看不到。"], ["revolve", "revolves", "[rɪˋvɑlv]", "/rɪˈvɒlv/", "環繞、公轉", "ㄏㄨㄢˊ ㄖㄠˋ", "action", "v.動詞", "【Cambridge】EN: to move or cause something to move around a central point or line. 例：The earth revolves around the sun. 中文：環繞、公轉。原型 revolve，課本形 revolves。Planets revolve around the sun 行星繞著太陽公轉。"], ["reflect", "reflects", "[rɪˋflɛkt]", "/rɪˈflekt/", "反射", "ㄈㄢˇ ㄕㄜˋ", "action", "v.動詞", "原型 reflect，課本形 reflects。light reflects off them 光從它們身上反射。"], ["give off", "give off", "[ɡɪv ɔf]", "/ˌɡɪv ˈɒf/", "發出、散發", "ㄈㄚ ㄔㄨ", "action", "phr. v.", "【Cambridge】EN: to produce heat, light, a smell, or a gas. 中文：發出、散發（熱、光、氣味或氣體）。give off their own light 發出自己的光。要整組背。"], ["large", "larger", "[lɑrdʒ]", "/lɑːdʒ/", "大的", "ㄉㄚˋ ㄉㄜ˙", "feeling", "adj.", "原型 large，課本形 larger（比較級）。large, round objects 又大又圓的物體。much larger 比…大得多。"], ["hot", "hotter", "[hɑt]", "/hɒt/", "熱的", "ㄖㄜˋ ㄉㄜ˙", "feeling", "adj.", "原型 hot，課本形 hotter（比較級）。very hot 非常熱。likely hotter 很可能更熱。"], ["bright", "brighter", "[braɪt]", "/braɪt/", "明亮的", "ㄇㄧㄥˊ ㄌㄧㄤˋ ㄉㄜ˙", "feeling", "adj.", "原型 bright，課本形 brighter（比較級）。too bright 太亮。shine brighter 亮得更多。"], ["Mercury", "Mercury", "[ˋmɝkjʊri]", "/ˈmɜː.kjʊ.ri/", "水星", "ㄕㄨㄟˇ ㄒㄧㄥ", "space", "n.名詞", "太陽系最靠近太陽的行星。From Earth, we can see Mercury... 從地球可以看到水星…"], ["Venus", "Venus", "[ˋvinəs]", "/ˈviː.nəs/", "金星", "ㄐㄧㄣ ㄒㄧㄥ", "space", "n.名詞", "金星是夜空很亮的行星。"], ["Mars", "Mars", "[mɑrz]", "/mɑːz/", "火星", "ㄏㄨㄛˇ ㄒㄧㄥ", "space", "n.名詞", "紅色的行星。"], ["Jupiter", "Jupiter", "[ˋdʒupɪtɚ]", "/ˈdʒuː.pɪ.tər/", "木星", "ㄇㄨˋ ㄒㄧㄥ", "space", "n.名詞", "太陽系最大的行星。"], ["Saturn", "Saturn", "[ˋsætɚn]", "/ˈsæt.ən/", "土星", "ㄊㄨˇ ㄒㄧㄥ", "space", "n.名詞", "有漂亮光環的土星。"], ["Uranus", "Uranus", "[ˋjʊrənəs]", "/ˈjʊə.rə.nəs/", "天王星", "ㄊㄧㄢ ㄨㄤˊ ㄒㄧㄥ", "space", "n.名詞", "太遠了，沒有望遠鏡看不到。"], ["Neptune", "Neptune", "[ˋnɛptjun]", "/ˈnep.tjuːn/", "海王星", "ㄏㄞˇ ㄨㄤˊ ㄒㄧㄥ", "space", "n.名詞", "太陽系最遠的行星之一。"], ["Earth", "Earth", "[ɝθ]", "/ɜːθ/", "地球", "ㄉㄧˋ ㄑㄧㄡˊ", "space", "n.名詞", "我們住的星球。Earth spins 地球自轉。"], ["Orion", "Orion", "[əˋraɪən]", "/əˈraɪ.ən/", "獵戶座", "ㄌㄧㄝˋ ㄏㄨˋ ㄗㄨㄛˋ", "space", "n.名詞", "獵戶座是很有名的星座。Orion constellation 獵戶座。"], ["Ursa Major", "Ursa Major", "[ˋɝsə ˋmedʒɚ]", "/ˌɜː.sə ˈmeɪ.dʒər/", "大熊座", "ㄉㄚˋ ㄒㄩㄥˊ ㄗㄨㄛˋ", "space", "n.名詞", "大熊座，裡面有北斗七星。Ursa Major constellation 大熊座。"]]; const sentsData=[[0, "STARS, PLANETS, and Their Patterns", "星星、行星和它們的圖案（書名）", "ㄒㄧㄥ ㄒㄧㄥ 、 ㄒㄧㄥˊ ㄒㄧㄥ ㄏㄜˊ ㄊㄚ ㄇㄣ˙ ㄉㄜ˙ ㄊㄨˊ ㄢˋ", "star|planet|pattern"], [1, "What Are Stars?", "什麼是星星？", "ㄕㄣˊ ㄇㄜ˙ ㄕˋ ㄒㄧㄥ ㄒㄧㄥ ?", "star"], [2, "Look up at the sky on a clear night.", "抬頭看看晴朗夜晚的天空。", "ㄊㄞˊ ㄊㄡˊ ㄎㄢˋ ㄎㄢˋ ㄑㄧㄥˊ ㄌㄤˇ ㄧㄝˋ ㄨㄢˇ ㄉㄜ˙ ㄊㄧㄢ ㄎㄨㄥ.", "sky|clear"], [3, "Most of the dots of light you see are stars.", "你看到的大部分光點都是星星。", "ㄋㄧˇ ㄎㄢˋ ㄉㄠˋ ㄉㄜ˙ ㄉㄚˋ ㄅㄨˋ ㄈㄣˋ ㄍㄨㄤ ㄉㄧㄢˇ ㄉㄡ ㄕˋ ㄒㄧㄥ ㄒㄧㄥ.", "dot|star"], [4, "Stars are huge, glowing balls of bright, hot gases.", "星星是巨大的、發光的、由明亮又熱的氣體組成的球。", "ㄒㄧㄥ ㄒㄧㄥ ㄕˋ ㄐㄩˋ ㄉㄚˋ ㄉㄜ˙ 、 ㄈㄚ ㄍㄨㄤ ㄉㄜ˙ 、 ㄧㄡˊ ㄇㄧㄥˊ ㄌㄧㄤˋ ㄧㄡˋ ㄖㄜˋ ㄉㄜ˙ ㄑㄧˋ ㄊㄧˇ ㄗㄨˇ ㄔㄥˊ ㄉㄜ˙ ㄑㄧㄡˊ.", "star|huge|glow|ball|bright|hot|gas"], [5, "They make their own heat and light.", "它們自己產生熱和光。", "ㄊㄚ ㄇㄣ˙ ㄗˋ ㄐㄧˇ ㄔㄢˇ ㄕㄥ ㄖㄜˋ ㄏㄜˊ ㄍㄨㄤ.", "heat"], [6, "We usually only see stars at night.", "我們通常只在晚上看到星星。", "ㄨㄛˇ ㄇㄣ˙ ㄊㄨㄥ ㄔㄤˊ ㄓˇ ㄗㄞˋ ㄨㄢˇ ㄕㄤˋ ㄎㄢˋ ㄉㄠˋ ㄒㄧㄥ ㄒㄧㄥ.", "usually|star"], [7, "They are in the sky during the day too.", "白天它們也在天空中。", "ㄅㄞˊ ㄊㄧㄢ ㄊㄚ ㄇㄣ˙ ㄧㄝˋ ㄗㄞˋ ㄊㄧㄢ ㄎㄨㄥ ㄓㄨㄥ.", "sky"], [8, "The sun makes the sky too bright for us to see them.", "太陽讓天空太亮了，所以我們看不到它們。", "ㄊㄞˋ ㄧㄤˊ ㄖㄤˋ ㄊㄧㄢ ㄎㄨㄥ ㄊㄞˋ ㄌㄧㄤˋ ㄌㄜ˙, ㄙㄨㄛˇ ㄧˇ ㄨㄛˇ ㄇㄣ˙ ㄎㄢˋ ㄅㄨˊ ㄉㄠˋ ㄊㄚ ㄇㄣ˙.", "sky|bright"], [9, "What Are Constellations?", "什麼是星座？", "ㄕㄣˊ ㄇㄜ˙ ㄕˋ ㄒㄧㄥ ㄗㄨㄛˋ ?", "constellation"], [10, "Groups of stars appear to form patterns.", "一群星星看起來會形成圖案。", "ㄧˋ ㄑㄩㄣˊ ㄒㄧㄥ ㄒㄧㄥ ㄎㄢˋ ㄑㄧˇ ㄌㄞˊ ㄏㄨㄟˋ ㄒㄧㄥˊ ㄔㄥˊ ㄊㄨˊ ㄢˋ.", "star|appear|form|pattern"], [11, "These are called constellations.", "這些叫做星座。", "ㄓㄜˋ ㄒㄧㄝ ㄐㄧㄠˋ ㄗㄨㄛˋ ㄒㄧㄥ ㄗㄨㄛˋ.", "constellation"], [12, "They can look like objects, animals, or people.", "它們看起來可以像物品、動物或人。", "ㄊㄚ ㄇㄣ˙ ㄎㄢˋ ㄑㄧˇ ㄌㄞˊ ㄎㄜˇ ㄧˇ ㄒㄧㄤˋ ㄨˋ ㄆㄧㄣˇ 、 ㄉㄨㄥˋ ㄨˋ ㄏㄨㄛˋ ㄖㄣˊ.", "object"], [13, "There are 88 official constellations.", "總共有 88 個官方認定的星座。", "ㄗㄨㄥˇ ㄍㄨㄥˋ ㄧㄡˇ 88 ㄍㄜ˙ ㄍㄨㄢ ㄈㄤ ㄖㄣˋ ㄉㄧㄥˋ ㄉㄜ˙ ㄒㄧㄥ ㄗㄨㄛˋ.", "official|constellation"], [14, "Some stars in the same constellation might be close together.", "同一個星座裡的有些星星可能靠得很近。", "ㄊㄨㄥˊ ㄧˊ ㄍㄜ˙ ㄒㄧㄥ ㄗㄨㄛˋ ㄌㄧˇ ㄉㄜ˙ ㄧㄡˇ ㄒㄧㄝ ㄒㄧㄥ ㄒㄧㄥ ㄎㄜˇ ㄋㄥˊ ㄎㄠˋ ㄉㄜ˙ ㄏㄣˇ ㄐㄧㄣˋ.", "star|constellation|close"], [15, "But most are very far away from each other.", "但大部分彼此相距非常遠。", "ㄉㄢˋ ㄉㄚˋ ㄅㄨˋ ㄈㄣˋ ㄅㄧˇ ㄘˇ ㄒㄧㄤ ㄐㄩˋ ㄈㄟ ㄔㄤˊ ㄩㄢˇ.", "far away|each other"], [16, "Ursa Major constellation", "大熊座", "ㄉㄚˋ ㄒㄩㄥˊ ㄗㄨㄛˋ", "Ursa Major|constellation"], [17, "Do Stars Move?", "星星會移動嗎？", "ㄒㄧㄥ ㄒㄧㄥ ㄏㄨㄟˋ ㄧˊ ㄉㄨㄥˋ ㄇㄚ˙ ?", "star|move"], [18, "Find a constellation in the sky.", "在天空中找到一個星座。", "ㄗㄞˋ ㄊㄧㄢ ㄎㄨㄥ ㄓㄨㄥ ㄓㄠˇ ㄉㄠˋ ㄧˊ ㄍㄜ˙ ㄒㄧㄥ ㄗㄨㄛˋ.", "constellation|sky"], [19, "Look again a few hours later.", "幾個小時後再看一次。", "ㄐㄧˇ ㄍㄜ˙ ㄒㄧㄠˇ ㄕˊ ㄏㄡˋ ㄗㄞˋ ㄎㄢˋ ㄧˊ ㄘˋ.", ""], [20, "Those stars will be in a different part of the sky.", "那些星星會在天空的不同地方。", "ㄋㄚˋ ㄒㄧㄝ ㄒㄧㄥ ㄒㄧㄥ ㄏㄨㄟˋ ㄗㄞˋ ㄊㄧㄢ ㄎㄨㄥ ㄉㄜ˙ ㄅㄨˋ ㄊㄨㄥˊ ㄉㄧˋ ㄈㄤ.", "star|sky"], [21, "The stars aren't moving.", "星星並沒有在移動。", "ㄒㄧㄥ ㄒㄧㄥ ㄅㄧㄥˋ ㄇㄟˊ ㄧㄡˇ ㄗㄞˋ ㄧˊ ㄉㄨㄥˋ.", "star|move"], [22, "We are!", "是我們在動！", "ㄕˋ ㄨㄛˇ ㄇㄣ˙ ㄗㄞˋ ㄉㄨㄥˋ !", ""], [23, "Earth spins.", "地球在自轉。", "ㄉㄧˋ ㄑㄧㄡˊ ㄗㄞˋ ㄗˋ ㄓㄨㄢˋ.", "Earth|spin"], [24, "That makes it seem like stars are moving across the sky.", "那讓它看起來好像星星正穿過天空在移動。", "ㄋㄚˋ ㄖㄤˋ ㄊㄚ ㄎㄢˋ ㄑㄧˇ ㄌㄞˊ ㄏㄠˇ ㄒㄧㄤˋ ㄒㄧㄥ ㄒㄧㄥ ㄓㄥˋ ㄔㄨㄢ ㄍㄨㄛˋ ㄊㄧㄢ ㄎㄨㄥ ㄗㄞˋ ㄧˊ ㄉㄨㄥˋ.", "seem|star|move|across|sky"], [25, "Earth moves around the sun too.", "地球也會繞著太陽轉。", "ㄉㄧˋ ㄑㄧㄡˊ ㄧㄝˋ ㄏㄨㄟˋ ㄖㄠˋ ㄓㄜ˙ ㄊㄞˋ ㄧㄤˊ ㄓㄨㄢˋ.", "Earth|move"], [26, "That makes constellations move throughout the year.", "那讓星座在一整年裡移動。", "ㄋㄚˋ ㄖㄤˋ ㄒㄧㄥ ㄗㄨㄛˋ ㄗㄞˋ ㄧˋ ㄓㄥˇ ㄋㄧㄢˊ ㄌㄧˇ ㄧˊ ㄉㄨㄥˋ.", "constellation|move|throughout"], [27, "Orion constellation", "獵戶座", "ㄌㄧㄝˋ ㄏㄨˋ ㄗㄨㄛˋ", "Orion|constellation"], [28, "Do We See Different Stars from Different Parts of Earth?", "我們從地球不同地方會看到不同的星星嗎？", "ㄨㄛˇ ㄇㄣ˙ ㄘㄨㄥˊ ㄉㄧˋ ㄑㄧㄡˊ ㄅㄨˋ ㄊㄨㄥˊ ㄉㄧˋ ㄈㄤ ㄏㄨㄟˋ ㄎㄢˋ ㄉㄠˋ ㄅㄨˋ ㄊㄨㄥˊ ㄉㄜ˙ ㄒㄧㄥ ㄒㄧㄥ ㄇㄚ˙ ?", "star|Earth"], [29, "Yes!", "是的！", "ㄕˋ ㄉㄜ˙ !", ""], [30, "There is an imaginary line around Earth.", "地球周圍有一條假想的線。", "ㄉㄧˋ ㄑㄧㄡˊ ㄓㄡ ㄨㄟˊ ㄧㄡˇ ㄧˋ ㄊㄧㄠˊ ㄐㄧㄚˇ ㄒㄧㄤˇ ㄉㄜ˙ ㄒㄧㄢˋ.", "imaginary|Earth"], [31, "That is the equator.", "那就是赤道。", "ㄋㄚˋ ㄐㄧㄡˋ ㄕˋ ㄔˋ ㄉㄠˋ.", "equator"], [32, "It divides our planet into two hemispheres.", "它把我們的星球分成兩個半球。", "ㄊㄚ ㄅㄚˇ ㄨㄛˇ ㄇㄣ˙ ㄉㄜ˙ ㄒㄧㄥˊ ㄒㄧㄥ ㄈㄣ ㄔㄥˊ ㄌㄧㄤˇ ㄍㄜ˙ ㄅㄢˋ ㄑㄧㄡˊ.", "divide|planet|hemisphere"], [33, "What we see in the sky depends on how far north or south of the equator we are.", "我們在天空看到什麼，取決於我們在赤道以北或以南多遠。", "ㄨㄛˇ ㄇㄣ˙ ㄗㄞˋ ㄊㄧㄢ ㄎㄨㄥ ㄎㄢˋ ㄉㄠˋ ㄕㄣˊ ㄇㄜ˙, ㄑㄩˇ ㄐㄩㄝˊ ㄩˊ ㄨㄛˇ ㄇㄣ˙ ㄗㄞˋ ㄔˋ ㄉㄠˋ ㄧˇ ㄅㄟˇ ㄏㄨㄛˋ ㄧˇ ㄋㄢˊ ㄉㄨㄛ ㄩㄢˇ.", "sky|depend on|equator"], [34, "People in different hemispheres see some different stars and constellations.", "不同半球的人會看到一些不同的星星和星座。", "ㄅㄨˋ ㄊㄨㄥˊ ㄅㄢˋ ㄑㄧㄡˊ ㄉㄜ˙ ㄖㄣˊ ㄏㄨㄟˋ ㄎㄢˋ ㄉㄠˋ ㄧˋ ㄒㄧㄝ ㄅㄨˋ ㄊㄨㄥˊ ㄉㄜ˙ ㄒㄧㄥ ㄒㄧㄥ ㄏㄜˊ ㄒㄧㄥ ㄗㄨㄛˋ.", "hemisphere|star|constellation"], [35, "Why Do Some Stars Look Brighter?", "為什麼有些星星看起來比較亮？", "ㄨㄟˋ ㄕㄣˊ ㄇㄜ˙ ㄧㄡˇ ㄒㄧㄝ ㄒㄧㄥ ㄒㄧㄥ ㄎㄢˋ ㄑㄧˇ ㄌㄞˊ ㄅㄧˇ ㄐㄧㄠˋ ㄌㄧㄤˋ ?", "star|bright"], [36, "Not all stars are the same!", "不是所有星星都一樣！", "ㄅㄨˊ ㄕˋ ㄙㄨㄛˇ ㄧㄡˇ ㄒㄧㄥ ㄒㄧㄥ ㄉㄡ ㄧˊ ㄧㄤˋ !", "star"], [37, "Some are much farther away from Earth than others.", "有些離地球比其他的遠得多。", "ㄧㄡˇ ㄒㄧㄝ ㄌㄧˊ ㄉㄧˋ ㄑㄧㄡˊ ㄅㄧˇ ㄑㄧˊ ㄊㄚ ㄉㄜ˙ ㄩㄢˇ ㄉㄜ˙ ㄉㄨㄛ.", "far away|Earth"], [38, "Some are even much larger than the sun.", "有些甚至比太陽大得多。", "ㄧㄡˇ ㄒㄧㄝ ㄕㄣˋ ㄓˋ ㄅㄧˇ ㄊㄞˋ ㄧㄤˊ ㄉㄚˋ ㄉㄜ˙ ㄉㄨㄛ.", "large"], [39, "Stars are also different temperatures.", "星星也有不同的溫度。", "ㄒㄧㄥ ㄒㄧㄥ ㄧㄝˋ ㄧㄡˇ ㄅㄨˋ ㄊㄨㄥˊ ㄉㄜ˙ ㄨㄣ ㄉㄨˋ.", "star|temperature"], [40, "Some are very hot.", "有些非常熱。", "ㄧㄡˇ ㄒㄧㄝ ㄈㄟ ㄔㄤˊ ㄖㄜˋ.", "hot"], [41, "That makes them shine brighter.", "那讓它們發出更亮的光。", "ㄋㄚˋ ㄖㄤˋ ㄊㄚ ㄇㄣ˙ ㄈㄚ ㄔㄨ ㄍㄥˋ ㄌㄧㄤˋ ㄉㄜ˙ ㄍㄨㄤ.", "shine|bright"], [42, "A star much farther away might look brighter.", "一顆遠得多的星星可能看起來更亮。", "ㄧˋ ㄎㄜ ㄩㄢˇ ㄉㄜ˙ ㄉㄨㄛ ㄉㄜ˙ ㄒㄧㄥ ㄒㄧㄥ ㄎㄜˇ ㄋㄥˊ ㄎㄢˋ ㄑㄧˇ ㄌㄞˊ ㄍㄥˋ ㄌㄧㄤˋ.", "star|far away|bright"], [43, "That is because it is likely hotter than a star that is closer to us.", "那是因為它很可能比離我們更近的一顆星星還要熱。", "ㄋㄚˋ ㄕˋ ㄧㄣ ㄨㄟˋ ㄊㄚ ㄏㄣˇ ㄎㄜˇ ㄋㄥˊ ㄅㄧˇ ㄌㄧˊ ㄨㄛˇ ㄇㄣ˙ ㄍㄥˋ ㄐㄧㄣˋ ㄉㄜ˙ ㄧˋ ㄎㄜ ㄒㄧㄥ ㄒㄧㄥ ㄏㄞˊ ㄧㄠˋ ㄖㄜˋ.", "likely|hot|star|close"], [44, "What Are Planets?", "什麼是行星？", "ㄕㄣˊ ㄇㄜ˙ ㄕˋ ㄒㄧㄥˊ ㄒㄧㄥ ?", "planet"], [45, "Planets are large, round objects that move around the sun.", "行星是又大又圓、繞著太陽轉的物體。", "ㄒㄧㄥˊ ㄒㄧㄥ ㄕˋ ㄧㄡˋ ㄉㄚˋ ㄧㄡˋ ㄩㄢˊ 、 ㄖㄠˋ ㄓㄜ˙ ㄊㄞˋ ㄧㄤˊ ㄓㄨㄢˋ ㄉㄜ˙ ㄨˋ ㄊㄧˇ.", "planet|large|move|object"], [46, "They might look like stars, but they are actually much smaller.", "它們看起來可能像星星，但實際上小得多。", "ㄊㄚ ㄇㄣ˙ ㄎㄢˋ ㄑㄧˇ ㄌㄞˊ ㄎㄜˇ ㄋㄥˊ ㄒㄧㄤˋ ㄒㄧㄥ ㄒㄧㄥ, ㄉㄢˋ ㄕˊ ㄐㄧˋ ㄕㄤˋ ㄒㄧㄠˇ ㄉㄜ˙ ㄉㄨㄛ.", "star"], [47, "Planets do not give off their own light.", "行星不會發出自己的光。", "ㄒㄧㄥˊ ㄒㄧㄥ ㄅㄨˊ ㄏㄨㄟˋ ㄈㄚ ㄔㄨ ㄗˋ ㄐㄧˇ ㄉㄜ˙ ㄍㄨㄤ.", "planet|give off"], [48, "They shine because the sun's light reflects off them.", "它們會發光，是因為太陽的光從它們身上反射。", "ㄊㄚ ㄇㄣ˙ ㄏㄨㄟˋ ㄈㄚ ㄍㄨㄤ, ㄕˋ ㄧㄣ ㄨㄟˋ ㄊㄞˋ ㄧㄤˊ ㄉㄜ˙ ㄍㄨㄤ ㄘㄨㄥˊ ㄊㄚ ㄇㄣ˙ ㄕㄣ ㄕㄤˋ ㄈㄢˇ ㄕㄜˋ.", "shine|reflect"], [49, "They look bright because they are much closer to Earth than stars are.", "它們看起來很亮，是因為它們離地球比星星離地球近得多。", "ㄊㄚ ㄇㄣ˙ ㄎㄢˋ ㄑㄧˇ ㄌㄞˊ ㄏㄣˇ ㄌㄧㄤˋ, ㄕˋ ㄧㄣ ㄨㄟˋ ㄊㄚ ㄇㄣ˙ ㄌㄧˊ ㄉㄧˋ ㄑㄧㄡˊ ㄅㄧˇ ㄒㄧㄥ ㄒㄧㄥ ㄌㄧˊ ㄉㄧˋ ㄑㄧㄡˊ ㄐㄧㄣˋ ㄉㄜ˙ ㄉㄨㄛ.", "bright|close|Earth|star"], [50, "Do Planets Move?", "行星會移動嗎？", "ㄒㄧㄥˊ ㄒㄧㄥ ㄏㄨㄟˋ ㄧˊ ㄉㄨㄥˋ ㄇㄚ˙ ?", "planet|move"], [51, "Watch the same part of the sky at the same time every night.", "每天晚上在同一個時間看天空的同一個地方。", "ㄇㄟˇ ㄊㄧㄢ ㄨㄢˇ ㄕㄤˋ ㄗㄞˋ ㄊㄨㄥˊ ㄧˊ ㄍㄜ˙ ㄕˊ ㄐㄧㄢ ㄎㄢˋ ㄊㄧㄢ ㄎㄨㄥ ㄉㄜ˙ ㄊㄨㄥˊ ㄧˊ ㄍㄜ˙ ㄉㄧˋ ㄈㄤ.", "sky"], [52, "Stars seem to be in the same place.", "星星似乎在同一個地方。", "ㄒㄧㄥ ㄒㄧㄥ ㄙˋ ㄏㄨ ㄗㄞˋ ㄊㄨㄥˊ ㄧˊ ㄍㄜ˙ ㄉㄧˋ ㄈㄤ.", "star|seem"], [53, "But planets seem to move from night to night.", "但行星似乎每天晚上都在移動。", "ㄉㄢˋ ㄒㄧㄥˊ ㄒㄧㄥ ㄙˋ ㄏㄨ ㄇㄟˇ ㄊㄧㄢ ㄨㄢˇ ㄕㄤˋ ㄉㄡ ㄗㄞˋ ㄧˊ ㄉㄨㄥˋ.", "planet|seem|move"], [54, "Planets revolve around the sun.", "行星繞著太陽公轉。", "ㄒㄧㄥˊ ㄒㄧㄥ ㄖㄠˋ ㄓㄜ˙ ㄊㄞˋ ㄧㄤˊ ㄍㄨㄥ ㄓㄨㄢˋ.", "planet|revolve"], [55, "Earth also spins.", "地球也會自轉。", "ㄉㄧˋ ㄑㄧㄡˊ ㄧㄝˋ ㄏㄨㄟˋ ㄗˋ ㄓㄨㄢˋ.", "Earth|spin"], [56, "These movements make planets appear in different parts of the sky.", "這些移動讓行星出現在天空的不同地方。", "ㄓㄜˋ ㄒㄧㄝ ㄧˊ ㄉㄨㄥˋ ㄖㄤˋ ㄒㄧㄥˊ ㄒㄧㄥ ㄔㄨ ㄒㄧㄢˋ ㄗㄞˋ ㄊㄧㄢ ㄎㄨㄥ ㄉㄜ˙ ㄅㄨˋ ㄊㄨㄥˊ ㄉㄧˋ ㄈㄤ.", "move|planet|appear|sky|movement"], [57, "Which Planets Can We See from Earth?", "從地球可以看到哪些行星？", "ㄘㄨㄥˊ ㄉㄧˋ ㄑㄧㄡˊ ㄎㄜˇ ㄧˇ ㄎㄢˋ ㄉㄠˋ ㄋㄚˇ ㄒㄧㄝ ㄒㄧㄥˊ ㄒㄧㄥ ?", "planet|Earth"], [58, "Our solar system is made up of the sun and everything that moves around it.", "我們的太陽系是由太陽和所有繞著它轉的東西組成的。", "ㄨㄛˇ ㄇㄣ˙ ㄉㄜ˙ ㄊㄞˋ ㄧㄤˊ ㄒㄧˋ ㄕˋ ㄧㄡˊ ㄊㄞˋ ㄧㄤˊ ㄏㄜˊ ㄙㄨㄛˇ ㄧㄡˇ ㄖㄠˋ ㄓㄜ˙ ㄊㄚ ㄓㄨㄢˋ ㄉㄜ˙ ㄉㄨㄥ ㄒㄧ ㄗㄨˇ ㄔㄥˊ ㄉㄜ˙.", "solar system|move|is made up of"], [59, "That includes Earth and seven other planets.", "那包括地球和其他七顆行星。", "ㄋㄚˋ ㄅㄠ ㄎㄨㄛˋ ㄉㄧˋ ㄑㄧㄡˊ ㄏㄜˊ ㄑㄧˊ ㄊㄚ ㄑㄧ ㄎㄜ ㄒㄧㄥˊ ㄒㄧㄥ.", "include|Earth|planet"], [60, "From Earth, we can see Mercury, Venus, Mars, Jupiter, and Saturn.", "從地球，我們可以看到水星、金星、火星、木星和土星。", "ㄘㄨㄥˊ ㄉㄧˋ ㄑㄧㄡˊ, ㄨㄛˇ ㄇㄣ˙ ㄎㄜˇ ㄧˇ ㄎㄢˋ ㄉㄠˋ ㄕㄨㄟˇ ㄒㄧㄥ 、 ㄐㄧㄣ ㄒㄧㄥ 、 ㄏㄨㄛˇ ㄒㄧㄥ 、 ㄇㄨˋ ㄒㄧㄥ ㄏㄜˊ ㄊㄨˇ ㄒㄧㄥ.", "Earth|Mercury|Venus|Mars|Jupiter|Saturn"], [61, "The other planets are Uranus and Neptune.", "其他行星是天王星和海王星。", "ㄑㄧˊ ㄊㄚ ㄒㄧㄥˊ ㄒㄧㄥ ㄕˋ ㄊㄧㄢ ㄨㄤˊ ㄒㄧㄥ ㄏㄜˊ ㄏㄞˇ ㄨㄤˊ ㄒㄧㄥ.", "planet|Uranus|Neptune"], [62, "They are too far from Earth to see without a telescope.", "沒有望遠鏡的話，它們離地球太遠了，看不到。", "ㄇㄟˊ ㄧㄡˇ ㄨㄤˋ ㄩㄢˇ ㄐㄧㄥˋ ㄉㄜ˙ ㄏㄨㄚˋ, ㄊㄚ ㄇㄣ˙ ㄌㄧˊ ㄉㄧˋ ㄑㄧㄡˊ ㄊㄞˋ ㄩㄢˇ ㄌㄜ˙, ㄎㄢˋ ㄅㄨˊ ㄉㄠˋ.", "Earth|telescope"]]; const vocab=vocabData.map(a=>({b:a[0],f:a[1],kk:a[2],ipa:a[3],zh:a[4],zy:a[5],c:a[6],pos:a[7],t:a[8]}));
-const sentences=sentsData.map(a=>({id:a[0],raw:a[1],zh:a[2],zy:a[3],ks:a[4]?a[4].split('|').filter(x=>x):[]}));
-let currentFilter='all',searchTerm='',seenSet=new Set();
-function speak(text,lang){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=0.9;speechSynthesis.speak(u);}catch(e){}}
-function escReg(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
-function renderSentences(){
- const container=document.getElementById('sentences');container.innerHTML='';seenSet=new Set();const lowerSearch=searchTerm.toLowerCase();let shown=0;
- sentences.forEach(function(sent){
-  if(searchTerm){const hit=sent.raw.toLowerCase().includes(lowerSearch)||sent.zh.includes(searchTerm)||sent.zy.includes(searchTerm)||sent.ks.join(' ').toLowerCase().includes(lowerSearch);if(!hit)return;}
-  if(currentFilter!=='all'){if(sent.ks.length===0)return;let has=false;for(let i=0;i<sent.ks.length;i++){const v=vocab.find(vv=>vv.b===sent.ks[i]);if(v&&v.c===currentFilter){has=true;break;}}if(!has)return;}
-  let htmlRaw=sent.raw;const placeholders=[];
-  const sortedKs=sent.ks.slice().sort((a,b)=>b.length-a.length);
-  sortedKs.forEach(function(k){
-   const v=vocab.find(vv=>vv.b===k);if(!v)return;const canon=v.b.toLowerCase();const isSeen=seenSet.has(canon);
-   let pats=[]; if(v.f) pats.push(v.f); if(v.b!==v.f) pats.push(v.b);
-   // 延伸變化：單字動詞/名詞的 -s / -es / -ing，確保 moves / moving / spins 等都能對到，只圈核心字
-   if(!v.b.includes(' ')){
-     const base=v.b; const extras=[base+'s', base+'es', base+'ing', base+'ed'];
-     // 處理 e 結尾： move -> moves / moving (去掉 e + ing)
-     if(base.endsWith('e')) extras.push(base.slice(0,-1)+'ing');
-     extras.forEach(e=>{if(!pats.includes(e)) pats.push(e);});
-     // gas -> gases 特別
-     if(base==='gas') pats.push('gases');
-   }
-   pats.forEach(function(pat){
-     if(!pat)return;const isPhrase=pat.includes(' ');const re=new RegExp(isPhrase?escReg(pat):'\\b'+escReg(pat)+'\\b','gi');
-     try{htmlRaw=htmlRaw.replace(re,function(match){const idx=placeholders.length;const ph='__PILL_'+idx+'__';let cls=isSeen?'pill-seen':'pill';if(v.b.includes(' ')||v.b.includes('...'))cls+=' pill-phrase';placeholders.push({ph:ph,html:'<span class="'+cls+'" data-b="'+encodeURIComponent(v.b)+'">'+match+'</span>'});return ph;});}catch(e){}
-   });
-  });
-  placeholders.forEach(function(p){htmlRaw=htmlRaw.split(p.ph).join(p.html);});
-  sortedKs.forEach(function(k){seenSet.add(k.toLowerCase());});
-  const card=document.createElement('div');card.className='card';
-  card.innerHTML='<div class="cardHeader"><span class="cardId">#'+sent.id+'</span><div><button class="tbtn" data-say-en="'+encodeURIComponent(sent.raw)+'">🔊 EN</button> <button class="tbtn" data-say-zh="'+encodeURIComponent(sent.zh)+'">🔊 中</button></div></div><div class="raw">'+htmlRaw+'</div><div class="zh">'+sent.zh+'</div><div class="zy">'+sent.zy+'</div>';
-  container.appendChild(card);shown++;
- });
- if(shown===0)container.innerHTML='<div style="text-align:center;color:#999;padding:20px">沒有符合的句子</div>';
- container.querySelectorAll('[data-b]').forEach(function(el){el.addEventListener('click',function(){openModal(decodeURIComponent(this.getAttribute('data-b')));});});
- container.querySelectorAll('[data-say-en]').forEach(function(b){b.addEventListener('click',function(){speak(decodeURIComponent(this.getAttribute('data-say-en')),'en-US');});});
- container.querySelectorAll('[data-say-zh]').forEach(function(b){b.addEventListener('click',function(){speak(decodeURIComponent(this.getAttribute('data-say-zh')),'zh-TW');});});
-}
-function renderVocab(){
- const grid=document.getElementById('vocabGrid');grid.innerHTML='';const lowerSearch=searchTerm.toLowerCase();let count=0;
- vocab.forEach(function(v){
-  if(currentFilter!=='all'&&v.c!==currentFilter)return;
-  if(searchTerm){const m=v.b.toLowerCase().includes(lowerSearch)||v.f.toLowerCase().includes(lowerSearch)||v.zh.includes(searchTerm)||v.zy.includes(searchTerm);if(!m)return;}
-  count++;const div=document.createElement('div');div.className='vItem';
-  div.innerHTML='<div><div class="vB">'+v.b+' <span style="font-weight:400;color:#888;font-size:12px">/ '+v.f+'</span></div><div class="vMeta"><span class="tag">'+v.c+'</span> <span class="tag">'+v.pos+'</span> <span class="kk">KK '+v.kk+'</span> <span class="kk" style="background:#F0F0F0">IPA '+v.ipa+'</span></div><div class="vMeta">'+v.zh+' <span style="color:#999">'+v.zy+'</span></div><div style="font-size:12px;color:#666;margin-top:4px">💡 '+v.t+'</div></div><div><button class="vBtn" data-v-en="'+encodeURIComponent(v.b)+'">🔊 EN</button> <button class="vBtn" data-v-zh="'+encodeURIComponent(v.zh)+'">🔊 中</button> <button class="vBtn" style="background:#5E35B1;color:#fff" data-v-open="'+encodeURIComponent(v.b)+'">詳情</button></div>';
-  grid.appendChild(div);
- });
- document.getElementById('vocabCount').textContent='共 '+count+' 字';
- grid.querySelectorAll('[data-v-en]').forEach(function(b){b.addEventListener('click',function(){speak(decodeURIComponent(this.getAttribute('data-v-en')),'en-US');});});
- grid.querySelectorAll('[data-v-zh]').forEach(function(b){b.addEventListener('click',function(){speak(decodeURIComponent(this.getAttribute('data-v-zh')),'zh-TW');});});
- grid.querySelectorAll('[data-v-open]').forEach(function(b){b.addEventListener('click',function(){openModal(decodeURIComponent(this.getAttribute('data-v-open')));});});
-}
-function openModal(b){
- const v=vocab.find(vv=>vv.b===b);if(!v)return;const overlay=document.getElementById('modalOverlay');
- overlay.innerHTML='<div class="modal"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:800">📖 '+v.b+'</div><button class="closeBtn" id="closeBtn">✕</button></div><div style="margin-top:10px;font-size:13px">課本形：<b>'+v.f+'</b> → 原型：<b>'+v.b+'</b><br><span class="tag">'+v.c+'</span> <span class="tag">'+v.pos+'</span></div><div style="margin-top:8px"><span class="kk">KK '+v.kk+'</span> <span class="kk" style="margin-left:6px;background:#F0F0F0">IPA '+v.ipa+'</span></div><div style="margin-top:10px;font-size:16px;font-weight:700">'+v.zh+' <span style="font-weight:400;color:#8A7A6A;font-size:13px">'+v.zy+'</span></div><div class="speakRow"><button class="speakBtn primary" data-me="'+encodeURIComponent(v.b)+'">🔊 EN 念</button><button class="speakBtn" data-mz="'+encodeURIComponent(v.zh)+'">🔊 中文</button></div><div class="t">💡 '+v.t+'</div></div>';
- overlay.classList.add('show');overlay.onclick=function(e){if(e.target===overlay)closeModal();};document.getElementById('closeBtn').onclick=closeModal;
- overlay.querySelectorAll('[data-me]').forEach(function(b){b.addEventListener('click',function(){speak(decodeURIComponent(this.getAttribute('data-me')),'en-US');});});
- overlay.querySelectorAll('[data-mz]').forEach(function(b){b.addEventListener('click',function(){speak(decodeURIComponent(this.getAttribute('data-mz')),'zh-TW');});});
-}
-function closeModal(){const o=document.getElementById('modalOverlay');o.classList.remove('show');o.innerHTML='';}
-document.getElementById('searchBox').addEventListener('input',function(e){searchTerm=e.target.value.trim();renderSentences();renderVocab();});
-document.querySelectorAll('.chip').forEach(function(ch){ch.addEventListener('click',function(){document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));if(currentFilter===ch.dataset.c&&ch.dataset.c!=='all'){currentFilter='all';document.querySelector('[data-c="all"]').classList.add('active');}else{currentFilter=ch.dataset.c;ch.classList.add('active');}renderSentences();renderVocab();});});
-window.addEventListener('DOMContentLoaded',function(){renderSentences();renderVocab();if('speechSynthesis' in window){speechSynthesis.getVoices();}});
-</script><div class="footer">Stars, Planets, and Their Patterns · 全本 63 句 · 單字 54 字 · 單一檔案離線可開</div>
+const DATA = {"meta": {"key": "stars", "tag": "myON"}, "sections": [{"id": "A", "emoji": "⭐", "zh": "什麼是星星？", "en": "What Are Stars?", "desc": "又大又熱、自己會發光的氣體球", "range": [1, 9], "color": "#f9a825"}, {"id": "B", "emoji": "✨", "zh": "什麼是星座？", "en": "What Are Constellations?", "desc": "星星排成的圖案，一共 88 個", "range": [10, 17], "color": "#ab47bc"}, {"id": "C", "emoji": "🌀", "zh": "星星會動嗎？", "en": "Do Stars Move?", "desc": "不是星星在動，是地球在轉！", "range": [18, 28], "color": "#26a69a"}, {"id": "D", "emoji": "🌍", "zh": "南半球、北半球", "en": "Different Parts of Earth", "desc": "赤道把地球分成兩個半球", "range": [29, 35], "color": "#1e88e5"}, {"id": "E", "emoji": "🔆", "zh": "為什麼有些星星比較亮？", "en": "Why Do Some Stars Look Brighter?", "desc": "遠近、大小、溫度都不一樣", "range": [36, 44], "color": "#ef6c00"}, {"id": "F", "emoji": "🪐", "zh": "什麼是行星？", "en": "What Are Planets?", "desc": "繞著太陽轉，自己不會發光", "range": [45, 50], "color": "#7e57c2"}, {"id": "G", "emoji": "🌙", "zh": "行星會動嗎？", "en": "Do Planets Move?", "desc": "每天晚上換一個位置", "range": [51, 57], "color": "#3949ab"}, {"id": "H", "emoji": "🔭", "zh": "看得到哪些行星？", "en": "Which Planets Can We See?", "desc": "水金火木土，天王海王要望遠鏡", "range": [58, 63], "color": "#5d4037"}], "sentences": [{"n": 1, "en": "STARS, PLANETS, and Their Patterns", "zh": "星星、行星和它們的圖案（書名）", "z": ["ㄒㄧㄥ", "ㄒㄧㄥ", "", "ㄒㄧㄥˊ", "ㄒㄧㄥ", "ㄏㄜˊ", "ㄊㄚ", "ㄇㄣ˙", "ㄉㄜ˙", "ㄊㄨˊ", "ㄢˋ", "", "ㄕㄨ", "ㄇㄧㄥˊ", ""], "w": [], "f": [], "sec": "A"}, {"n": 2, "en": "What Are Stars?", "zh": "什麼是星星？", "z": ["ㄕㄣˊ", "ㄇㄜ˙", "ㄕˋ", "ㄒㄧㄥ", "ㄒㄧㄥ", ""], "w": ["star"], "f": ["Stars"], "sec": "A"}, {"n": 3, "en": "Look up at the sky on a clear night.", "zh": "抬頭看看晴朗夜晚的天空。", "z": ["ㄊㄞˊ", "ㄊㄡˊ", "ㄎㄢˋ", "ㄎㄢˋ", "ㄑㄧㄥˊ", "ㄌㄤˇ", "ㄧㄝˋ", "ㄨㄢˇ", "ㄉㄜ˙", "ㄊㄧㄢ", "ㄎㄨㄥ", ""], "w": ["sky", "clear"], "f": ["sky", "clear"], "sec": "A"}, {"n": 4, "en": "Most of the dots of light you see are stars.", "zh": "你看到的大部分光點都是星星。", "z": ["ㄋㄧˇ", "ㄎㄢˋ", "ㄉㄠˋ", "ㄉㄜ˙", "ㄉㄚˋ", "ㄅㄨˋ", "ㄈㄣˋ", "ㄍㄨㄤ", "ㄉㄧㄢˇ", "ㄉㄡ", "ㄕˋ", "ㄒㄧㄥ", "ㄒㄧㄥ", ""], "w": ["dot", "star"], "f": ["dots", "stars"], "sec": "A"}, {"n": 5, "en": "Stars are huge, glowing balls of bright, hot gases.", "zh": "星星是巨大的、發光的、由明亮又熱的氣體組成的球。", "z": ["ㄒㄧㄥ", "ㄒㄧㄥ", "ㄕˋ", "ㄐㄩˋ", "ㄉㄚˋ", "ㄉㄜ˙", "", "ㄈㄚ", "ㄍㄨㄤ", "ㄉㄜ˙", "", "ㄧㄡˊ", "ㄇㄧㄥˊ", "ㄌㄧㄤˋ", "ㄧㄡˋ", "ㄖㄜˋ", "ㄉㄜ˙", "ㄑㄧˋ", "ㄊㄧˇ", "ㄗㄨˇ", "ㄔㄥˊ", "ㄉㄜ˙", "ㄑㄧㄡˊ", ""], "w": ["star", "huge", "glow", "ball", "bright", "hot", "gas"], "f": ["Stars", "huge", "glowing", "balls", "bright", "hot", "gases"], "sec": "A"}, {"n": 6, "en": "They make their own heat and light.", "zh": "它們自己產生熱和光。", "z": ["ㄊㄚ", "ㄇㄣ˙", "ㄗˋ", "ㄐㄧˇ", "ㄔㄢˇ", "ㄕㄥ", "ㄖㄜˋ", "ㄏㄜˊ", "ㄍㄨㄤ", ""], "w": ["heat"], "f": ["heat"], "sec": "A"}, {"n": 7, "en": "We usually only see stars at night.", "zh": "我們通常只在晚上看到星星。", "z": ["ㄨㄛˇ", "ㄇㄣ˙", "ㄊㄨㄥ", "ㄔㄤˊ", "ㄓˇ", "ㄗㄞˋ", "ㄨㄢˇ", "ㄕㄤ˙", "ㄎㄢˋ", "ㄉㄠˋ", "ㄒㄧㄥ", "ㄒㄧㄥ", ""], "w": ["usually", "star"], "f": ["usually", "stars"], "sec": "A"}, {"n": 8, "en": "They are in the sky during the day too.", "zh": "白天它們也在天空中。", "z": ["ㄅㄞˊ", "ㄊㄧㄢ", "ㄊㄚ", "ㄇㄣ˙", "ㄧㄝˇ", "ㄗㄞˋ", "ㄊㄧㄢ", "ㄎㄨㄥ", "ㄓㄨㄥ", ""], "w": ["sky"], "f": ["sky"], "sec": "A"}, {"n": 9, "en": "The sun makes the sky too bright for us to see them.", "zh": "太陽讓天空太亮了，所以我們看不到它們。", "z": ["ㄊㄞˋ", "ㄧㄤˊ", "ㄖㄤˋ", "ㄊㄧㄢ", "ㄎㄨㄥ", "ㄊㄞˋ", "ㄌㄧㄤˋ", "ㄌㄜ˙", "", "ㄙㄨㄛˇ", "ㄧˇ", "ㄨㄛˇ", "ㄇㄣ˙", "ㄎㄢˋ", "ㄅㄨˊ", "ㄉㄠˋ", "ㄊㄚ", "ㄇㄣ˙", ""], "w": ["sky", "bright"], "f": ["sky", "bright"], "sec": "A"}, {"n": 10, "en": "What Are Constellations?", "zh": "什麼是星座？", "z": ["ㄕㄣˊ", "ㄇㄜ˙", "ㄕˋ", "ㄒㄧㄥ", "ㄗㄨㄛˋ", ""], "w": ["constellation"], "f": ["Constellations"], "sec": "B"}, {"n": 11, "en": "Groups of stars appear to form patterns.", "zh": "一群星星看起來會形成圖案。", "z": ["ㄧˋ", "ㄑㄩㄣˊ", "ㄒㄧㄥ", "ㄒㄧㄥ", "ㄎㄢˋ", "ㄑㄧˇ", "ㄌㄞ˙", "ㄏㄨㄟˋ", "ㄒㄧㄥˊ", "ㄔㄥˊ", "ㄊㄨˊ", "ㄢˋ", ""], "w": ["star", "appear", "form", "pattern"], "f": ["stars", "appear", "form", "patterns"], "sec": "B"}, {"n": 12, "en": "These are called constellations.", "zh": "這些叫做星座。", "z": ["ㄓㄜˋ", "ㄒㄧㄝ", "ㄐㄧㄠˋ", "ㄗㄨㄛˋ", "ㄒㄧㄥ", "ㄗㄨㄛˋ", ""], "w": ["constellation"], "f": ["constellations"], "sec": "B"}, {"n": 13, "en": "They can look like objects, animals, or people.", "zh": "它們看起來可以像物品、動物或人。", "z": ["ㄊㄚ", "ㄇㄣ˙", "ㄎㄢˋ", "ㄑㄧˇ", "ㄌㄞ˙", "ㄎㄜˇ", "ㄧˇ", "ㄒㄧㄤˋ", "ㄨˋ", "ㄆㄧㄣˇ", "", "ㄉㄨㄥˋ", "ㄨˋ", "ㄏㄨㄛˋ", "ㄖㄣˊ", ""], "w": ["object"], "f": ["objects"], "sec": "B"}, {"n": 14, "en": "There are 88 official constellations.", "zh": "總共有 88 個官方認定的星座。", "z": ["ㄗㄨㄥˇ", "ㄍㄨㄥˋ", "ㄧㄡˇ", "", "", "", "", "ㄍㄜˋ", "ㄍㄨㄢ", "ㄈㄤ", "ㄖㄣˋ", "ㄉㄧㄥˋ", "ㄉㄜ˙", "ㄒㄧㄥ", "ㄗㄨㄛˋ", ""], "w": ["official", "constellation"], "f": ["official", "constellations"], "sec": "B"}, {"n": 15, "en": "Some stars in the same constellation might be close together.", "zh": "同一個星座裡的有些星星可能靠得很近。", "z": ["ㄊㄨㄥˊ", "ㄧˊ", "ㄍㄜˋ", "ㄒㄧㄥ", "ㄗㄨㄛˋ", "ㄌㄧˇ", "ㄉㄜ˙", "ㄧㄡˇ", "ㄒㄧㄝ", "ㄒㄧㄥ", "ㄒㄧㄥ", "ㄎㄜˇ", "ㄋㄥˊ", "ㄎㄠˋ", "ㄉㄜ˙", "ㄏㄣˇ", "ㄐㄧㄣˋ", ""], "w": ["star", "constellation", "close"], "f": ["stars", "constellation", "close"], "sec": "B"}, {"n": 16, "en": "But most are very far away from each other.", "zh": "但大部分彼此相距非常遠。", "z": ["ㄉㄢˋ", "ㄉㄚˋ", "ㄅㄨˋ", "ㄈㄣˋ", "ㄅㄧˇ", "ㄘˇ", "ㄒㄧㄤ", "ㄐㄩˋ", "ㄈㄟ", "ㄔㄤˊ", "ㄩㄢˇ", ""], "w": ["far away", "each other"], "f": ["far away", "each other"], "sec": "B"}, {"n": 17, "en": "Ursa Major constellation", "zh": "大熊座", "z": ["ㄉㄚˋ", "ㄒㄩㄥˊ", "ㄗㄨㄛˋ"], "w": ["Ursa Major", "constellation"], "f": ["Ursa Major", "constellation"], "sec": "B"}, {"n": 18, "en": "Do Stars Move?", "zh": "星星會移動嗎？", "z": ["ㄒㄧㄥ", "ㄒㄧㄥ", "ㄏㄨㄟˋ", "ㄧˊ", "ㄉㄨㄥˋ", "ㄇㄚ˙", ""], "w": ["star", "move"], "f": ["Stars", "Move"], "sec": "C"}, {"n": 19, "en": "Find a constellation in the sky.", "zh": "在天空中找到一個星座。", "z": ["ㄗㄞˋ", "ㄊㄧㄢ", "ㄎㄨㄥ", "ㄓㄨㄥ", "ㄓㄠˇ", "ㄉㄠˋ", "ㄧˊ", "ㄍㄜˋ", "ㄒㄧㄥ", "ㄗㄨㄛˋ", ""], "w": ["constellation", "sky"], "f": ["constellation", "sky"], "sec": "C"}, {"n": 20, "en": "Look again a few hours later.", "zh": "幾個小時後再看一次。", "z": ["ㄐㄧˇ", "ㄍㄜˋ", "ㄒㄧㄠˇ", "ㄕˊ", "ㄏㄡˋ", "ㄗㄞˋ", "ㄎㄢˋ", "ㄧˊ", "ㄘˋ", ""], "w": [], "f": [], "sec": "C"}, {"n": 21, "en": "Those stars will be in a different part of the sky.", "zh": "那些星星會在天空的不同地方。", "z": ["ㄋㄚˋ", "ㄒㄧㄝ", "ㄒㄧㄥ", "ㄒㄧㄥ", "ㄏㄨㄟˋ", "ㄗㄞˋ", "ㄊㄧㄢ", "ㄎㄨㄥ", "ㄉㄜ˙", "ㄅㄨˋ", "ㄊㄨㄥˊ", "ㄉㄧˋ", "ㄈㄤ", ""], "w": ["star", "sky"], "f": ["stars", "sky"], "sec": "C"}, {"n": 22, "en": "The stars aren't moving.", "zh": "星星並沒有在移動。", "z": ["ㄒㄧㄥ", "ㄒㄧㄥ", "ㄅㄧㄥˋ", "ㄇㄟˊ", "ㄧㄡˇ", "ㄗㄞˋ", "ㄧˊ", "ㄉㄨㄥˋ", ""], "w": ["star", "move"], "f": ["stars", "moving"], "sec": "C"}, {"n": 23, "en": "We are!", "zh": "是我們在動！", "z": ["ㄕˋ", "ㄨㄛˇ", "ㄇㄣ˙", "ㄗㄞˋ", "ㄉㄨㄥˋ", ""], "w": [], "f": [], "sec": "C"}, {"n": 24, "en": "Earth spins.", "zh": "地球在自轉。", "z": ["ㄉㄧˋ", "ㄑㄧㄡˊ", "ㄗㄞˋ", "ㄗˋ", "ㄓㄨㄢˋ", ""], "w": ["Earth", "spin"], "f": ["Earth", "spins"], "sec": "C"}, {"n": 25, "en": "That makes it seem like stars are moving across the sky.", "zh": "那讓它看起來好像星星正穿過天空在移動。", "z": ["ㄋㄚˋ", "ㄖㄤˋ", "ㄊㄚ", "ㄎㄢˋ", "ㄑㄧˇ", "ㄌㄞ˙", "ㄏㄠˇ", "ㄒㄧㄤˋ", "ㄒㄧㄥ", "ㄒㄧㄥ", "ㄓㄥˋ", "ㄔㄨㄢ", "ㄍㄨㄛˋ", "ㄊㄧㄢ", "ㄎㄨㄥ", "ㄗㄞˋ", "ㄧˊ", "ㄉㄨㄥˋ", ""], "w": ["seem", "star", "move", "across", "sky"], "f": ["seem", "stars", "moving", "across", "sky"], "sec": "C"}, {"n": 26, "en": "Earth moves around the sun too.", "zh": "地球也會繞著太陽轉。", "z": ["ㄉㄧˋ", "ㄑㄧㄡˊ", "ㄧㄝˇ", "ㄏㄨㄟˋ", "ㄖㄠˋ", "ㄓㄜ˙", "ㄊㄞˋ", "ㄧㄤˊ", "ㄓㄨㄢˋ", ""], "w": ["Earth", "move"], "f": ["Earth", "moves"], "sec": "C"}, {"n": 27, "en": "That makes constellations move throughout the year.", "zh": "那讓星座在一整年裡移動。", "z": ["ㄋㄚˋ", "ㄖㄤˋ", "ㄒㄧㄥ", "ㄗㄨㄛˋ", "ㄗㄞˋ", "ㄧˋ", "ㄓㄥˇ", "ㄋㄧㄢˊ", "ㄌㄧˇ", "ㄧˊ", "ㄉㄨㄥˋ", ""], "w": ["constellation", "move", "throughout"], "f": ["constellations", "move", "throughout"], "sec": "C"}, {"n": 28, "en": "Orion constellation", "zh": "獵戶座", "z": ["ㄌㄧㄝˋ", "ㄏㄨˋ", "ㄗㄨㄛˋ"], "w": ["Orion", "constellation"], "f": ["Orion", "constellation"], "sec": "C"}, {"n": 29, "en": "Do We See Different Stars from Different Parts of Earth?", "zh": "我們從地球不同地方會看到不同的星星嗎？", "z": ["ㄨㄛˇ", "ㄇㄣ˙", "ㄘㄨㄥˊ", "ㄉㄧˋ", "ㄑㄧㄡˊ", "ㄅㄨˋ", "ㄊㄨㄥˊ", "ㄉㄧˋ", "ㄈㄤ", "ㄏㄨㄟˋ", "ㄎㄢˋ", "ㄉㄠˋ", "ㄅㄨˋ", "ㄊㄨㄥˊ", "ㄉㄜ˙", "ㄒㄧㄥ", "ㄒㄧㄥ", "ㄇㄚ˙", ""], "w": ["star", "Earth"], "f": ["Stars", "Earth"], "sec": "D"}, {"n": 30, "en": "Yes!", "zh": "是的！", "z": ["ㄕˋ", "ㄉㄜ˙", ""], "w": [], "f": [], "sec": "D"}, {"n": 31, "en": "There is an imaginary line around Earth.", "zh": "地球周圍有一條假想的線。", "z": ["ㄉㄧˋ", "ㄑㄧㄡˊ", "ㄓㄡ", "ㄨㄟˊ", "ㄧㄡˇ", "ㄧˋ", "ㄊㄧㄠˊ", "ㄐㄧㄚˇ", "ㄒㄧㄤˇ", "ㄉㄜ˙", "ㄒㄧㄢˋ", ""], "w": ["imaginary", "Earth"], "f": ["imaginary", "Earth"], "sec": "D"}, {"n": 32, "en": "That is the equator.", "zh": "那就是赤道。", "z": ["ㄋㄚˋ", "ㄐㄧㄡˋ", "ㄕˋ", "ㄔˋ", "ㄉㄠˋ", ""], "w": ["equator"], "f": ["equator"], "sec": "D"}, {"n": 33, "en": "It divides our planet into two hemispheres.", "zh": "它把我們的星球分成兩個半球。", "z": ["ㄊㄚ", "ㄅㄚˇ", "ㄨㄛˇ", "ㄇㄣ˙", "ㄉㄜ˙", "ㄒㄧㄥ", "ㄑㄧㄡˊ", "ㄈㄣ", "ㄔㄥˊ", "ㄌㄧㄤˇ", "ㄍㄜˋ", "ㄅㄢˋ", "ㄑㄧㄡˊ", ""], "w": ["divide", "planet", "hemisphere"], "f": ["divides", "planet", "hemispheres"], "sec": "D"}, {"n": 34, "en": "What we see in the sky depends on how far north or south of the equator we are.", "zh": "我們在天空看到什麼，取決於我們在赤道以北或以南多遠。", "z": ["ㄨㄛˇ", "ㄇㄣ˙", "ㄗㄞˋ", "ㄊㄧㄢ", "ㄎㄨㄥ", "ㄎㄢˋ", "ㄉㄠˋ", "ㄕㄣˊ", "ㄇㄜ˙", "", "ㄑㄩˇ", "ㄐㄩㄝˊ", "ㄩˊ", "ㄨㄛˇ", "ㄇㄣ˙", "ㄗㄞˋ", "ㄔˋ", "ㄉㄠˋ", "ㄧˇ", "ㄅㄟˇ", "ㄏㄨㄛˋ", "ㄧˇ", "ㄋㄢˊ", "ㄉㄨㄛ", "ㄩㄢˇ", ""], "w": ["sky", "depend on", "equator"], "f": ["sky", "depends on", "equator"], "sec": "D"}, {"n": 35, "en": "People in different hemispheres see some different stars and constellations.", "zh": "不同半球的人會看到一些不同的星星和星座。", "z": ["ㄅㄨˋ", "ㄊㄨㄥˊ", "ㄅㄢˋ", "ㄑㄧㄡˊ", "ㄉㄜ˙", "ㄖㄣˊ", "ㄏㄨㄟˋ", "ㄎㄢˋ", "ㄉㄠˋ", "ㄧˋ", "ㄒㄧㄝ", "ㄅㄨˋ", "ㄊㄨㄥˊ", "ㄉㄜ˙", "ㄒㄧㄥ", "ㄒㄧㄥ", "ㄏㄜˊ", "ㄒㄧㄥ", "ㄗㄨㄛˋ", ""], "w": ["hemisphere", "star", "constellation"], "f": ["hemispheres", "stars", "constellations"], "sec": "D"}, {"n": 36, "en": "Why Do Some Stars Look Brighter?", "zh": "為什麼有些星星看起來比較亮？", "z": ["ㄨㄟˋ", "ㄕㄣˊ", "ㄇㄜ˙", "ㄧㄡˇ", "ㄒㄧㄝ", "ㄒㄧㄥ", "ㄒㄧㄥ", "ㄎㄢˋ", "ㄑㄧˇ", "ㄌㄞ˙", "ㄅㄧˇ", "ㄐㄧㄠˋ", "ㄌㄧㄤˋ", ""], "w": ["star", "bright"], "f": ["Stars", "Brighter"], "sec": "E"}, {"n": 37, "en": "Not all stars are the same!", "zh": "不是所有星星都一樣！", "z": ["ㄅㄨˊ", "ㄕˋ", "ㄙㄨㄛˇ", "ㄧㄡˇ", "ㄒㄧㄥ", "ㄒㄧㄥ", "ㄉㄡ", "ㄧˊ", "ㄧㄤˋ", ""], "w": ["star"], "f": ["stars"], "sec": "E"}, {"n": 38, "en": "Some are much farther away from Earth than others.", "zh": "有些離地球比其他的遠得多。", "z": ["ㄧㄡˇ", "ㄒㄧㄝ", "ㄌㄧˊ", "ㄉㄧˋ", "ㄑㄧㄡˊ", "ㄅㄧˇ", "ㄑㄧˊ", "ㄊㄚ", "ㄉㄜ˙", "ㄩㄢˇ", "ㄉㄜ˙", "ㄉㄨㄛ", ""], "w": ["far away", "Earth"], "f": ["farther away", "Earth"], "sec": "E"}, {"n": 39, "en": "Some are even much larger than the sun.", "zh": "有些甚至比太陽大得多。", "z": ["ㄧㄡˇ", "ㄒㄧㄝ", "ㄕㄣˋ", "ㄓˋ", "ㄅㄧˇ", "ㄊㄞˋ", "ㄧㄤˊ", "ㄉㄚˋ", "ㄉㄜ˙", "ㄉㄨㄛ", ""], "w": ["large"], "f": ["larger"], "sec": "E"}, {"n": 40, "en": "Stars are also different temperatures.", "zh": "星星也有不同的溫度。", "z": ["ㄒㄧㄥ", "ㄒㄧㄥ", "ㄧㄝˇ", "ㄧㄡˇ", "ㄅㄨˋ", "ㄊㄨㄥˊ", "ㄉㄜ˙", "ㄨㄣ", "ㄉㄨˋ", ""], "w": ["star", "temperature"], "f": ["Stars", "temperatures"], "sec": "E"}, {"n": 41, "en": "Some are very hot.", "zh": "有些非常熱。", "z": ["ㄧㄡˇ", "ㄒㄧㄝ", "ㄈㄟ", "ㄔㄤˊ", "ㄖㄜˋ", ""], "w": ["hot"], "f": ["hot"], "sec": "E"}, {"n": 42, "en": "That makes them shine brighter.", "zh": "那讓它們發出更亮的光。", "z": ["ㄋㄚˋ", "ㄖㄤˋ", "ㄊㄚ", "ㄇㄣ˙", "ㄈㄚ", "ㄔㄨ", "ㄍㄥˋ", "ㄌㄧㄤˋ", "ㄉㄜ˙", "ㄍㄨㄤ", ""], "w": ["shine", "bright"], "f": ["shine", "brighter"], "sec": "E"}, {"n": 43, "en": "A star much farther away might look brighter.", "zh": "一顆遠得多的星星可能看起來更亮。", "z": ["ㄧˋ", "ㄎㄜ", "ㄩㄢˇ", "ㄉㄜ˙", "ㄉㄨㄛ", "ㄉㄜ˙", "ㄒㄧㄥ", "ㄒㄧㄥ", "ㄎㄜˇ", "ㄋㄥˊ", "ㄎㄢˋ", "ㄑㄧˇ", "ㄌㄞ˙", "ㄍㄥˋ", "ㄌㄧㄤˋ", ""], "w": ["star", "far away", "bright"], "f": ["star", "farther away", "brighter"], "sec": "E"}, {"n": 44, "en": "That is because it is likely hotter than a star that is closer to us.", "zh": "那是因為它很可能比離我們更近的一顆星星還要熱。", "z": ["ㄋㄚˋ", "ㄕˋ", "ㄧㄣ", "ㄨㄟˋ", "ㄊㄚ", "ㄏㄣˇ", "ㄎㄜˇ", "ㄋㄥˊ", "ㄅㄧˇ", "ㄌㄧˊ", "ㄨㄛˇ", "ㄇㄣ˙", "ㄍㄥˋ", "ㄐㄧㄣˋ", "ㄉㄜ˙", "ㄧˋ", "ㄎㄜ", "ㄒㄧㄥ", "ㄒㄧㄥ", "ㄏㄞˊ", "ㄧㄠˋ", "ㄖㄜˋ", ""], "w": ["likely", "hot", "star", "close"], "f": ["likely", "hotter", "star", "closer"], "sec": "E"}, {"n": 45, "en": "What Are Planets?", "zh": "什麼是行星？", "z": ["ㄕㄣˊ", "ㄇㄜ˙", "ㄕˋ", "ㄒㄧㄥˊ", "ㄒㄧㄥ", ""], "w": ["planet"], "f": ["Planets"], "sec": "F"}, {"n": 46, "en": "Planets are large, round objects that move around the sun.", "zh": "行星是又大又圓、繞著太陽轉的物體。", "z": ["ㄒㄧㄥˊ", "ㄒㄧㄥ", "ㄕˋ", "ㄧㄡˋ", "ㄉㄚˋ", "ㄧㄡˋ", "ㄩㄢˊ", "", "ㄖㄠˋ", "ㄓㄜ˙", "ㄊㄞˋ", "ㄧㄤˊ", "ㄓㄨㄢˋ", "ㄉㄜ˙", "ㄨˋ", "ㄊㄧˇ", ""], "w": ["planet", "large", "move", "object"], "f": ["Planets", "large", "move", "objects"], "sec": "F"}, {"n": 47, "en": "They might look like stars, but they are actually much smaller.", "zh": "它們看起來可能像星星，但實際上小得多。", "z": ["ㄊㄚ", "ㄇㄣ˙", "ㄎㄢˋ", "ㄑㄧˇ", "ㄌㄞ˙", "ㄎㄜˇ", "ㄋㄥˊ", "ㄒㄧㄤˋ", "ㄒㄧㄥ", "ㄒㄧㄥ", "", "ㄉㄢˋ", "ㄕˊ", "ㄐㄧˋ", "ㄕㄤˋ", "ㄒㄧㄠˇ", "ㄉㄜ˙", "ㄉㄨㄛ", ""], "w": ["star"], "f": ["stars"], "sec": "F"}, {"n": 48, "en": "Planets do not give off their own light.", "zh": "行星不會發出自己的光。", "z": ["ㄒㄧㄥˊ", "ㄒㄧㄥ", "ㄅㄨˊ", "ㄏㄨㄟˋ", "ㄈㄚ", "ㄔㄨ", "ㄗˋ", "ㄐㄧˇ", "ㄉㄜ˙", "ㄍㄨㄤ", ""], "w": ["planet", "give off"], "f": ["Planets", "give off"], "sec": "F"}, {"n": 49, "en": "They shine because the sun's light reflects off them.", "zh": "它們會發光，是因為太陽的光從它們身上反射。", "z": ["ㄊㄚ", "ㄇㄣ˙", "ㄏㄨㄟˋ", "ㄈㄚ", "ㄍㄨㄤ", "", "ㄕˋ", "ㄧㄣ", "ㄨㄟˋ", "ㄊㄞˋ", "ㄧㄤˊ", "ㄉㄜ˙", "ㄍㄨㄤ", "ㄘㄨㄥˊ", "ㄊㄚ", "ㄇㄣ˙", "ㄕㄣ", "ㄕㄤˋ", "ㄈㄢˇ", "ㄕㄜˋ", ""], "w": ["shine", "reflect"], "f": ["shine", "reflects"], "sec": "F"}, {"n": 50, "en": "They look bright because they are much closer to Earth than stars are.", "zh": "它們看起來很亮，是因為它們離地球比星星離地球近得多。", "z": ["ㄊㄚ", "ㄇㄣ˙", "ㄎㄢˋ", "ㄑㄧˇ", "ㄌㄞ˙", "ㄏㄣˇ", "ㄌㄧㄤˋ", "", "ㄕˋ", "ㄧㄣ", "ㄨㄟˋ", "ㄊㄚ", "ㄇㄣ˙", "ㄌㄧˊ", "ㄉㄧˋ", "ㄑㄧㄡˊ", "ㄅㄧˇ", "ㄒㄧㄥ", "ㄒㄧㄥ", "ㄌㄧˊ", "ㄉㄧˋ", "ㄑㄧㄡˊ", "ㄐㄧㄣˋ", "ㄉㄜ˙", "ㄉㄨㄛ", ""], "w": ["bright", "close", "Earth", "star"], "f": ["bright", "closer", "Earth", "stars"], "sec": "F"}, {"n": 51, "en": "Do Planets Move?", "zh": "行星會移動嗎？", "z": ["ㄒㄧㄥˊ", "ㄒㄧㄥ", "ㄏㄨㄟˋ", "ㄧˊ", "ㄉㄨㄥˋ", "ㄇㄚ˙", ""], "w": ["planet", "move"], "f": ["Planets", "Move"], "sec": "G"}, {"n": 52, "en": "Watch the same part of the sky at the same time every night.", "zh": "每天晚上在同一個時間看天空的同一個地方。", "z": ["ㄇㄟˇ", "ㄊㄧㄢ", "ㄨㄢˇ", "ㄕㄤ˙", "ㄗㄞˋ", "ㄊㄨㄥˊ", "ㄧˊ", "ㄍㄜˋ", "ㄕˊ", "ㄐㄧㄢ", "ㄎㄢˋ", "ㄊㄧㄢ", "ㄎㄨㄥ", "ㄉㄜ˙", "ㄊㄨㄥˊ", "ㄧˊ", "ㄍㄜˋ", "ㄉㄧˋ", "ㄈㄤ", ""], "w": ["sky"], "f": ["sky"], "sec": "G"}, {"n": 53, "en": "Stars seem to be in the same place.", "zh": "星星似乎在同一個地方。", "z": ["ㄒㄧㄥ", "ㄒㄧㄥ", "ㄙˋ", "ㄏㄨ", "ㄗㄞˋ", "ㄊㄨㄥˊ", "ㄧˊ", "ㄍㄜˋ", "ㄉㄧˋ", "ㄈㄤ", ""], "w": ["star", "seem"], "f": ["Stars", "seem"], "sec": "G"}, {"n": 54, "en": "But planets seem to move from night to night.", "zh": "但行星似乎每天晚上都在移動。", "z": ["ㄉㄢˋ", "ㄒㄧㄥˊ", "ㄒㄧㄥ", "ㄙˋ", "ㄏㄨ", "ㄇㄟˇ", "ㄊㄧㄢ", "ㄨㄢˇ", "ㄕㄤ˙", "ㄉㄡ", "ㄗㄞˋ", "ㄧˊ", "ㄉㄨㄥˋ", ""], "w": ["planet", "seem", "move"], "f": ["planets", "seem", "move"], "sec": "G"}, {"n": 55, "en": "Planets revolve around the sun.", "zh": "行星繞著太陽公轉。", "z": ["ㄒㄧㄥˊ", "ㄒㄧㄥ", "ㄖㄠˋ", "ㄓㄜ˙", "ㄊㄞˋ", "ㄧㄤˊ", "ㄍㄨㄥ", "ㄓㄨㄢˋ", ""], "w": ["planet", "revolve"], "f": ["Planets", "revolve"], "sec": "G"}, {"n": 56, "en": "Earth also spins.", "zh": "地球也會自轉。", "z": ["ㄉㄧˋ", "ㄑㄧㄡˊ", "ㄧㄝˇ", "ㄏㄨㄟˋ", "ㄗˋ", "ㄓㄨㄢˋ", ""], "w": ["Earth", "spin"], "f": ["Earth", "spins"], "sec": "G"}, {"n": 57, "en": "These movements make planets appear in different parts of the sky.", "zh": "這些移動讓行星出現在天空的不同地方。", "z": ["ㄓㄜˋ", "ㄒㄧㄝ", "ㄧˊ", "ㄉㄨㄥˋ", "ㄖㄤˋ", "ㄒㄧㄥˊ", "ㄒㄧㄥ", "ㄔㄨ", "ㄒㄧㄢˋ", "ㄗㄞˋ", "ㄊㄧㄢ", "ㄎㄨㄥ", "ㄉㄜ˙", "ㄅㄨˋ", "ㄊㄨㄥˊ", "ㄉㄧˋ", "ㄈㄤ", ""], "w": ["planet", "appear", "sky", "movement"], "f": ["planets", "appear", "sky", "movements"], "sec": "G"}, {"n": 58, "en": "Which Planets Can We See from Earth?", "zh": "從地球可以看到哪些行星？", "z": ["ㄘㄨㄥˊ", "ㄉㄧˋ", "ㄑㄧㄡˊ", "ㄎㄜˇ", "ㄧˇ", "ㄎㄢˋ", "ㄉㄠˋ", "ㄋㄚˇ", "ㄒㄧㄝ", "ㄒㄧㄥˊ", "ㄒㄧㄥ", ""], "w": ["planet", "Earth"], "f": ["Planets", "Earth"], "sec": "H"}, {"n": 59, "en": "Our solar system is made up of the sun and everything that moves around it.", "zh": "我們的太陽系是由太陽和所有繞著它轉的東西組成的。", "z": ["ㄨㄛˇ", "ㄇㄣ˙", "ㄉㄜ˙", "ㄊㄞˋ", "ㄧㄤˊ", "ㄒㄧˋ", "ㄕˋ", "ㄧㄡˊ", "ㄊㄞˋ", "ㄧㄤˊ", "ㄏㄜˊ", "ㄙㄨㄛˇ", "ㄧㄡˇ", "ㄖㄠˋ", "ㄓㄜ˙", "ㄊㄚ", "ㄓㄨㄢˋ", "ㄉㄜ˙", "ㄉㄨㄥ", "ㄒㄧ", "ㄗㄨˇ", "ㄔㄥˊ", "ㄉㄜ˙", ""], "w": ["solar system", "move", "is made up of"], "f": ["solar system", "moves", "is made up of"], "sec": "H"}, {"n": 60, "en": "That includes Earth and seven other planets.", "zh": "那包括地球和其他七顆行星。", "z": ["ㄋㄚˋ", "ㄅㄠ", "ㄎㄨㄛˋ", "ㄉㄧˋ", "ㄑㄧㄡˊ", "ㄏㄜˊ", "ㄑㄧˊ", "ㄊㄚ", "ㄑㄧ", "ㄎㄜ", "ㄒㄧㄥˊ", "ㄒㄧㄥ", ""], "w": ["include", "Earth", "planet"], "f": ["includes", "Earth", "planets"], "sec": "H"}, {"n": 61, "en": "From Earth, we can see Mercury, Venus, Mars, Jupiter, and Saturn.", "zh": "從地球，我們可以看到水星、金星、火星、木星和土星。", "z": ["ㄘㄨㄥˊ", "ㄉㄧˋ", "ㄑㄧㄡˊ", "", "ㄨㄛˇ", "ㄇㄣ˙", "ㄎㄜˇ", "ㄧˇ", "ㄎㄢˋ", "ㄉㄠˋ", "ㄕㄨㄟˇ", "ㄒㄧㄥ", "", "ㄐㄧㄣ", "ㄒㄧㄥ", "", "ㄏㄨㄛˇ", "ㄒㄧㄥ", "", "ㄇㄨˋ", "ㄒㄧㄥ", "ㄏㄜˊ", "ㄊㄨˇ", "ㄒㄧㄥ", ""], "w": ["Earth", "Mercury", "Venus", "Mars", "Jupiter", "Saturn"], "f": ["Earth", "Mercury", "Venus", "Mars", "Jupiter", "Saturn"], "sec": "H"}, {"n": 62, "en": "The other planets are Uranus and Neptune.", "zh": "其他行星是天王星和海王星。", "z": ["ㄑㄧˊ", "ㄊㄚ", "ㄒㄧㄥˊ", "ㄒㄧㄥ", "ㄕˋ", "ㄊㄧㄢ", "ㄨㄤˊ", "ㄒㄧㄥ", "ㄏㄜˊ", "ㄏㄞˇ", "ㄨㄤˊ", "ㄒㄧㄥ", ""], "w": ["planet", "Uranus", "Neptune"], "f": ["planets", "Uranus", "Neptune"], "sec": "H"}, {"n": 63, "en": "They are too far from Earth to see without a telescope.", "zh": "沒有望遠鏡的話，它們離地球太遠了，看不到。", "z": ["ㄇㄟˊ", "ㄧㄡˇ", "ㄨㄤˋ", "ㄩㄢˇ", "ㄐㄧㄥˋ", "ㄉㄜ˙", "ㄏㄨㄚˋ", "", "ㄊㄚ", "ㄇㄣ˙", "ㄌㄧˊ", "ㄉㄧˋ", "ㄑㄧㄡˊ", "ㄊㄞˋ", "ㄩㄢˇ", "ㄌㄜ˙", "", "ㄎㄢˋ", "ㄅㄨˊ", "ㄉㄠˋ", ""], "w": ["Earth", "telescope"], "f": ["Earth", "telescope"], "sec": "H"}], "words": [{"id": "star", "t": "Stars", "b": "star", "kb": "[stɑr]", "kt": "[stɑrz]", "zh": "星星", "z": ["ㄒㄧㄥ", "ㄒㄧㄥ"], "diff": "Stars 是 star 的複數；S 大寫是因為在小標題裡。課文後面還會看到 star", "tip": "Stars are huge... 星星是巨大的...", "fet": "", "s": 2, "sec": "A"}, {"id": "sky", "t": "sky", "b": "sky", "kb": "[skaɪ]", "kt": "[skaɪ]", "zh": "天空", "z": ["ㄊㄧㄢ", "ㄎㄨㄥ"], "diff": "原形就是課本的樣子", "tip": "Look up at the sky 抬頭看天空。", "fet": "", "s": 3, "sec": "A"}, {"id": "clear", "t": "clear", "b": "clear", "kb": "[klɪr]", "kt": "[klɪr]", "zh": "晴朗的、清楚的", "z": ["ㄑㄧㄥˊ", "ㄌㄤˇ", "ㄉㄜ˙", "", "ㄑㄧㄥ", "ㄔㄨˇ", "ㄉㄜ˙"], "diff": "原形就是課本的樣子", "tip": "a clear night 晴朗的夜晚。", "fet": "", "s": 3, "sec": "A"}, {"id": "dot", "t": "dots", "b": "dot", "kb": "[dɑt]", "kt": "[dɑts]", "zh": "小圓點", "z": ["ㄒㄧㄠˇ", "ㄩㄢˊ", "ㄉㄧㄢˇ"], "diff": "dots 是 dot 的複數", "tip": "dots of light 光點。", "fet": "", "s": 4, "sec": "A"}, {"id": "huge", "t": "huge", "b": "huge", "kb": "[hjudʒ]", "kt": "[hjudʒ]", "zh": "巨大的", "z": ["ㄐㄩˋ", "ㄉㄚˋ", "ㄉㄜ˙"], "diff": "原形就是課本的樣子", "tip": "Stars are huge 星星是巨大的。", "fet": "", "s": 5, "sec": "A"}, {"id": "glow", "t": "glowing", "b": "glow", "kb": "[ɡlo]", "kt": "[ˋgloɪŋ]", "zh": "發光", "z": ["ㄈㄚ", "ㄍㄨㄤ"], "diff": "glowing 是 glow 加 ing：正在發光的", "tip": "glowing balls 正在發光的球。glow 是動詞「發光」。", "fet": "", "s": 5, "sec": "A"}, {"id": "ball", "t": "balls", "b": "ball", "kb": "[bɔl]", "kt": "[bɔlz]", "zh": "球", "z": ["ㄑㄧㄡˊ"], "diff": "balls 是 ball 的複數", "tip": "balls of gases 氣體球。", "fet": "", "s": 5, "sec": "A"}, {"id": "bright", "t": "bright", "b": "bright", "kb": "[braɪt]", "kt": "[braɪt]", "zh": "明亮的", "z": ["ㄇㄧㄥˊ", "ㄌㄧㄤˋ", "ㄉㄜ˙"], "diff": "原形就是課本的樣子。課文後面還會看到 Brighter", "tip": "too bright 太亮。shine brighter 亮得更多。", "fet": "", "s": 5, "sec": "A"}, {"id": "hot", "t": "hot", "b": "hot", "kb": "[hɑt]", "kt": "[hɑt]", "zh": "熱的", "z": ["ㄖㄜˋ", "ㄉㄜ˙"], "diff": "原形就是課本的樣子。課文後面還會看到 hotter", "tip": "very hot 非常熱。likely hotter 很可能更熱。", "fet": "", "s": 5, "sec": "A"}, {"id": "gas", "t": "gases", "b": "gas", "kb": "[ɡæs]", "kt": "[ˋgæsɪz]", "zh": "氣體", "z": ["ㄑㄧˋ", "ㄊㄧˇ"], "diff": "gases 是 gas 的複數：s 結尾要加 es", "tip": "hot gases 熱氣體。", "fet": "", "s": 5, "sec": "A"}, {"id": "heat", "t": "heat", "b": "heat", "kb": "[hit]", "kt": "[hit]", "zh": "熱、熱量", "z": ["ㄖㄜˋ", "", "ㄖㄜˋ", "ㄌㄧㄤˋ"], "diff": "原形就是課本的樣子", "tip": "They make their own heat and light 它們自己產生熱和光。", "fet": "", "s": 6, "sec": "A"}, {"id": "usually", "t": "usually", "b": "usually", "kb": "[ˋjuʒʊəli]", "kt": "[ˋjuʒʊəli]", "zh": "通常", "z": ["ㄊㄨㄥ", "ㄔㄤˊ"], "diff": "原形就是課本的樣子", "tip": "We usually only see stars at night 我們通常只在晚上看到星星。", "fet": "", "s": 7, "sec": "A"}, {"id": "constellation", "t": "Constellations", "b": "constellation", "kb": "[ˌkɑnstəˋleʃən]", "kt": "[ˌkɑnstəˋleʃənz]", "zh": "星座", "z": ["ㄒㄧㄥ", "ㄗㄨㄛˋ"], "diff": "Constellations 是複數；C 大寫是因為在小標題裡。課文後面還會看到 constellation", "tip": "These are called constellations 這些叫做星座。", "fet": "", "s": 10, "sec": "B"}, {"id": "appear", "t": "appear", "b": "appear", "kb": "[əˋpɪr]", "kt": "[əˋpɪr]", "zh": "看起來、出現", "z": ["ㄎㄢˋ", "ㄑㄧˇ", "ㄌㄞ˙", "", "ㄔㄨ", "ㄒㄧㄢˋ"], "diff": "原形就是課本的樣子", "tip": "Groups of stars appear to form patterns 星群看起來形成圖案。", "fet": "", "s": 11, "sec": "B"}, {"id": "form", "t": "form", "b": "form", "kb": "[fɔrm]", "kt": "[fɔrm]", "zh": "形成", "z": ["ㄒㄧㄥˊ", "ㄔㄥˊ"], "diff": "原形就是課本的樣子", "tip": "form patterns 形成圖案。", "fet": "", "s": 11, "sec": "B"}, {"id": "pattern", "t": "patterns", "b": "pattern", "kb": "[ˋpætɚn]", "kt": "[ˋpætɚnz]", "zh": "圖案、花紋、模式", "z": ["ㄊㄨˊ", "ㄢˋ", "", "ㄏㄨㄚ", "ㄨㄣˊ", "", "ㄇㄛˊ", "ㄕˋ"], "diff": "patterns 是 pattern 的複數", "tip": "form patterns 形成圖案。", "fet": "", "s": 11, "sec": "B"}, {"id": "object", "t": "objects", "b": "object", "kb": "[ˋɑbdʒɪkt]", "kt": "[ˋɑbdʒɪkts]", "zh": "物體、物品", "z": ["ㄨˋ", "ㄊㄧˇ", "", "ㄨˋ", "ㄆㄧㄣˇ"], "diff": "objects 是 object 的複數", "tip": "They can look like objects... 它們看起來可以像物品... / Planets are large, round objects 行星是又大又圓的物體。", "fet": "", "s": 13, "sec": "B"}, {"id": "official", "t": "official", "b": "official", "kb": "[əˋfɪʃəl]", "kt": "[əˋfɪʃəl]", "zh": "官方的、正式的", "z": ["ㄍㄨㄢ", "ㄈㄤ", "ㄉㄜ˙", "", "ㄓㄥˋ", "ㄕˋ", "ㄉㄜ˙"], "diff": "原形就是課本的樣子", "tip": "88 official constellations 88 個官方認定的星座。", "fet": "", "s": 14, "sec": "B"}, {"id": "close", "t": "close", "b": "close", "kb": "[klos]", "kt": "[klos]", "zh": "靠近的、近的", "z": ["ㄎㄠˋ", "ㄐㄧㄣˋ", "ㄉㄜ˙", "", "ㄐㄧㄣˋ", "ㄉㄜ˙"], "diff": "原形就是課本的樣子。課文後面還會看到 closer", "tip": "close together 靠得很近。closer to us 離我們更近。", "fet": "", "s": 15, "sec": "B"}, {"id": "far away", "t": "far away", "b": "far away", "kb": "[fɑr əˋwe]", "kt": "[fɑr əˋwe]", "zh": "很遠、遙遠", "z": ["ㄏㄣˇ", "ㄩㄢˇ", "", "ㄧㄠˊ", "ㄩㄢˇ"], "diff": "原形就是課本的樣子。課文後面還會看到 farther away", "tip": "very far away 非常遠。", "fet": "", "s": 16, "sec": "B"}, {"id": "each other", "t": "each other", "b": "each other", "kb": "[itʃ ˋʌðɚ]", "kt": "[itʃ ˋʌðɚ]", "zh": "彼此、互相", "z": ["ㄅㄧˇ", "ㄘˇ", "", "ㄏㄨˋ", "ㄒㄧㄤ"], "diff": "原形就是課本的樣子", "tip": "far away from each other 彼此相距很遠。要整組背。", "fet": "", "s": 16, "sec": "B"}, {"id": "Ursa Major", "t": "Ursa Major", "b": "Ursa Major", "kb": "[ˋɝsə ˋmedʒɚ]", "kt": "[ˋɝsə ˋmedʒɚ]", "zh": "大熊座", "z": ["ㄉㄚˋ", "ㄒㄩㄥˊ", "ㄗㄨㄛˋ"], "diff": "原形就是課本的樣子", "tip": "大熊座，裡面有北斗七星。Ursa Major constellation 大熊座。", "fet": "", "s": 17, "sec": "B"}, {"id": "move", "t": "Move", "b": "move", "kb": "[muv]", "kt": "[muv]", "zh": "移動", "z": ["ㄧˊ", "ㄉㄨㄥˋ"], "diff": "原形就是課本的樣子。課文後面還會看到 moving、moves", "tip": "The stars aren't moving 星星沒有在移動。", "fet": "", "s": 18, "sec": "C"}, {"id": "Earth", "t": "Earth", "b": "Earth", "kb": "[ɝθ]", "kt": "[ɝθ]", "zh": "地球", "z": ["ㄉㄧˋ", "ㄑㄧㄡˊ"], "diff": "原形就是課本的樣子", "tip": "我們住的星球。Earth spins 地球自轉。", "fet": "", "s": 24, "sec": "C"}, {"id": "spin", "t": "spins", "b": "spin", "kb": "[spɪn]", "kt": "[spɪnz]", "zh": "旋轉、自轉", "z": ["ㄒㄩㄢˊ", "ㄓㄨㄢˋ", "", "ㄗˋ", "ㄓㄨㄢˋ"], "diff": "spins 是 spin 的三單：Earth 只有一個，動詞加 s", "tip": "Earth spins 地球在自轉。", "fet": "", "s": 24, "sec": "C"}, {"id": "seem", "t": "seem", "b": "seem", "kb": "[sim]", "kt": "[sim]", "zh": "似乎、看起來", "z": ["ㄙˋ", "ㄏㄨ", "", "ㄎㄢˋ", "ㄑㄧˇ", "ㄌㄞ˙"], "diff": "原形就是課本的樣子", "tip": "Stars seem to be in the same place 星星似乎在同一個地方。", "fet": "", "s": 25, "sec": "C"}, {"id": "across", "t": "across", "b": "across", "kb": "[əˋkrɔs]", "kt": "[əˋkrɔs]", "zh": "穿過、橫過", "z": ["ㄔㄨㄢ", "ㄍㄨㄛˋ", "", "ㄏㄥˊ", "ㄍㄨㄛˋ"], "diff": "原形就是課本的樣子", "tip": "moving across the sky 穿過天空。", "fet": "", "s": 25, "sec": "C"}, {"id": "throughout", "t": "throughout", "b": "throughout", "kb": "[θruˋaʊt]", "kt": "[θruˋaʊt]", "zh": "遍及、整個…期間", "z": ["ㄅㄧㄢˋ", "ㄐㄧˊ", "", "ㄓㄥˇ", "ㄍㄜˋ", "", "ㄑㄧˊ", "ㄐㄧㄢ"], "diff": "原形就是課本的樣子", "tip": "throughout the year 一整年。", "fet": "", "s": 27, "sec": "C"}, {"id": "Orion", "t": "Orion", "b": "Orion", "kb": "[əˋraɪən]", "kt": "[əˋraɪən]", "zh": "獵戶座", "z": ["ㄌㄧㄝˋ", "ㄏㄨˋ", "ㄗㄨㄛˋ"], "diff": "原形就是課本的樣子", "tip": "獵戶座是很有名的星座。Orion constellation 獵戶座。", "fet": "", "s": 28, "sec": "C"}, {"id": "imaginary", "t": "imaginary", "b": "imaginary", "kb": "[ɪˋmædʒəˌnɛri]", "kt": "[ɪˋmædʒəˌnɛri]", "zh": "想像的、假想的", "z": ["ㄒㄧㄤˇ", "ㄒㄧㄤˋ", "ㄉㄜ˙", "", "ㄐㄧㄚˇ", "ㄒㄧㄤˇ", "ㄉㄜ˙"], "diff": "原形就是課本的樣子", "tip": "an imaginary line 一條假想的線。", "fet": "", "s": 31, "sec": "D"}, {"id": "equator", "t": "equator", "b": "equator", "kb": "[ɪˋkwetɚ]", "kt": "[ɪˋkwetɚ]", "zh": "赤道", "z": ["ㄔˋ", "ㄉㄠˋ"], "diff": "原形就是課本的樣子", "tip": "That is the equator 那就是赤道。", "fet": "", "s": 32, "sec": "D"}, {"id": "divide", "t": "divides", "b": "divide", "kb": "[dɪˋvaɪd]", "kt": "[dɪˋvaɪdz]", "zh": "分開、劃分", "z": ["ㄈㄣ", "ㄎㄞ", "", "ㄏㄨㄚˋ", "ㄈㄣ"], "diff": "divides 是 divide 的三單", "tip": "It divides our planet into two hemispheres 它把我們的星球分成兩個半球。", "fet": "", "s": 33, "sec": "D"}, {"id": "planet", "t": "planet", "b": "planet", "kb": "[ˋplænɪt]", "kt": "[ˋplænɪt]", "zh": "行星", "z": ["ㄒㄧㄥˊ", "ㄒㄧㄥ"], "diff": "原形就是課本的樣子。課文後面還會看到 Planets", "tip": "Planets are large... 行星是...", "fet": "", "s": 33, "sec": "D"}, {"id": "hemisphere", "t": "hemispheres", "b": "hemisphere", "kb": "[ˋhɛmɪˌsfɪr]", "kt": "[ˋhɛməˌsfɪrz]", "zh": "半球", "z": ["ㄅㄢˋ", "ㄑㄧㄡˊ"], "diff": "hemispheres 是 hemisphere 的複數", "tip": "northern hemisphere 北半球，southern hemisphere 南半球。", "fet": "", "s": 33, "sec": "D"}, {"id": "depend on", "t": "depends on", "b": "depend on", "kb": "[dɪˋpɛnd ɑn]", "kt": "[dɪˋpɛndz ɑn]", "zh": "取決於、依靠", "z": ["ㄑㄩˇ", "ㄐㄩㄝˊ", "ㄩˊ", "", "ㄧ", "ㄎㄠˋ"], "diff": "depends on 是三單：What we see（一件事）depends on…", "tip": "depends on how far north... 取決於離赤道多遠。", "fet": "", "s": 34, "sec": "D"}, {"id": "large", "t": "larger", "b": "large", "kb": "[lɑrdʒ]", "kt": "[ˋlɑrdʒɚ]", "zh": "大的", "z": ["ㄉㄚˋ", "ㄉㄜ˙"], "diff": "larger 是 large 的比較級：e 結尾直接加 r。課文後面還會看到 large", "tip": "large, round objects 又大又圓的物體。much larger 比…大得多。", "fet": "", "s": 39, "sec": "E"}, {"id": "temperature", "t": "temperatures", "b": "temperature", "kb": "[ˋtɛmpɚətʃɚ]", "kt": "[ˋtɛmpɚətʃɚz]", "zh": "溫度", "z": ["ㄨㄣ", "ㄉㄨˋ"], "diff": "temperatures 是 temperature 的複數", "tip": "different temperatures 不同的溫度。", "fet": "", "s": 40, "sec": "E"}, {"id": "shine", "t": "shine", "b": "shine", "kb": "[ʃaɪn]", "kt": "[ʃaɪn]", "zh": "發光、照耀", "z": ["ㄈㄚ", "ㄍㄨㄤ", "", "ㄓㄠˋ", "ㄧㄠˋ"], "diff": "原形就是課本的樣子", "tip": "That makes them shine brighter 那讓它們發出更亮的光。", "fet": "", "s": 42, "sec": "E"}, {"id": "likely", "t": "likely", "b": "likely", "kb": "[ˋlaɪkli]", "kt": "[ˋlaɪkli]", "zh": "很可能的", "z": ["ㄏㄣˇ", "ㄎㄜˇ", "ㄋㄥˊ", "ㄉㄜ˙"], "diff": "原形就是課本的樣子", "tip": "it is likely hotter 它很可能更熱。", "fet": "", "s": 44, "sec": "E"}, {"id": "give off", "t": "give off", "b": "give off", "kb": "[ɡɪv ɔf]", "kt": "[ɡɪv ɔf]", "zh": "發出、散發", "z": ["ㄈㄚ", "ㄔㄨ", "", "ㄙㄢˋ", "ㄈㄚˋ"], "diff": "原形就是課本的樣子", "tip": "【Cambridge】EN: to produce heat, light, a smell, or a gas. 中文：發出、散發（熱、光、氣味或氣體）。give off their own light 發出自己的光。要整組背。", "fet": "", "s": 48, "sec": "F"}, {"id": "reflect", "t": "reflects", "b": "reflect", "kb": "[rɪˋflɛkt]", "kt": "[rɪˋflɛkts]", "zh": "反射", "z": ["ㄈㄢˇ", "ㄕㄜˋ"], "diff": "reflects 是 reflect 的三單：the sun's light（一個）reflects", "tip": "light reflects off them 光從它們身上反射。", "fet": "", "s": 49, "sec": "F"}, {"id": "revolve", "t": "revolve", "b": "revolve", "kb": "[rɪˋvɑlv]", "kt": "[rɪˋvɑlv]", "zh": "環繞、公轉", "z": ["ㄏㄨㄢˊ", "ㄖㄠˋ", "", "ㄍㄨㄥ", "ㄓㄨㄢˋ"], "diff": "原形就是課本的樣子", "tip": "【Cambridge】EN: to move or cause something to move around a central point or line. 例：The earth revolves around the sun. 中文：環繞、公轉。原型 revolve，課本形 revolves。Planets revolve around the sun 行星繞著太陽公轉。", "fet": "", "s": 55, "sec": "G"}, {"id": "movement", "t": "movements", "b": "movement", "kb": "[ˋmuvmənt]", "kt": "[ˋmuvmənts]", "zh": "移動、運動", "z": ["ㄧˊ", "ㄉㄨㄥˋ", "", "ㄩㄣˋ", "ㄉㄨㄥˋ"], "diff": "movements 是 movement 的複數", "tip": "These movements make planets appear... 這些移動讓行星出現... move 動詞 → movement 名詞。", "fet": "", "s": 57, "sec": "G"}, {"id": "solar system", "t": "solar system", "b": "solar system", "kb": "[ˋsolɚ ˋsɪstəm]", "kt": "[ˋsolɚ ˋsɪstəm]", "zh": "太陽系", "z": ["ㄊㄞˋ", "ㄧㄤˊ", "ㄒㄧˋ"], "diff": "原形就是課本的樣子", "tip": "solar 太陽的 + system 系統 = 太陽系。要整組背。", "fet": "", "s": 59, "sec": "H"}, {"id": "is made up of", "t": "is made up of", "b": "is made up of", "kb": "[ɪz med ʌp əv]", "kt": "[ɪz med ʌp əv]", "zh": "由…組成", "z": ["ㄧㄡˊ", "", "ㄗㄨˇ", "ㄔㄥˊ"], "diff": "原形就是課本的樣子", "tip": "Our solar system is made up of... 我們的太陽系是由...組成的。要整組背，is 不能拆掉。", "fet": "", "s": 59, "sec": "H"}, {"id": "include", "t": "includes", "b": "include", "kb": "[ɪnˋklud]", "kt": "[ɪnˋkludz]", "zh": "包括", "z": ["ㄅㄠ", "ㄎㄨㄛˋ"], "diff": "includes 是 include 的三單：That includes…", "tip": "That includes Earth and seven other planets 那包括地球和其他七顆行星。", "fet": "", "s": 60, "sec": "H"}, {"id": "Mercury", "t": "Mercury", "b": "Mercury", "kb": "[ˋmɝkjʊri]", "kt": "[ˋmɝkjʊri]", "zh": "水星", "z": ["ㄕㄨㄟˇ", "ㄒㄧㄥ"], "diff": "原形就是課本的樣子", "tip": "太陽系最靠近太陽的行星。From Earth, we can see Mercury... 從地球可以看到水星…", "fet": "", "s": 61, "sec": "H"}, {"id": "Venus", "t": "Venus", "b": "Venus", "kb": "[ˋvinəs]", "kt": "[ˋvinəs]", "zh": "金星", "z": ["ㄐㄧㄣ", "ㄒㄧㄥ"], "diff": "原形就是課本的樣子", "tip": "金星是夜空很亮的行星。", "fet": "", "s": 61, "sec": "H"}, {"id": "Mars", "t": "Mars", "b": "Mars", "kb": "[mɑrz]", "kt": "[mɑrz]", "zh": "火星", "z": ["ㄏㄨㄛˇ", "ㄒㄧㄥ"], "diff": "原形就是課本的樣子", "tip": "紅色的行星。", "fet": "", "s": 61, "sec": "H"}, {"id": "Jupiter", "t": "Jupiter", "b": "Jupiter", "kb": "[ˋdʒupɪtɚ]", "kt": "[ˋdʒupɪtɚ]", "zh": "木星", "z": ["ㄇㄨˋ", "ㄒㄧㄥ"], "diff": "原形就是課本的樣子", "tip": "太陽系最大的行星。", "fet": "", "s": 61, "sec": "H"}, {"id": "Saturn", "t": "Saturn", "b": "Saturn", "kb": "[ˋsætɚn]", "kt": "[ˋsætɚn]", "zh": "土星", "z": ["ㄊㄨˇ", "ㄒㄧㄥ"], "diff": "原形就是課本的樣子", "tip": "有漂亮光環的土星。", "fet": "", "s": 61, "sec": "H"}, {"id": "Uranus", "t": "Uranus", "b": "Uranus", "kb": "[ˋjʊrənəs]", "kt": "[ˋjʊrənəs]", "zh": "天王星", "z": ["ㄊㄧㄢ", "ㄨㄤˊ", "ㄒㄧㄥ"], "diff": "原形就是課本的樣子", "tip": "太遠了，沒有望遠鏡看不到。", "fet": "", "s": 62, "sec": "H"}, {"id": "Neptune", "t": "Neptune", "b": "Neptune", "kb": "[ˋnɛptjun]", "kt": "[ˋnɛptjun]", "zh": "海王星", "z": ["ㄏㄞˇ", "ㄨㄤˊ", "ㄒㄧㄥ"], "diff": "原形就是課本的樣子", "tip": "太陽系最遠的行星之一。", "fet": "", "s": 62, "sec": "H"}, {"id": "telescope", "t": "telescope", "b": "telescope", "kb": "[ˋtɛləˌskop]", "kt": "[ˋtɛləˌskop]", "zh": "望遠鏡", "z": ["ㄨㄤˋ", "ㄩㄢˇ", "ㄐㄧㄥˋ"], "diff": "原形就是課本的樣子", "tip": "without a telescope 沒有望遠鏡就看不到。", "fet": "", "s": 63, "sec": "H"}], "grammar": [["1) 小標題都是問句", "<b>What Are Stars?</b> / <b>Do Stars Move?</b> / <b>Why Do Some Stars Look Brighter?</b> / <b>Which Planets Can We See from Earth?</b> —— 每一段的小標題都是一個問題，下面幾句就是答案。讀完一段，試著用自己的話回答那個問題。"], ["2) 比較級：-er … than", "<b>brighter</b>、<b>larger</b>、<b>closer</b>、<b>farther</b>、<b>hotter</b>。hot 短短的，t 要多寫一個：hot → <b>hotter</b>；large 是 e 結尾，直接加 r。比較兩個東西用 than：Some are much larger <b>than</b> the sun."], ["3) 說科學事實用現在式", "<b>Earth spins.</b> <b>Planets revolve</b> around the sun. <b>It divides</b> our planet… 一直都是真的事情用現在式；主詞只有一個（Earth、It、That）動詞要加 s。"], ["4) 「看起來」的四種說法", "<b>seem</b> to be in the same place / <b>appear</b> to form patterns / <b>look like</b> objects / <b>look</b> brighter。天上的東西常常「看起來」和真正的樣子不一樣 —— 星星看起來在動，其實是地球在轉！"], ["5) 複數 -s / -es", "star → <b>stars</b>、planet → <b>planets</b>、gas → <b>gases</b>（s 結尾加 es）、hemisphere → <b>hemispheres</b>。"]], "events": [["🔥", "They make their own heat and light.", "star"], ["🎈", "They are huge, glowing balls of hot gases.", "star"], ["🌃", "We usually only see them at night.", "star"], ["✨", "Groups of them form patterns called constellations.", "star"], ["🔆", "Some of them look brighter because they are very hot.", "star"], ["🌑", "They do not give off their own light.", "planet"], ["🪞", "The sun's light reflects off them.", "planet"], ["🌙", "They seem to move from night to night.", "planet"], ["☀️", "They revolve around the sun.", "planet"], ["🔭", "Uranus and Neptune are two of them.", "planet"], ["🌀", "It spins, so the stars seem to move across the sky.", "earth"], ["〰️", "An imaginary line called the equator goes around it.", "earth"], ["🌐", "It is divided into two hemispheres.", "earth"], ["🏠", "It is the planet we live on.", "earth"]], "challenge": {"title": "是星星、行星，還是地球？ Star, Planet, or Earth?", "intro": "課文說的是星星、行星，還是地球？", "ask": "這句話在說誰？", "win": "妳是小小天文學家！", "cats": [["star", "⭐", "Star", "#f9a825"], ["planet", "🪐", "Planet", "#7e57c2"], ["earth", "🌍", "Earth", "#1e88e5"]]}};
+(function () {
+  'use strict';
+  const M = DATA.meta;
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(DATA.meta.key + '_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(DATA.meta.key + '_' + k, JSON.stringify(v)); } catch (e) {} },
+  };
+  const SEC = {}; DATA.sections.forEach((s) => { SEC[s.id] = s; });
+  const WORD = {}; DATA.words.forEach((w) => { WORD[w.id] = w; });
+  const soft = (c) => c + '22';
+  const zyHtml = (zh, z) => (typeof renderZhuyin === 'function' ? renderZhuyin(zh, z) : esc(zh));
+  let learned = new Set(store.get('learned', []));
+
+  // ── 語音 ──
+  const synth = window.speechSynthesis;
+  let rate = store.get('rate', 0.8);
+  // 聲音由全站的 speech.js 決定：有錄好的音檔就播音檔，沒有就用這台裝置最好的美式女聲。
+  // 這裡只管速度。
+  function showVoice() {
+    const sp = window.daisySpeech;
+    $('#voiceNow').textContent = !sp ? '' : (sp.hasClip(DATA.sentences[0].en)
+      ? '🎙️ 課文句子用錄好的老師聲音' : '目前的聲音：' + (sp.current() || '裝置預設'));
+  }
+  function say(text, onend) {
+    if (!synth) return;
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance(text.replace(/\s*\.\s*\.\s*\./g, '…'));
+    u.lang = 'en-US';
+    u.rate = rate;
+    if (onend) u.onend = u.onerror = onend;
+    synth.speak(u);
+  }
+  setTimeout(showVoice, 1200);
+  $('#voice').addEventListener('toggle', showVoice);
+  $('#rate').value = rate; $('#rateVal').textContent = rate + 'x';
+  $('#rate').oninput = (e) => { rate = +e.target.value; $('#rateVal').textContent = rate + 'x'; store.set('rate', rate); };
+  $('#voiceTest').onclick = () => say(DATA.sentences[0].en);
+
+  // ── 故事快覽 ──
+  $('#map').innerHTML = DATA.sections.map((s) =>
+    '<button class="mcard" style="--soft:' + soft(s.color) + '" data-go="' + s.id + '">'
+    + '<div class="em">' + s.emoji + '</div><div class="t">' + esc(s.zh) + '</div>'
+    + '<div class="e en">' + esc(s.en) + '</div><div class="d">' + esc(s.desc) + '</div>'
+    + '<span class="r">第' + s.range[0] + '-' + s.range[1] + '句</span><div class="bg">' + s.emoji + '</div></button>').join('');
+  $('#map').onclick = (e) => { const b = e.target.closest('[data-go]'); if (b) document.getElementById('sec-' + b.dataset.go).scrollIntoView({ behavior: 'smooth' }); };
+
+  // ── 逐句精讀 ──
+  function markSentence(s, seen) {
+    // 依課本寫法在句子裡標出單字；同一個字第一次出現是橘底，之後是橘字
+    let html = esc(s.en);
+    const marks = [];
+    s.w.forEach((id, k) => {
+      const w = WORD[id]; const t = esc((s.f && s.f[k]) || w.t);
+      const i = html.indexOf(t);
+      if (i < 0) return;
+      const cls = 'hl' + (seen.has(id) ? ' seen' : '') + (w.fet ? ' fet' : '');
+      const tok = '\u0000' + marks.length + '\u0000';
+      marks.push('<button class="' + cls + '" data-w="' + esc(id) + '">' + t + '</button>');
+      html = html.slice(0, i) + tok + html.slice(i + t.length);
+      seen.add(id);
+    });
+    return html.replace(/\u0000(\d+)\u0000/g, (m, n) => marks[+n]);
+  }
+  (function renderSentences() {
+    const seen = new Set();
+    let html = '', cur = '';
+    DATA.sentences.forEach((s) => {
+      if (s.sec !== cur) {
+        cur = s.sec; const sec = SEC[cur];
+        html += '<div class="sec" id="sec-' + cur + '" style="--soft:' + soft(sec.color) + '">'
+          + '<span>' + cur + '. ' + esc(sec.zh) + ' ' + sec.emoji + '</span><small>第' + sec.range[0] + '-' + sec.range[1] + '句</small></div>';
+      }
+      const sec = SEC[s.sec];
+      const fet = s.w.filter((id) => WORD[id].fet).map((id) => WORD[id].b);
+      html += '<div class="sent" id="s' + s.n + '" style="--soft:' + soft(sec.color) + '">'
+        + '<div><div class="num">' + s.n + '</div><button class="say" data-say="' + s.n + '" aria-label="唸這一句">🔊</button></div>'
+        + '<div><div class="en-line en">' + markSentence(s, seen) + '</div>'
+        + '<div class="zh-line">' + zyHtml(s.zh, s.z) + '</div>'
+        + (s.w.length ? '<div class="chips">' + s.w.map((id, k) => '<span class="chip">' + esc((s.f && s.f[k]) || WORD[id].t) + '</span>').join('') + '</div>' : '')
+        + (fet.length ? '<div class="fetbar">⭐ ' + M.tag + ' 單字：' + fet.map(esc).join('、') + '</div>' : '')
+        + '</div></div>';
+    });
+    $('#sents').innerHTML = html;
+  })();
+  $('#sents').onclick = (e) => {
+    const w = e.target.closest('[data-w]'); if (w) return openCard(w.dataset.w);
+    const b = e.target.closest('[data-say]');
+    if (b) {
+      const s = DATA.sentences[b.dataset.say - 1]; const el = $('#s' + s.n);
+      document.querySelectorAll('.sent.playing').forEach((x) => x.classList.remove('playing'));
+      el.classList.add('playing');
+      return say(s.en, () => el.classList.remove('playing'));
+    }
+    const zh = e.target.closest('.zh-line'); if (zh) zh.classList.toggle('peek');
+  };
+
+  // 中文／注音開關
+  function setTog(btn, on, label) { btn.classList.toggle('on', on); btn.textContent = label + (on ? ' 開' : ' 關'); }
+  let zhOn = store.get('zh', true), zyOn = store.get('zy', true);
+  function applyTogs() {
+    document.body.classList.toggle('hide-zh', !zhOn); document.body.classList.toggle('no-zy', !zyOn);
+    setTog($('#tZh'), zhOn, '👁️ 中文'); setTog($('#tZy'), zyOn, 'ㄅ 注音');
+  }
+  $('#tZh').onclick = () => { zhOn = !zhOn; store.set('zh', zhOn); document.querySelectorAll('.peek').forEach((x) => x.classList.remove('peek')); applyTogs(); };
+  $('#tZy').onclick = () => { zyOn = !zyOn; store.set('zy', zyOn); applyTogs(); };
+  applyTogs();
+  const setTop = () => document.documentElement.style.setProperty('--toph', $('#top').offsetHeight + 'px');
+  setTop(); addEventListener('resize', setTop);
+
+  // ── 文法 ──
+  $('#gram').innerHTML = DATA.grammar.map((g) => '<div class="gitem"><h3>' + esc(g[0]) + '</h3>' + g[1] + '</div>').join('');
+
+  // ── 單字卡 ──
+  let openId = null;
+  function openCard(id) {
+    const w = WORD[id]; openId = id;
+    const s = w.s ? DATA.sentences[w.s - 1] : null;
+    const sec = w.sec ? SEC[w.sec] : null;
+    $('#card').innerHTML =
+      '<button class="x" data-x aria-label="關閉">✕</button>'
+      + '<span class="tag base">原形 ' + esc(w.b) + '</span><span class="tag book">課本 ' + esc(w.t) + '</span>'
+      + (w.fet ? '<span class="tag fet">⭐ ' + M.tag + ' ' + esc(w.fet) + '</span>' : '')
+      + (sec ? '<span class="tag" style="background:' + soft(sec.color) + '">' + sec.emoji + ' ' + w.sec + '</span>' : '')
+      + '<div class="word">' + esc(w.b) + '<span class="kk">' + esc(w.kb) + '</span></div>'
+      + (w.t.toLowerCase() !== w.b.toLowerCase() ? '<div class="kk" style="margin:0 0 4px">課本寫法 <b>' + esc(w.t) + '</b> ' + esc(w.kt) + '</div>' : '')
+      + '<div class="mean">' + zyHtml(w.zh, w.z) + '</div>'
+      + (s ? '<div class="box src"><b>課文原句 第' + s.n + '句</b><i class="en">"' + esc(s.en) + '"</i>' + esc(s.zh) + '</div>'
+           : '<div class="box src"><b>課文裡沒有這個字</b>' + M.tag + ' 單字表上有，所以一起放進來。</div>')
+      + '<div class="box diff">🔄 <b>原形 vs 課本寫法：</b>' + esc(w.diff) + '</div>'
+      + '<div class="box how">💡 <b>記憶小技巧：</b>' + esc(w.tip) + '</div>'
+      + '<div class="acts"><button class="play" data-play>🔊 聽發音 ' + esc(w.kb) + '</button>'
+      + (s ? '<button class="got" data-ps>📖 聽原句</button>' : '')
+      + '<button class="got' + (learned.has(id) ? ' on' : '') + '" data-got>' + (learned.has(id) ? '✅ 我會了' : '☐ 我會了') + '</button></div>';
+    $('#mask').classList.add('show');
+    say(w.b);
+  }
+  function closeCard() { $('#mask').classList.remove('show'); openId = null; }
+  $('#mask').onclick = (e) => {
+    if (e.target === $('#mask') || e.target.closest('[data-x]')) return closeCard();
+    const w = WORD[openId]; if (!w) return;
+    if (e.target.closest('[data-play]')) say(w.b);
+    if (e.target.closest('[data-ps]')) say(DATA.sentences[w.s - 1].en);
+    const g = e.target.closest('[data-got]');
+    if (g) {
+      learned.has(openId) ? learned.delete(openId) : learned.add(openId);
+      store.set('learned', [...learned]);
+      g.classList.toggle('on', learned.has(openId)); g.textContent = learned.has(openId) ? '✅ 我會了' : '☐ 我會了';
+      renderWords();
+    }
+  };
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCard(); });
+
+  // ── 單字探險 ──
+  let filter = 'all';
+  const FILTERS = [['all', '全部']].concat(DATA.sections.map((s) => [s.id, s.emoji + ' ' + s.id]), (DATA.words.some((w) => w.fet) ? [['fet', '⭐ ' + M.tag]] : []), [['todo', '還沒會']]);
+  // 沒有週次單字的課（例如 myON 文章）就不顯示 ⭐ 的說明
+  if (!DATA.words.some((w) => w.fet)) { const l = document.getElementById('starLegend'); if (l) { l.previousElementSibling && l.previousElementSibling.tagName === 'BR' && l.previousElementSibling.remove(); l.remove(); } }
+  function renderWords() {
+    const list = DATA.words.filter((w) => filter === 'all' || w.sec === filter || (filter === 'fet' && w.fet) || (filter === 'todo' && !learned.has(w.id)));
+    $('#filters').innerHTML = FILTERS.map((f) => {
+      const n = DATA.words.filter((w) => f[0] === 'all' || w.sec === f[0] || (f[0] === 'fet' && w.fet) || (f[0] === 'todo' && !learned.has(w.id))).length;
+      return '<button class="f' + (filter === f[0] ? ' on' : '') + '" data-f="' + f[0] + '">' + esc(f[1]) + ' ' + n + '</button>';
+    }).join('');
+    $('#wgrid').innerHTML = list.map((w) =>
+      '<button class="wc' + (learned.has(w.id) ? ' learned' : '') + '" data-w="' + esc(w.id) + '">'
+      + '<span class="b">' + (learned.has(w.id) ? '✅' : '') + (w.fet ? '⭐' : '') + '</span>'
+      + '<div class="w">' + esc(w.b) + '</div><div class="k">' + esc(w.kb) + (w.s ? '・第' + w.s + '句' : '・課文沒有') + '</div>'
+      + '<div class="m">' + zyHtml(w.zh, w.z) + '</div></button>').join('');
+    const nl = DATA.words.filter((w) => learned.has(w.id)).length;
+    $('#learnedStat').textContent = '已學會 ' + nl + ' / ' + DATA.words.length;
+    $('#wcount').textContent = DATA.words.length + ' Words';
+    $('#fcount').textContent = DATA.words.length + ' 字';
+  }
+  $('#filters').onclick = (e) => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; renderWords(); } };
+  $('#wgrid').onclick = (e) => { const b = e.target.closest('[data-w]'); if (b) openCard(b.dataset.w); };
+  renderWords();
+
+  // ── 挑戰：課文裡的事 → 分類（季節、心情…，由資料決定）──
+  const C = DATA.challenge; const SEAS = C.cats;
+  let round = [], idx = 0, score = 0, locked = false;
+  function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function startChal() {
+    round = shuffle(DATA.events.slice()).slice(0, 8); idx = 0; score = 0; showQ();
+  }
+  function showQ() {
+    locked = false;
+    if (idx >= round.length) {
+      const best = Math.max(store.get('best', 0), score); store.set('best', best);
+      $('#chal').innerHTML = '<div class="ev">' + (score === round.length ? '🏆' : score >= 6 ? '🌟' : '🍏') + '</div>'
+        + '<div class="q">答對 ' + score + ' / ' + round.length + ' 題！' + (score === round.length ? C.win : '再玩一次會更厲害喔') + '</div>'
+        + '<div class="fb">最高紀錄 ' + best + ' / ' + round.length + '</div><button class="go" data-start>再玩一次</button>';
+      return;
+    }
+    const ev = round[idx];
+    $('#chal').innerHTML = '<div class="prog"><div style="width:' + (idx / round.length * 100) + '%"></div></div>'
+      + '<div style="font-size:13px;color:var(--muted)">第 ' + (idx + 1) + ' / ' + round.length + ' 題・' + esc(C.ask) + '</div>'
+      + '<div class="ev">' + ev[0] + '</div><div class="q en">' + esc(ev[1]) + ' <button class="tog" data-sayq>🔊</button></div>'
+      + '<div class="seasons">' + SEAS.map((s) => '<button data-s="' + s[0] + '" style="background:' + s[3] + '"><span class="s">' + s[1] + '</span>' + s[2] + '</button>').join('') + '</div>'
+      + '<div class="fb" id="fb"></div>';
+  }
+  $('#chal').onclick = (e) => {
+    if (e.target.closest('[data-start]')) return startChal();
+    if (e.target.closest('[data-sayq]')) return say(round[idx][1]);
+    const b = e.target.closest('[data-s]'); if (!b || locked) return;
+    locked = true;
+    const ev = round[idx]; const ok = b.dataset.s === ev[2];
+    if (ok) score++;
+    const right = SEAS.find((s) => s[0] === ev[2]);
+    $('#fb').innerHTML = ok ? '✅ 答對了！' : '❌ 是 ' + right[1] + ' ' + right[2] + ' 喔';
+    $('#fb').style.color = ok ? 'var(--green)' : 'var(--apple)';
+    say(ok ? 'Yes! ' + right[2] + '!' : 'It is ' + right[2] + '.');
+    setTimeout(() => { idx++; showQ(); }, ok ? 900 : 1700);
+  };
+  $('#chal').innerHTML = '<div class="ev">' + SEAS.map((s) => s[1]).join('') + '</div><div class="q">' + esc(C.intro) + '<br><small style="font-weight:400;color:var(--muted)">每次 8 題，看句子選季節</small></div><button class="go" data-start>開始挑戰</button>';
+})();
+</script>
 <script src="./version.js"></script>
 <script src="./menu.js"></script>
-</body></html>
+</body>
+</html>
