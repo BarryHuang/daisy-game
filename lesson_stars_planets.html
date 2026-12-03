@@ -135,6 +135,8 @@ body.no-zy .zy-rail{display:none}
 .extra{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:12px}
 .extra div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;font-size:14px;line-height:1.7}
 .extra b{display:block;font-size:16px;margin-bottom:4px}
+.hero-img{width:100%;border-radius:22px;margin-top:16px;display:block;box-shadow:0 4px 14px #0000001a}
+.secimg{width:100%;border-radius:18px;margin:0 0 12px;display:block;box-shadow:0 3px 10px #00000014}
 footer{text-align:center;color:var(--muted);font-size:12px;margin-top:40px}
 @media (max-width:420px){.en-line{font-size:17px}.top h1{font-size:18px}}
 </style>
@@ -147,10 +149,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:40px}
 </div>
 
 <div class="wrap">
+
   <div class="tip"><div class="ic">💡</div><div>
     <b>給媽媽的小提醒：</b>每張單字卡都會標 <span class="tag base">原形</span> 和 <span class="tag book">課本寫法</span>，例如
-    例如 <b>gases</b> 是 <b>gas</b> 的複數（s 結尾加 es）、<b>larger</b> 是 <b>large</b> 的比較級。KK 音標幫媽媽唸對，中文＋注音幫女兒秒懂。
-    有 ⭐ 的是 <span class="tag fet">myON 的單字</span>，這篇是 myON 的文章，不是每週單字表，所以沒有星星標記。
+    <b>gases</b> 是 <b>gas</b> 的複數（s 結尾加 es）、<b>larger</b> 是 <b>large</b> 的比較級。KK 音標幫媽媽唸對，中文＋注音幫女兒秒懂。
+    <span id="starTip">有 ⭐ 的是 <span class="tag fet">myON 的單字</span>，這篇是 myON 的文章，不是每週單字表，所以沒有星星標記。</span>
   </div></div>
 
   <details class="voice" id="voice">
@@ -275,7 +278,8 @@ const DATA = {"meta": {"key": "stars", "tag": "myON"}, "sections": [{"id": "A", 
       if (s.sec !== cur) {
         cur = s.sec; const sec = SEC[cur];
         html += '<div class="sec" id="sec-' + cur + '" style="--soft:' + soft(sec.color) + '">'
-          + '<span>' + cur + '. ' + esc(sec.zh) + ' ' + sec.emoji + '</span><small>第' + sec.range[0] + '-' + sec.range[1] + '句</small></div>';
+          + '<span>' + cur + '. ' + esc(sec.zh) + ' ' + sec.emoji + '</span><small>第' + sec.range[0] + '-' + sec.range[1] + '句</small></div>'
+          + (sec.img ? '<img class="secimg" src="' + esc(sec.img) + '" alt="" loading="lazy">' : '');
       }
       const sec = SEC[s.sec];
       const fet = s.w.filter((id) => WORD[id].fet).map((id) => WORD[id].b);
@@ -361,7 +365,7 @@ const DATA = {"meta": {"key": "stars", "tag": "myON"}, "sections": [{"id": "A", 
   let filter = 'all';
   const FILTERS = [['all', '全部']].concat(DATA.sections.map((s) => [s.id, s.emoji + ' ' + s.id]), (DATA.words.some((w) => w.fet) ? [['fet', '⭐ ' + M.tag]] : []), [['todo', '還沒會']]);
   // 沒有週次單字的課（例如 myON 文章）就不顯示 ⭐ 的說明
-  if (!DATA.words.some((w) => w.fet)) { const l = document.getElementById('starLegend'); if (l) { l.previousElementSibling && l.previousElementSibling.tagName === 'BR' && l.previousElementSibling.remove(); l.remove(); } }
+  if (!DATA.words.some((w) => w.fet)) { const t = document.getElementById('starTip'); if (t) t.remove(); const l = document.getElementById('starLegend'); if (l) { l.previousElementSibling && l.previousElementSibling.tagName === 'BR' && l.previousElementSibling.remove(); l.remove(); } }
   function renderWords() {
     const list = DATA.words.filter((w) => filter === 'all' || w.sec === filter || (filter === 'fet' && w.fet) || (filter === 'todo' && !learned.has(w.id)));
     $('#filters').innerHTML = FILTERS.map((f) => {
