@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daisy-20261203-2238';
+const CACHE_NAME = 'daisy-20261204-0745';
 
 const LOCAL_ASSETS = [
   './',
@@ -18,6 +18,7 @@ const LOCAL_ASSETS = [
   './lesson_img/nightsky_cover.webp',
   './lesson_img/nightsky_stars.webp',
   './lesson_img/nightsky_meteor.webp',
+  './lesson_img/big_dipper.svg',
   './manifest.json',
   './style.css',
   './words.js',

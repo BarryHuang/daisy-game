@@ -28,8 +28,20 @@ META = dict(
     win='妳是夜空小專家！',
     cats=[['star', '⭐', 'Star', '#f9a825'], ['constellation', '✨', 'Constellation', '#7e57c2'], ['meteor', '☄️', 'Meteor', '#ef6c00']],
   ),
+  # 媽媽原版的「怎麼用北斗七星找北極星？」一整段。原本的圖是外部網站的星空照片，
+  # 換成自己畫的 lesson_img/big_dipper.svg（tools/lessons/draw_big_dipper.py 產生）
+  feature=dict(
+    title='🐻 怎麼用北斗七星找北極星？',
+    lead='口訣：先找勺子 → 找勺口兩顆指極星 Dubhe、Merak → 往上延伸約 5 倍距離 → 就是北極星 Polaris！',
+    text='勺口兩顆星的距離算 1 倍，往同一個方向再拉 5 倍，才會到北極星，不是直接跳到旁邊的小熊座。'
+         '北極星在小熊座（Ursa Minor，也叫 Little Dipper）勺柄的尖端，差不多一直指著正北方，迷路時就是靠它找方向。',
+    img='lesson_img/big_dipper.svg',
+    alt='星圖：北斗七星勺口的兩顆指極星往上延伸 5 倍，就到小熊座勺柄尖端的北極星',
+    chips=['⭐ 北斗七星 • Ursa Major', '✨ 小熊座 • Ursa Minor', '🧭 北極星 • Polaris'],
+    after='<div><b>怎麼看：</b>左下那組勺子是北斗七星，右上那組小一點的勺子是小熊座，小熊座勺柄尖端那顆最亮的就是北極星。'
+          '先量一量勺口 Merak → Dubhe 有多長（紅色那一段，算 1 倍），再沿著黃色虛線往上數 1、2、3、4、5，第 5 倍就到北極星。</div>',
+  ),
   extra=[
-    ('🐻 怎麼用北斗七星找北極星？', '先找到像勺子的北斗七星 → 找勺口那兩顆「指極星」→ 沿著它們往上延伸大約 5 倍的距離 → 就是北極星（Polaris）！北極星在小熊座勺柄的尖端，幾乎一直指著正北方，迷路的時候就靠它找方向。'),
     ('🗣️ 唸給媽媽聽', '挑一個小標題（Shining Stars / Constellations / Meteors / Shooting Stars），把那一段唸給媽媽聽，再用中文說說答案是什麼。'),
     ('🔭 今晚看星星', '晚上和爸媽一起看天空：最亮的是星星還是行星？能不能連連看，想像出一個星座？有沒有看到一閃而過的流星？記得許願！'),
     ('✍️ 拼拼看 ⭐', '媽媽唸 constellation、atmosphere、telescope、meteor、universe，妳拼出來，再點卡片對答案。'),

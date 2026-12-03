@@ -27,6 +27,18 @@ def esc(s):
     return str(s).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 
 
+def feature_html(f):
+    if not f: return ''
+    chips = ''.join('<span>%s</span>' % esc(c) for c in f.get('chips', []))
+    img = ''
+    if f.get('img'):
+        img = ('<a href="%s" target="_blank" rel="noopener"><img src="%s" alt="%s" loading="lazy"></a>'
+               '<div class="cap">👆 點圖可以放大看</div>' % (esc(f['img']), esc(f['img']), esc(f.get('alt', ''))))
+    return ('  <h2>%s</h2>\n  <div class="feature"><div class="lead">%s</div>%s%s%s%s</div>'
+            % (esc(f['title']), f['lead'], f.get('text', ''), img,
+               ('<div class="chips2">%s</div>' % chips) if chips else '', f.get('after', '')))
+
+
 def build(name, show_zy=False):
     L = importlib.import_module(name)
     M = L.META
@@ -79,6 +91,8 @@ def build(name, show_zy=False):
         'CHAL_TITLE': esc(M['challenge']['title']), 'EXTRA': extra,
         'FIRST': esc(sentences[0]['en']), 'N': str(len(sentences)),
         # 封面圖（選填）：META['hero'] = 'lesson_img/xxx.webp'；段落插圖放在 SECTIONS 的 img
+        # 特別的教學小單元（選填）：放在逐句精讀之後、文法之前，例如 Night Sky 的「找北極星」
+        'FEATURE': feature_html(M.get('feature')),
         'HERO': ('  <img class="hero-img" src="%s" alt="">' % esc(M['hero'])) if M.get('hero') else '',
     }
     html = open(os.path.join(HERE, 'template.html'), encoding='utf-8').read()
