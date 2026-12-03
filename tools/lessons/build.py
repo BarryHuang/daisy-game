@@ -27,16 +27,68 @@ def esc(s):
     return str(s).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 
 
-def feature_html(f):
+# ── 只幫「還沒學過的字」標注音 ─────────────────────────────────────────
+# known_chars.txt 是康軒一年級學過的生字（教育百科的生字詞彙表）。
+# 中文說明文字裡，學過的字照常顯示，沒學過的字才在右邊標注音 ——
+# 她認得的字不用看注音，可以練習自己讀；不認得的字有注音可以拼。
+def load_known():
+    p = os.path.join(HERE, 'known_chars.txt')
+    known = set()
+    for line in open(p, encoding='utf-8'):
+        if line.startswith('#') or not line.strip(): continue
+        known.update(line.rstrip('\n').split('\t')[-1])
+    return known
+
+
+KNOWN = None
+TONES = 'ˊˇˋ˙'
+
+
+def zy_char(ch, r):
+    """和 zhuyin.js 的 renderChar() 一樣的標記，樣式由 zhuyin.js 注入；注音開關也管得到"""
+    tone = r[-1] if r and r[-1] in TONES else ''
+    sym = r[:-1] if tone else r
+    col = ''.join('<i>%s</i>' % c for c in sym)
+    if tone == '˙':
+        rail = '<b>˙</b><span class="zy-col">%s</span>' % col
+        return '<span class="zy zy-neutral"><span class="zy-char">%s</span><span class="zy-rail">%s</span></span>' % (ch, rail)
+    rail = '<span class="zy-col">%s</span>%s' % (col, ('<b>%s</b>' % tone) if tone else '')
+    return '<span class="zy"><span class="zy-char">%s</span><span class="zy-rail">%s</span></span>' % (ch, rail)
+
+
+def annotate(html_text, fix, log=None):
+    """HTML 字串裡，標籤外面的中文字：沒學過的加注音"""
+    global KNOWN
+    if KNOWN is None: KNOWN = load_known()
+    out = []
+    for part in re.split(r'(<[^>]+>)', html_text):
+        if part.startswith('<') or not re.search(r'[\u4e00-\u9fff]', part):
+            out.append(part); continue
+        readings = zhuyin_of(part)
+        assert ''.join(c for c, _ in readings) == part, part
+        for ch, r in readings:
+            if ch in fix: r = fix[ch]
+            if re.match(r'[\u4e00-\u9fff]', ch) and ch not in KNOWN and r:
+                out.append(zy_char(ch, r))
+                if log is not None: log.append((ch, r))
+            else:
+                out.append(ch)
+    return ''.join(out)
+
+
+def feature_html(f, fix=None, log=None):
     if not f: return ''
-    chips = ''.join('<span>%s</span>' % esc(c) for c in f.get('chips', []))
+    ffix = dict(fix or {}, **f.get('fix', {}))      # 這一段自己的讀音修正（例如「數一數」的數是 ㄕㄨˇ）
+    ann = (lambda t: annotate(t, ffix, log)) if f.get('zhuyin') else (lambda t: t)
+    chips = ''.join('<span>%s</span>' % ann(esc(c)) for c in f.get('chips', []))
     img = ''
     if f.get('img'):
         img = ('<a href="%s" target="_blank" rel="noopener"><img src="%s" alt="%s" loading="lazy"></a>'
-               '<div class="cap">👆 點圖可以放大看</div>' % (esc(f['img']), esc(f['img']), esc(f.get('alt', ''))))
-    return ('  <h2>%s</h2>\n  <div class="feature"><div class="lead">%s</div>%s%s%s%s</div>'
-            % (esc(f['title']), f['lead'], f.get('text', ''), img,
-               ('<div class="chips2">%s</div>' % chips) if chips else '', f.get('after', '')))
+               '<div class="cap">%s</div>' % (esc(f['img']), esc(f['img']), esc(f.get('alt', '')), ann('👆 點圖可以放大看')))
+    # 標題包一層 span：h2 是 flex，不包的話每個加注音的字都會被拉開
+    return ('  <h2><span>%s</span></h2>\n  <div class="feature"><div class="lead">%s</div>%s%s%s%s</div>'
+            % (ann(esc(f['title'])), ann(f['lead']), ann(f.get('text', '')), img,
+               ('<div class="chips2">%s</div>' % chips) if chips else '', ann(f.get('after', ''))))
 
 
 def build(name, show_zy=False):
@@ -84,6 +136,7 @@ def build(name, show_zy=False):
                 words=list(words.values()), grammar=L.GRAMMAR, events=L.EVENTS, challenge=M['challenge'])
 
     extra = ''.join('    <div><b>%s</b>%s</div>\n' % (esc(a), esc(b)) for a, b in M['extra']).rstrip('\n')
+    zylog = []                        # 說明文字裡加了注音的字，--zy 時印出來校對
     fill = {
         'NAME': name, 'EMOJI': M['emoji'], 'TITLE': esc(M['title']), 'ZH_TITLE': esc(M['zh_title']),
         'SOURCE': esc(M['source']), 'WEEKS': esc(M['weeks']), 'STYLE': esc(M['style']),
@@ -92,7 +145,7 @@ def build(name, show_zy=False):
         'FIRST': esc(sentences[0]['en']), 'N': str(len(sentences)),
         # 封面圖（選填）：META['hero'] = 'lesson_img/xxx.webp'；段落插圖放在 SECTIONS 的 img
         # 特別的教學小單元（選填）：放在逐句精讀之後、文法之前，例如 Night Sky 的「找北極星」
-        'FEATURE': feature_html(M.get('feature')),
+        'FEATURE': feature_html(M.get('feature'), fix, zylog),
         'HERO': ('  <img class="hero-img" src="%s" alt="">' % esc(M['hero'])) if M.get('hero') else '',
     }
     html = open(os.path.join(HERE, 'template.html'), encoding='utf-8').read()
@@ -106,6 +159,8 @@ def build(name, show_zy=False):
     tagged = sum(1 for w in words.values() if w['fet'])
     print('%s：%d 句、%d 張單字卡（%d 張 %s 單字）→ %s' % (name, len(sentences), len(words), tagged, M['tag'], M['out']))
 
+    if show_zy and zylog:
+        print('說明文字加注音的字：', ' '.join('%s%s' % (c, r) for c, r in zylog))
     if show_zy:
         for w in words.values(): print(w['zh'], ' '.join(w['z']))
         for s in sentences: print(s['n'], s['zh'], ' '.join(x or '_' for x in s['z']))
