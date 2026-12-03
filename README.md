@@ -828,6 +828,7 @@ KK 音標給媽媽，中文＋注音給她。
 |---|---|---|
 | `lesson_big_swim.html` | The Big Swim（CET Wk 14–17） | `tools/lessons/build.py bigswim` |
 | `lesson_arnold_apple_tree.html` | The Seasons of Arnold's Apple Tree（FET Wk 13–14） | `tools/lessons/build.py arnold` |
+| `lesson_night_sky.html` | Our Night Sky: Stars, Comets, and Meteors（myON） | `tools/lessons/build.py nightsky`（內容來自媽媽做的單檔 HTML；插圖在 `lesson_img/`） |
 | `lesson_stars_planets.html` | Stars, Planets, and Their Patterns（myON） | `tools/lessons/build.py stars`（內容來自媽媽做的單檔 HTML：句子、翻譯、單字、KK、小技巧） |
 | `lesson_dancing_around.html` | Dancing Around（CET Wk 10–13） | 媽媽做的，打包好的 React 原檔照放 |
 | `lesson_home_prairie.html` | A Home on the Prairie（FET Wk 10–12） | 同上 |
@@ -846,6 +847,7 @@ KK 音標給媽媽，中文＋注音給她。
 （`build.py arnold bigswim`）。`META['key']` 是 localStorage 前綴（我會了、語音設定），
 課出去之後不要改，改了她勾過的紀錄會不見。
 課文裡沒出現、但單字表上有的字放 `EXTRA`（例如 Arnold 那課的 slowly）。
+插圖（選填）：`META['hero']` 是封面圖、`SECTIONS` 的 `img` 是段落插圖，檔案放 `lesson_img/`，寬 960px 的 WebP 大約 100 KB。
 
 ## CET 課文練習（`daisy_cet_read*` / `daisy_cet_cloze` / `daisy_cet_dictation`）
 

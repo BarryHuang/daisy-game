@@ -78,6 +78,8 @@ def build(name, show_zy=False):
         'TIP_EXAMPLE': M['tip_example'], 'TIP_LIST': M['tip_list'], 'CYCLE': esc(M['cycle']),
         'CHAL_TITLE': esc(M['challenge']['title']), 'EXTRA': extra,
         'FIRST': esc(sentences[0]['en']), 'N': str(len(sentences)),
+        # 封面圖（選填）：META['hero'] = 'lesson_img/xxx.webp'；段落插圖放在 SECTIONS 的 img
+        'HERO': ('  <img class="hero-img" src="%s" alt="">' % esc(M['hero'])) if M.get('hero') else '',
     }
     html = open(os.path.join(HERE, 'template.html'), encoding='utf-8').read()
     for k, v in fill.items():

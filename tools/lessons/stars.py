@@ -13,7 +13,7 @@ META = dict(
   source='myON，媽媽整理的全本 63 句、54 字',
   weeks='myON',
   style='星空風',
-  tip_example='例如 <b>gases</b> 是 <b>gas</b> 的複數（s 結尾加 es）、<b>larger</b> 是 <b>large</b> 的比較級',
+  tip_example='<b>gases</b> 是 <b>gas</b> 的複數（s 結尾加 es）、<b>larger</b> 是 <b>large</b> 的比較級',
   tip_list='這篇是 myON 的文章，不是每週單字表，所以沒有星星標記。',
   cycle='⭐ 星星 → ✨ 星座 → 🌍 地球在轉 → 🔆 誰比較亮 → 🪐 行星 → 🔭 看得到哪些行星',
   # 星星的第二個星不讀輕聲（台灣課本）、「熱和光」的和是 ㄏㄜˊ
