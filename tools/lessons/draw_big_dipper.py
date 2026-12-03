@@ -74,16 +74,20 @@ def main():
     o.append('<path d="M-40 520 C 220 380, 520 300, 1000 40 L 1000 160 C 560 400, 260 480, -40 640 Z" fill="url(#milky)" filter="url(#soft)"/>')
 
     # 背景小星星（避開標籤的位置，不然字會花）
-    keep_out = [(60, 476, 300, 556), (560, 60, 900, 135), (430, 290, 620, 350), (470, 500, 720, 620), (580, 405, 760, 470)]
+    keep_out = [(60, 476, 300, 556), (560, 60, 900, 135), (350, 290, 580, 350), (470, 500, 720, 620), (580, 405, 760, 470)]
+    def near_guide(x, y, gap=26):                       # 黃色虛線兩旁也空出來，免得星星蓋到刻度
+        vx, vy = polaris[0] - merak[0], polaris[1] - merak[1]
+        t = max(0, min(1, ((x - merak[0]) * vx + (y - merak[1]) * vy) / (vx * vx + vy * vy)))
+        return math.hypot(x - merak[0] - t * vx, y - merak[1] - t * vy) < gap
     for _ in range(260):
         x, y = rnd.uniform(14, W - 14), rnd.uniform(14, H * .78)
-        if any(a <= x <= c and b <= y <= d for a, b, c, d in keep_out): continue
+        if any(a <= x <= c and b <= y <= d for a, b, c, d in keep_out) or near_guide(x, y): continue
         r = rnd.choice([.6, .7, .8, .9, 1.0, 1.2, 1.4, 1.7])
         op = rnd.uniform(.35, .95) * (1 - y / (H * 1.25))
         o.append('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#ffffff" opacity="%.2f"/>' % (x, y, r, op))
     for _ in range(10):
         x, y = rnd.uniform(40, W - 40), rnd.uniform(30, H * .55)
-        if any(a <= x <= c and b <= y <= d for a, b, c, d in keep_out): continue
+        if any(a <= x <= c and b <= y <= d for a, b, c, d in keep_out) or near_guide(x, y, 40): continue
         o.append(sparkle(x, y, rnd.uniform(4, 7), '#dfe8ff'))
 
     # ── 指極星延伸線：Merak → Dubhe → … → Polaris，標 1～5 倍 ──
@@ -157,9 +161,9 @@ def main():
     o.append('<g font-family="%s" text-anchor="middle"><text x="%d" y="704" font-size="24" font-weight="900" fill="#ffe082">⬆ 北方 North</text></g>' % (FONT, polaris[0]))
 
     # ── 大字標籤 ──
-    o.append(label(polaris[0] + 4, polaris[1] - 52, '北極星', 'Polaris · North Star', size=30, color='#fff6c8', sub='#ffe082'))
-    o.append(label(518, 324, '小熊座', 'Little Dipper', size=28, color='#e3dbff', sub='#c5b3ff'))
-    o.append(label(170, 508, '北斗七星', 'Big Dipper', size=28, color='#ffffff', sub='#9ec5ff'))
+    o.append(label(polaris[0] + 4, polaris[1] - 52, '北極星', 'Polaris (North Star)', size=30, color='#fff6c8', sub='#ffe082'))
+    o.append(label(462, 324, '小熊座', 'Ursa Minor (Little Dipper)', size=28, color='#e3dbff', sub='#c5b3ff'))
+    o.append(label(176, 508, '北斗七星', 'Ursa Major (Big Dipper)', size=28, color='#ffffff', sub='#9ec5ff'))
     o.append(label(dubhe[0] + 22, dubhe[1] - 8, 'Dubhe', '指極星', anchor='start', size=24, color='#ffe7a3', sub='#ffd180'))
     o.append(label(merak[0] + 22, merak[1] + 10, 'Merak', '指極星', anchor='start', size=24, color='#ffe7a3', sub='#ffd180'))
     o.append('</svg>')
