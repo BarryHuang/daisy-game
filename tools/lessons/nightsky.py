@@ -31,7 +31,7 @@ META = dict(
   # 媽媽原版的「怎麼用北斗七星找北極星？」一整段。原本的圖是外部網站的星空照片，
   # 換成自己畫的 lesson_img/big_dipper.svg（tools/lessons/draw_big_dipper.py 產生）
   feature=dict(
-    zhuyin=True,                      # 中文說明裡康軒一年級還沒學過的字加注音（tools/lessons/known_chars.txt）
+    zhuyin=True,                      # 中文說明裡學校還沒教過的字加注音（tools/lessons/known_chars.txt）
     fix={'數': 'ㄕㄨˇ', '量': 'ㄌㄧㄤˊ'},   # 「往上數」是動詞 ㄕㄨˇ（課文的「數十億」才是 ㄕㄨˋ）、「量一量／量尺」是 ㄌㄧㄤˊ
     title='🐻 怎麼用北斗七星找北極星？',
     lead='口訣：先找勺子 → 找勺口兩顆指極星 Dubhe、Merak → 往上延伸約 5 倍距離 → 就是北極星 Polaris！',
