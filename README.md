@@ -841,6 +841,20 @@ python3 tools/tts/build_audio.py                   # 產生缺的音檔、更新
 - 音檔不預先快取：聽過的才由 Service Worker 存起來。`<audio>` 用 Range 分段抓，
   回來是 206，`cache.put()` 存不了，所以 `sw.js` 對帶 `Range` 的 request 直接放行。
 
+### 音檔有沒有唸對（`tools/tts/audit_audio.py`）
+
+我們聽不到音檔，所以用兩個語音辨識模型當耳朵：Whisper 把音檔轉成文字、wav2vec2 轉成音素（IPA），
+跟字典音比對，列出可疑的字。踩過的坑：
+- **單獨一個字很容易唸歪**：nestle 唸成雀巢 Nestlé、pace→peace、spin→ten、字尾被吃掉。
+  所以單字音檔一律送「字＋句點」（`build_audio.py` 的 `_say`），錯誤少很多。
+- **一字多音**：單獨一個字時 Google 不知道是哪個意思（record 名詞/動詞、live [lɪv]/[laɪv]、tear）。
+  在 `build_audio.py` 的 `PRONOUNCE` 指定 IPA（只用在單字音檔，句子讓 Google 看上下文）。
+- **Chirp 每次產生的聲音不一樣**：同一個字重做可能變對也可能變錯。`audit_audio.py --fix 字…`
+  會重做幾次、兩個耳朵打分數，留下最好的（直接覆蓋原檔名）。所以**不要隨便整批重做音檔**。
+
+新增課文產生音檔後：`python3 tools/tts/audit_audio.py` → 看列出來的字（同音字誤報略過）→
+一字多音加 `PRONOUNCE`、其他用 `--fix`。需要 `pip install faster-whisper transformers torch`、ffmpeg、espeak-ng。
+
 ## 課文教學（`lesson_hub.html` / `lesson_*.html`）
 
 逐句帶讀的課文學習單（不是測驗）：故事快覽 → 逐句精讀（🔊、中文＋注音可開關、
