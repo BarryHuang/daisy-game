@@ -41,6 +41,7 @@ SAMPLE_TEXT = ("Hi Daisy! Let's read the story together. "
                "Arnold watches the small buds grow on his apple tree.")
 
 LESSON_PAGES = ['lesson_dancing_around.html', 'lesson_home_prairie.html']   # 媽媽做的打包檔
+PHONICS_PAGES = ['daisy_phonics_ie.html']                                  # 發音練習頁：單字和例句在 <script id="phonics-data"> 的 JSON
 MYON_PAGES = []   # 媽媽做的 myON 單檔頁（Stars, Planets 已轉成 tools/lessons/stars.py，不再從頁面撈）
 EXTRA_TEXTS = ["Hi Daisy! Let's read the story together.",                  # 選單的「試聽」
                "Welcome to the prairie! Let's explore together."]           # Prairie 頁的「試聽」
@@ -68,6 +69,7 @@ def collect():
         name = os.path.basename(f)[:-3]
         if name == 'build': continue
         L = importlib.import_module(name)
+        if not hasattr(L, 'S'): continue           # 不是課文資料（例如 draw_big_dipper.py）
         for en, _zh, _w in L.S: out.append((en, name))
         for w in L.W.values(): out.append((w[1], name))
         for w in getattr(L, 'EXTRA', {}).values(): out.append((w[1], name))
@@ -83,6 +85,12 @@ def collect():
         for m in re.finditer(r'\[\d+, "((?:[^"\\]|\\.)*)", "', s): out.append((js_unescape(m.group(1)), page))
         for m in re.finditer(r'\["((?:[^"\\]|\\.)*)", "((?:[^"\\]|\\.)*)", "\[', s):
             out.append((js_unescape(m.group(1)), page)); out.append((js_unescape(m.group(2)), page))
+    for page in PHONICS_PAGES:
+        s = open(os.path.join(ROOT, page), encoding='utf-8').read()
+        m = re.search(r'<script id="phonics-data" type="application/json">(.*?)</script>', s, re.S)
+        for w in json.loads(m.group(1)):
+            out.append((w['w'], page)); out.append((w['s'], page))
+            if w.get('base'): out.append((w['base'], page))
     for t in EXTRA_TEXTS: out.append((t, 'menu'))
     seen, uniq = set(), []
     for t, src in out:

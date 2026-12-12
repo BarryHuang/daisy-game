@@ -784,6 +784,17 @@ startClozeQuiz({
 CSS 的 `none` —— 畫面整片空白，而且**測試如果只檢查 `style.display` 會驗不出來**
 （行內屬性是 `''`，確實不等於 `'none'`）。要用 `getComputedStyle()`。
 
+## Phonics 發音練習（`daisy_phonics_ie.html`）
+
+FET Phonics Week 13 Vowel Digraph **ie**（考前練習）：ie 大多唸 long e（field、piece），
+短短的字 ie 在最後唸 long i（pie、tie），y 變 i 再加 -s／-ed 也唸 long i（fly → flies）。
+四種模式：📘 規則（點字聽音）、👂 聽音分類、🗂️ 看字分類、✍️ 聽寫；每輪 10 題，答錯當下
+說明是哪一條規則，最後可以「只練錯的」，答對的題數換金幣。
+
+由 `tools/phonics/build_ie.py` 產生（單字、中文、例句都在裡面，單字取自課本 Week 13 那兩頁），
+版面在 `tools/phonics/ie_template.html`。單字和例句的 Leda 音檔由 `tools/tts/build_audio.py`
+一起產生（讀頁面裡 `<script id="phonics-data">` 的 JSON）。之後每週的 phonics 可以照這個做一份。
+
 ## 英文朗讀（`speech.js` ＋ `tools/tts/build_audio.py`）
 
 全站二十幾頁都用 `speechSynthesis` 唸英文，各頁各自挑聲音（大多沒挑）—— iPad 上會落到
@@ -828,6 +839,7 @@ KK 音標給媽媽，中文＋注音給她。
 |---|---|---|
 | `lesson_big_swim.html` | The Big Swim（CET Wk 14–17） | `tools/lessons/build.py bigswim` |
 | `lesson_arnold_apple_tree.html` | The Seasons of Arnold's Apple Tree（FET Wk 13–14） | `tools/lessons/build.py arnold` |
+| `lesson_little_pip.html` | What's in the Egg, Little Pip?（FET Wk 15–16） | `tools/lessons/build.py littlepip` |
 | `lesson_night_sky.html` | Our Night Sky: Stars, Comets, and Meteors（myON） | `tools/lessons/build.py nightsky`（內容來自媽媽做的單檔 HTML；插圖在 `lesson_img/`） |
 | `lesson_stars_planets.html` | Stars, Planets, and Their Patterns（myON） | `tools/lessons/build.py stars`（內容來自媽媽做的單檔 HTML：句子、翻譯、單字、KK、小技巧） |
 | `lesson_dancing_around.html` | Dancing Around（CET Wk 10–13） | 媽媽做的，打包好的 React 原檔照放 |

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🥧 ie 發音練習</title>
+<link rel="icon" href="icon-192.png">
+<!-- 由 tools/phonics/build_ie.py 產生，要改單字改那裡再重建，不要直接改這個檔。 -->
+<script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-database-compat.js"></script>
+<script src="./firebase-config.js"></script>
+<script src="./rewards.js"></script>
+<script src="./zhuyin.js"></script>
+<style>
+:root{--bg:#fff8f0;--ink:#3b2f4a;--muted:#8a7f99;--line:#efe3f5;--e:#1e88e5;--e-soft:#e3f2fd;--i:#e65100;--i-soft:#fff3e0;--good:#2e7d32;--bad:#d32f2f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC",-apple-system,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 60px}
+header{padding:18px 16px 14px 70px;background:linear-gradient(120deg,#e3f2fd,#fff3e0);border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:22px;line-height:1.3}
+header p{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}
+.tabs button{border:2px solid var(--line);background:#fff;border-radius:16px;padding:10px 4px;font-weight:800;font-size:14px;color:var(--ink);font-family:inherit}
+.tabs button .em{display:block;font-size:22px}
+.tabs button.on{border-color:#7e57c2;background:#f3e5f5}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px;box-shadow:0 3px 12px #0000000a}
+.rule{border-left:8px solid;padding-left:12px}
+.rule.e{border-color:var(--e)}.rule.i{border-color:var(--i)}
+.rule h3{margin:0 0 4px;font-size:17px}
+.rule p{margin:0 0 8px;font-size:14px;line-height:1.6;color:#5b4f6b}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:0;border-radius:999px;padding:6px 12px;font-weight:800;font-size:16px;font-family:inherit;cursor:pointer}
+.chip.e{background:var(--e-soft);color:#0d47a1}.chip.i{background:var(--i-soft);color:#bf360c}
+.chip b{font-weight:900;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px}
+.teacher{font-size:13px;line-height:1.7;background:#f3e5f5;border-radius:16px;padding:12px;color:#4a3a5c}
+.big{font-size:44px;font-weight:900;text-align:center;letter-spacing:1px;margin:6px 0;min-height:60px;font-family:"Baloo 2","Noto Sans TC",sans-serif}
+.big .ie{color:#7e57c2;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+.meta{text-align:center;color:var(--muted);font-size:13px}
+.prog{height:8px;background:#f1e8f7;border-radius:99px;overflow:hidden;margin:4px 0 12px}
+.prog div{height:100%;background:linear-gradient(90deg,var(--e),#7e57c2,var(--i));transition:width .3s}
+.ask{text-align:center;font-weight:800;font-size:16px;margin:6px 0 12px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choices button{border:0;border-radius:18px;padding:16px 8px;font-size:18px;font-weight:900;color:#fff;font-family:inherit}
+.choices .e{background:var(--e)}.choices .i{background:var(--i)}
+.choices small{display:block;font-size:12px;font-weight:700;opacity:.9;margin-top:2px}
+.sound{display:flex;justify-content:center;gap:10px;margin:8px 0 14px}
+.sound button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font-size:15px;font-weight:800;font-family:inherit;color:var(--ink)}
+.sound button.main{background:#7e57c2;color:#fff;border-color:#7e57c2;font-size:17px;padding:12px 22px}
+.fb{min-height:64px;margin-top:12px;border-radius:16px;padding:10px 12px;font-size:15px;line-height:1.6;display:none}
+.fb.good{display:block;background:#e8f5e9;color:#1b5e20}.fb.bad{display:block;background:#ffebee;color:#b71c1c}
+.next{display:block;width:100%;margin-top:12px;border:0;border-radius:16px;padding:14px;font-size:17px;font-weight:900;background:#3b2f4a;color:#fff;font-family:inherit}
+.type{display:flex;gap:8px}
+.type input{flex:1;min-width:0;font-size:24px;padding:12px 14px;border-radius:14px;border:2px solid #d1c4e9;font-family:inherit;letter-spacing:1px}
+.type button{border:0;border-radius:14px;padding:0 18px;font-size:16px;font-weight:900;background:#7e57c2;color:#fff;font-family:inherit}
+.hint{text-align:center;font-size:24px;letter-spacing:6px;color:#9575cd;margin:4px 0 10px;font-family:ui-monospace,Menlo,monospace}
+.zh{font-size:18px}
+.done{text-align:center}
+.done .score{font-size:46px;font-weight:900}
+.wrong{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.hidden{display:none!important}
+.tip2{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+@media (max-width:420px){.tabs button{font-size:12px}.big{font-size:38px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🥧 ie 發音練習 · long e 還是 long i？</h1>
+  <p>FET Phonics Week 13 · Vowel Digraph ie · 下週發音測驗</p>
+</header>
+<div class="wrap">
+  <div class="tabs" id="tabs">
+    <button data-m="rule" class="on"><span class="em">📘</span>規則</button>
+    <button data-m="listen"><span class="em">👂</span>聽音分類</button>
+    <button data-m="sort"><span class="em">🗂️</span>看字分類</button>
+    <button data-m="spell"><span class="em">✍️</span>聽寫</button>
+  </div>
+  <div id="view"></div>
+</div>
+<script id="phonics-data" type="application/json">[{"w": "field", "snd": "e", "rule": "e", "base": "", "zh": "田野、運動場", "z": ["ㄊㄧㄢˊ", "ㄧㄝˇ", "", "ㄩㄣˋ", "ㄉㄨㄥˋ", "ㄔㄤˇ"], "s": "We play soccer on the field."}, {"w": "piece", "snd": "e", "rule": "e", "base": "", "zh": "一片、一塊", "z": ["ㄧˊ", "ㄆㄧㄢˋ", "", "ㄧˊ", "ㄎㄨㄞˋ"], "s": "Can I have a piece of cake?"}, {"w": "niece", "snd": "e", "rule": "e", "base": "", "zh": "姪女、外甥女", "z": ["ㄓˊ", "ㄋㄩˇ", "", "ㄨㄞˋ", "ㄕㄥ", "ㄋㄩˇ"], "s": "Grandma gave her niece a hug."}, {"w": "chief", "snd": "e", "rule": "e", "base": "", "zh": "首領", "z": ["ㄕㄡˇ", "ㄌㄧㄥˇ"], "s": "The chief of the town is kind."}, {"w": "thief", "snd": "e", "rule": "e", "base": "", "zh": "小偷", "z": ["ㄒㄧㄠˇ", "ㄊㄡ"], "s": "The thief ran away with the bag."}, {"w": "brief", "snd": "e", "rule": "e", "base": "", "zh": "簡短的", "z": ["ㄐㄧㄢˇ", "ㄉㄨㄢˇ", "ㄉㄜ˙"], "s": "The movie was very brief."}, {"w": "grief", "snd": "e", "rule": "e", "base": "", "zh": "傷心", "z": ["ㄕㄤ", "ㄒㄧㄣ"], "s": "He cried with grief when his fish died."}, {"w": "belief", "snd": "e", "rule": "e", "base": "", "zh": "相信的事", "z": ["ㄒㄧㄤ", "ㄒㄧㄣˋ", "ㄉㄜ˙", "ㄕˋ"], "s": "It is my belief that dogs are the best."}, {"w": "shield", "snd": "e", "rule": "e", "base": "", "zh": "盾牌", "z": ["ㄉㄨㄣˋ", "ㄆㄞˊ"], "s": "The knight holds a big shield."}, {"w": "yield", "snd": "e", "rule": "e", "base": "", "zh": "讓路", "z": ["ㄖㄤˋ", "ㄌㄨˋ"], "s": "Cars must yield to people on the street."}, {"w": "pie", "snd": "i", "rule": "end", "base": "", "zh": "派", "z": ["ㄆㄞˋ"], "s": "I ate a slice of apple pie."}, {"w": "tie", "snd": "i", "rule": "end", "base": "", "zh": "領帶、綁", "z": ["ㄌㄧㄥˇ", "ㄉㄞˋ", "", "ㄅㄤˇ"], "s": "Dad wears a blue tie."}, {"w": "lie", "snd": "i", "rule": "end", "base": "", "zh": "說謊、躺", "z": ["ㄕㄨㄛ", "ㄏㄨㄤˇ", "", "ㄊㄤˇ"], "s": "Do not tell a lie."}, {"w": "die", "snd": "i", "rule": "end", "base": "", "zh": "死掉", "z": ["ㄙˇ", "ㄉㄧㄠˋ"], "s": "Plants die without water."}, {"w": "cries", "snd": "i", "rule": "y", "base": "cry", "zh": "哭", "z": ["ㄎㄨ"], "s": "The baby cries at night."}, {"w": "tries", "snd": "i", "rule": "y", "base": "try", "zh": "試試看", "z": ["ㄕˋ", "ㄕˋ", "ㄎㄢˋ"], "s": "She tries again and again."}, {"w": "flies", "snd": "i", "rule": "y", "base": "fly", "zh": "飛", "z": ["ㄈㄟ"], "s": "The bird flies in the sky."}, {"w": "spies", "snd": "i", "rule": "y", "base": "spy", "zh": "間諜", "z": ["ㄐㄧㄢˋ", "ㄉㄧㄝˊ"], "s": "The spies hide in the dark."}, {"w": "fries", "snd": "i", "rule": "y", "base": "fry", "zh": "薯條、炸", "z": ["ㄕㄨˇ", "ㄊㄧㄠˊ", "", "ㄓㄚˋ"], "s": "I like French fries."}, {"w": "tried", "snd": "i", "rule": "y", "base": "try", "zh": "試過了", "z": ["ㄕˋ", "ㄍㄨㄛˋ", "ㄌㄜ˙"], "s": "I tried my best."}, {"w": "cried", "snd": "i", "rule": "y", "base": "cry", "zh": "哭了", "z": ["ㄎㄨ", "ㄌㄜ˙"], "s": "He cried when he fell down."}, {"w": "dried", "snd": "i", "rule": "y", "base": "dry", "zh": "弄乾了", "z": ["ㄋㄨㄥˋ", "ㄍㄢ", "ㄌㄜ˙"], "s": "Mom dried the dishes."}, {"w": "flied", "snd": "i", "rule": "y", "base": "fly", "zh": "打出高飛球（棒球）", "z": ["ㄉㄚˇ", "ㄔㄨ", "ㄍㄠ", "ㄈㄟ", "ㄑㄧㄡˊ", "", "ㄅㄤˋ", "ㄑㄧㄡˊ", ""], "s": "The batter flied out to the field."}]</script>
+<script>
+(function () {
+  'use strict';
+  const W = JSON.parse(document.getElementById('phonics-data').textContent);
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const zy = (w) => (typeof renderZhuyin === 'function' ? renderZhuyin(w.zh, w.z) : esc(w.zh));
+  const mark = (w) => esc(w).replace('ie', '<span class="ie">ie</span>');
+  const LABEL = { e: 'long e', i: 'long i' };
+  const SAY = { e: '/ē/ 像 see', i: '/ī/ 像 my' };
+  const RULE = {
+    e: 'ie 大多數唸 long e。',
+    end: '短短的字，ie 在最後面 → 唸 long i。',
+    y: 'y 變成 i 再加 -s／-ed → 唸 long i。',
+  };
+
+  // 唸英文：speech.js 會換成錄好的 Leda 音檔（沒有就用裝置上最好的女聲）
+  function say(text, rate) {
+    if (!window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US'; u.rate = rate || 0.85;
+    speechSynthesis.speak(u);
+  }
+  function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function explain(w) {
+    let t = '<b>' + mark(w.w) + '</b> 唸 <b>' + LABEL[w.snd] + '</b>（' + SAY[w.snd] + '）　' + RULE[w.rule];
+    if (w.base) t += '<br>' + esc(w.base) + ' → y 變 i → <b>' + mark(w.w) + '</b>';
+    return t + '<br><span class="zh">' + zy(w) + '</span>';
+  }
+
+  // ── 📘 規則 ──
+  function viewRule() {
+    const group = (f) => W.filter(f).map((w) =>
+      '<button class="chip ' + w.snd + '" data-say="' + esc(w.w) + '">' + mark(w.w).replace('class="ie"', '') + '</button>').join('');
+    $('#view').innerHTML =
+      '<div class="card teacher">👩‍🏫 <b>老師說：</b>ie usually sounds like <b>long e</b>, but also sounds like <b>long i</b> at the end of short words and when <b>y changes to i</b> before adding an ending like -s or -ed (e.g. fly changes to flies).</div>'
+      + '<div class="card rule e"><h3>① 大多數 → long e（像 see 的 e）</h3><p>field、piece、chief…… ie 在字的中間，通常唸 long e。</p><div class="chips">'
+      + group((w) => w.rule === 'e') + '</div></div>'
+      + '<div class="card rule i"><h3>② 短短的字，ie 在最後 → long i（像 my 的 y）</h3><p>pie、tie、lie、die：三個字母的字，ie 在最後面。</p><div class="chips">'
+      + group((w) => w.rule === 'end') + '</div></div>'
+      + '<div class="card rule i"><h3>③ y 變成 i，再加 -s／-ed → long i</h3><p>fly → fl<b>ie</b>s、cry → cr<b>ie</b>d：原本的 y 唸 long i，變成 ie 之後還是 long i。</p><div class="chips">'
+      + group((w) => w.rule === 'y') + '</div></div>'
+      + '<div class="tip2">點單字聽 Leda 老師唸 🔊　藍色是 long e，橘色是 long i</div>';
+    $('#view').onclick = (e) => { const b = e.target.closest('[data-say]'); if (b) say(b.dataset.say); };
+  }
+
+  // ── 測驗：聽音分類／看字分類／聽寫 共用 ──
+  let mode, round, idx, score, wrong, locked;
+  function start(m) {
+    $('#view').onclick = null;
+    mode = m; round = shuffle(W).slice(0, 10); idx = 0; score = 0; wrong = []; locked = false;
+    show();
+  }
+  function retryWrong() {
+    round = shuffle(wrong); idx = 0; score = 0; wrong = []; locked = false; show();
+  }
+  function show() {
+    if (idx >= round.length) return finish();
+    locked = false;
+    const w = round[idx];
+    const head = '<div class="meta">第 ' + (idx + 1) + ' / ' + round.length + ' 題　答對 ' + score + '</div>'
+      + '<div class="prog"><div style="width:' + (idx / round.length * 100) + '%"></div></div>';
+    let body = '';
+    if (mode === 'listen') {
+      body = '<div class="ask">聽一聽，這個字的 ie 唸什麼？</div>'
+        + '<div class="sound"><button class="main" data-act="word">🔊 聽單字</button><button data-act="sent">🔊 聽句子</button></div>'
+        + '<div class="big" id="reveal">❓</div>';
+    } else if (mode === 'sort') {
+      body = '<div class="ask">這個字的 ie 唸什麼？</div><div class="big">' + mark(w.w) + '</div>'
+        + '<div class="sound"><button data-act="sent">🔊 不確定？聽句子</button></div>';
+    }
+    if (mode !== 'spell') {
+      body += '<div class="choices"><button class="e" data-c="e">long e<small>像 see</small></button>'
+        + '<button class="i" data-c="i">long i<small>像 my</small></button></div>';
+    } else {
+      body = '<div class="ask">聽一聽，把這個 ie 的字拼出來</div>'
+        + '<div class="sound"><button class="main" data-act="word">🔊 聽單字</button><button data-act="sent">🔊 聽句子</button></div>'
+        + '<div class="hint">' + w.w[0] + ' ' + '_ '.repeat(w.w.length - 1) + '</div>'
+        + '<div class="type"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="打在這裡"><button data-act="check">對答案</button></div>';
+    }
+    $('#view').innerHTML = '<div class="card">' + head + body + '<div class="fb" id="fb"></div></div>';
+    if (mode !== 'sort') say(w.w);
+    if (mode === 'spell') {
+      const inp = $('#ans');
+      inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') check(inp.value); });
+    }
+  }
+  function judge(ok, w, extra) {
+    locked = true;
+    if (ok) score++; else wrong.push(w);
+    const fb = $('#fb');
+    fb.className = 'fb ' + (ok ? 'good' : 'bad');
+    fb.innerHTML = (ok ? '✅ 答對了！' : '❌ 再記一下：') + (extra || '') + '<br>' + explain(w);
+    const r = $('#reveal'); if (r) r.innerHTML = mark(w.w);
+    fb.insertAdjacentHTML('afterend', '<button class="next" data-act="next">' + (idx + 1 < round.length ? '下一題 →' : '看成績 🏆') + '</button>');
+    say(ok ? w.w : w.w);
+  }
+  function check(v) {
+    if (locked) return;
+    const w = round[idx];
+    const a = String(v || '').trim().toLowerCase();
+    if (!a) return;
+    judge(a === w.w, w, a === w.w ? '' : '妳寫的是 <b>' + esc(a) + '</b>，正確是 <b>' + mark(w.w) + '</b>。');
+  }
+  function finish() {
+    const all = score === round.length;
+    try { if (score > 0) awardCoins(score); } catch (e) { }
+    $('#view').innerHTML = '<div class="card done"><div style="font-size:54px">' + (all ? '🏆' : score >= round.length * .7 ? '🌟' : '💪') + '</div>'
+      + '<div class="score">' + score + ' / ' + round.length + '</div>'
+      + '<div>' + (all ? '全對！ie 小高手！' : '錯的字再練一次就會了') + (score ? '　🪙 +' + score + ' 金幣' : '') + '</div>'
+      + (wrong.length ? '<div class="wrong">' + wrong.map((w) => '<button class="chip ' + w.snd + '" data-say="' + esc(w.w) + '">' + esc(w.w) + '</button>').join('') + '</div>'
+        + '<button class="next" data-act="retry">只練錯的 ' + wrong.length + ' 個字</button>' : '')
+      + '<button class="next" data-act="again" style="background:#7e57c2">再來一輪（換新題目）</button></div>';
+  }
+
+  $('#view').addEventListener('click', (e) => {
+    if (mode === 'rule') return;
+    const b = e.target.closest('button'); if (!b) return;
+    const w = round && round[idx];
+    if (b.dataset.say) return say(b.dataset.say);
+    const act = b.dataset.act;
+    if (act === 'word') return say(w.w);
+    if (act === 'sent') return say(w.s);
+    if (act === 'next') { idx++; return show(); }
+    if (act === 'retry') return retryWrong();
+    if (act === 'again') return start(mode);
+    if (act === 'check') return check($('#ans').value);
+    if (b.dataset.c && !locked) {
+      const ok = b.dataset.c === w.snd;
+      judge(ok, w, ok ? '' : '這個字是 <b>' + LABEL[w.snd] + '</b>，不是 ' + LABEL[b.dataset.c] + '。');
+    }
+  });
+  $('#tabs').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-m]'); if (!b) return;
+    document.querySelectorAll('#tabs button').forEach((x) => x.classList.toggle('on', x === b));
+    mode = b.dataset.m;
+    if (mode === 'rule') viewRule(); else start(mode);
+  });
+  mode = 'rule'; viewRule();
+})();
+</script>
+<script src="./version.js"></script>
+<script src="./menu.js"></script>
+</body>
+</html>

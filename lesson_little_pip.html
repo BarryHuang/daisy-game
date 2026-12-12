@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🐧 What's in the Egg, Little Pip?</title>
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<!--
+  What's in the Egg, Little Pip?（Karma Wilson，myView 2.1 p.343–365，FET Wk 15–16）學習單。
+  版面照 lesson_home_prairie.html（媽媽做的那份）：故事快覽 → 逐句精讀 → 文法小偵探 →
+  單字探險 → 挑戰。差別是這份是手寫的單檔 HTML，不是打包過的 React，資料在最下面的 DATA。
+  這個檔由 tools/lessons/build.py littlepip 產生（資料在 tools/lessons/littlepip.py，注音用 tools/zhuyin_build.py），
+  要改內容就改資料再重建，不要直接改這個檔。
+-->
+<style>
+:root{
+  --bg:#fffaf0; --card:#ffffff; --ink:#4a3b2a; --muted:#8a7a66; --line:#f1e6d3;
+  --orange:#fb8c00; --orange-d:#e65100; --orange-soft:#fff1de;
+  --green:#43a047; --green-soft:#e8f5e9; --apple:#e53935; --apple-soft:#ffebee;
+  --spring:#ec407a; --summer:#43a047; --fall:#ef6c00; --winter:#1e88e5; --tree:#8d6e63;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC",sans-serif;
+  background-image:radial-gradient(#f3e4c6 1px,transparent 1px);background-size:22px 22px;
+  -webkit-text-size-adjust:100%;}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 80px}
+.en{font-family:"Baloo 2","Noto Sans TC",sans-serif}
+h2{font-size:20px;font-weight:900;margin:34px 0 14px;display:flex;align-items:center;gap:8px}
+button{font-family:inherit;cursor:pointer}
+
+/* ── 頁首 ── */
+.top{position:sticky;top:0;z-index:20;background:linear-gradient(90deg,#fde3e7,#e8f5e9 45%,#fff3e0 75%,#e3f2fd);
+  border-bottom:1px solid var(--line);padding:12px 16px 12px 70px}
+.top h1{margin:0;font-size:20px;line-height:1.25;font-weight:900}
+.top .sub{display:inline-block;margin-top:6px;font-size:12px;background:#fffc;border-radius:999px;padding:3px 10px;color:var(--muted)}
+.tip{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-top:18px;box-shadow:0 4px 14px #0000000a;font-size:14px;line-height:1.75}
+.tip .ic{flex:0 0 40px;height:40px;border-radius:50%;background:#fff8d6;display:grid;place-items:center;font-size:20px}
+.tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700;margin:0 2px}
+.tag.base{background:#fff1de;color:#a65b00}.tag.book{background:#e8f5e9;color:#2e7d32}
+.tag.fet{background:#fde3e7;color:#ad1457}
+.voice{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 4px 14px #0000000a}
+.voice summary{list-style:none;padding:14px 16px;font-weight:700;display:flex;align-items:center;gap:8px;cursor:pointer}
+.voice summary::-webkit-details-marker{display:none}
+.voice summary small{font-weight:400;color:var(--muted);margin-left:auto;font-size:12px}
+.voice .body{padding:0 16px 16px;display:grid;gap:10px;font-size:14px}
+.voice select,.voice input{width:100%;font-size:15px;padding:8px;border-radius:12px;border:1px solid var(--line);background:#fff}
+
+/* ── 故事快覽 ── */
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.mcard{position:relative;overflow:hidden;text-align:left;border:0;border-radius:22px;padding:16px;min-height:150px;
+  background:var(--soft);box-shadow:0 4px 14px #0000000d;color:var(--ink)}
+.mcard .em{font-size:28px}.mcard .t{font-weight:900;font-size:17px;margin-top:6px}
+.mcard .e{font-size:12px;color:var(--muted)}.mcard .d{font-size:13px;margin-top:6px;line-height:1.5}
+.mcard .r{display:inline-block;margin-top:10px;background:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.mcard .bg{position:absolute;right:-6px;bottom:-12px;font-size:64px;opacity:.13}
+.cycle{margin-top:14px;text-align:center;font-size:14px;color:var(--muted);background:#fff;border-radius:18px;padding:10px;border:1px dashed var(--line)}
+
+/* ── 逐句精讀 ── */
+.bar{position:sticky;top:var(--toph,74px);z-index:10;background:var(--bg);padding:8px 0;display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+.bar h2{margin:0;flex:1 1 auto;white-space:nowrap}
+.bar .tog{padding:5px 10px;font-size:13px}
+.tog{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;color:var(--ink)}
+.tog.on{background:var(--green-soft);border-color:#c8e6c9}
+.legend{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-size:13px;line-height:2}
+.sec{margin:22px 0 10px;border-radius:16px;padding:10px 14px;font-weight:900;background:var(--soft);display:flex;justify-content:space-between;align-items:center;scroll-margin-top:130px}
+.sec small{font-weight:700;color:var(--muted)}
+.sent{display:grid;grid-template-columns:44px 1fr;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;margin-bottom:12px;box-shadow:0 3px 10px #0000000a}
+.sent.playing{outline:3px solid #ffcc80}
+.num{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:var(--soft);font-size:15px}
+.say{margin-top:8px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:16px}
+.en-line{font-size:18px;line-height:1.85}
+.zh-line{margin-top:6px;font-size:16px;line-height:1.9;color:#5d4a36}
+.zh-line .zy{font-size:17px;margin-right:.04em}
+body.hide-zh .zh-line{filter:blur(6px);cursor:pointer;user-select:none}
+body.hide-zh .zh-line.peek{filter:none}
+body.no-zy .zy-rail{display:none}
+.hl{border:0;font:inherit;font-weight:700;padding:0 8px;border-radius:999px;background:var(--orange);color:#fff;line-height:1.6;display:inline-block;margin:1px 0}
+.hl.seen{background:transparent;color:var(--orange-d);padding:0 1px;text-decoration:underline dotted 2px;text-underline-offset:4px}
+.hl.fet::after{content:"⭐";font-size:11px;vertical-align:super;margin-left:1px}
+.chips{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid #f3dfbf;background:#fffaf0;border-radius:999px;padding:2px 10px;font-size:13px;color:#7a5a2f}
+.fetbar{margin-top:8px;font-size:12px;color:#ad1457}
+
+/* ── 文法 ── */
+.gram{background:linear-gradient(160deg,#fff8e1,#f1f8e9);border-radius:26px;padding:16px;border:1px solid var(--line)}
+.gitem{background:#ffffffd9;border-radius:18px;padding:14px;margin-bottom:12px;border:1px solid var(--line);line-height:1.8;font-size:15px}
+.gitem:last-child{margin-bottom:0}
+.gitem h3{margin:0 0 6px;font-size:16px}
+
+/* ── 單字探險 ── */
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.f{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-weight:700;font-size:13px;color:var(--ink)}
+.f.on{background:#3b2f22;color:#fff;border-color:#3b2f22}
+.stat{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;font-size:12px}
+.stat span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.wc{text-align:left;border:1px solid var(--line);background:#fff;border-radius:18px;padding:12px;color:var(--ink);position:relative}
+.wc.learned{background:#f1f8e9;border-color:#c5e1a5}
+.wc .w{font-family:"Baloo 2",sans-serif;font-size:19px;font-weight:800;line-height:1.2}
+.wc .k{font-size:12px;color:var(--muted)}
+.wc .m{margin-top:6px;font-size:15px}
+.wc .b{position:absolute;top:8px;right:8px;font-size:11px}
+
+/* ── 單字卡（彈出）── */
+.mask{position:fixed;inset:0;background:#3b2f2266;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:50;display:none;align-items:flex-end;justify-content:center;padding:12px}
+.mask.show{display:flex}
+.card{width:100%;max-width:560px;max-height:88vh;overflow:auto;background:#fff;border-radius:26px;padding:18px;box-shadow:0 10px 40px #0003;animation:up .22s ease}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.card .x{float:right;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fffaf0;font-size:16px}
+.card .word{font-family:"Baloo 2",sans-serif;font-size:30px;font-weight:800;margin-top:8px}
+.card .kk{font-family:ui-monospace,Menlo,monospace;color:var(--muted);font-size:15px;margin-left:6px;font-weight:400}
+.card .mean{font-size:22px;font-weight:900;margin:4px 0 12px}
+.card .box{border-radius:16px;padding:12px 14px;margin-bottom:10px;font-size:14px;line-height:1.75;border:1px solid var(--line)}
+.box.src{background:#fffaf0}.box.src i{display:block;font-size:16px;color:#5d4a36}
+.box.diff{background:#f1f8e9;border-color:#dcedc8}.box.how{background:#fff8e1;border-color:#ffecb3}
+.card .acts{display:flex;gap:10px;margin-top:6px}
+.card .play{flex:1;border:0;border-radius:999px;background:#3b2f22;color:#fff;font-weight:700;padding:12px;font-size:15px}
+.card .got{border:1px solid var(--line);border-radius:999px;background:#fff;font-weight:700;padding:12px 16px;font-size:15px}
+.card .got.on{background:var(--green);color:#fff;border-color:var(--green)}
+
+/* ── 挑戰 ── */
+.chal{background:#fff;border:1px solid var(--line);border-radius:26px;padding:18px;text-align:center}
+.chal .ev{font-size:46px;margin:6px 0}
+.chal .q{font-size:19px;font-weight:700;line-height:1.5;min-height:58px}
+.seasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px;margin-top:14px}
+.seasons button{border:0;border-radius:16px;padding:12px 4px;font-weight:800;font-size:14px;color:#fff}
+.seasons button .s{display:block;font-size:22px}
+.chal .fb{min-height:26px;margin-top:10px;font-weight:700}
+.chal .go{margin-top:6px;border:0;border-radius:999px;background:var(--orange);color:#fff;font-weight:800;padding:12px 24px;font-size:16px}
+.prog{height:8px;background:#f3e9d9;border-radius:999px;overflow:hidden;margin:6px 0 4px}
+.prog div{height:100%;background:linear-gradient(90deg,var(--spring),var(--summer),var(--fall),var(--winter));width:0;transition:width .3s}
+.extra{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:12px}
+.extra div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;font-size:14px;line-height:1.7}
+.extra b{display:block;font-size:16px;margin-bottom:4px}
+.hero-img{width:100%;border-radius:22px;margin-top:16px;display:block;box-shadow:0 4px 14px #0000001a}
+.secimg{width:100%;border-radius:18px;margin:0 0 12px;display:block;box-shadow:0 3px 10px #00000014}
+.feature{background:linear-gradient(160deg,#fff8e1,#fff3d6);border:1.5px solid #ffd95e;border-radius:26px;padding:18px;line-height:1.75;font-size:15px}
+.feature .lead{font-size:17px;font-weight:900;color:#5d4037;margin-bottom:6px}
+.feature img{width:100%;border-radius:18px;display:block;margin:14px 0 6px;box-shadow:0 6px 18px #0b153033}
+.feature .cap{font-size:12px;color:var(--muted)}
+.feature .chips2{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.feature .chips2 > span{background:#fff;border:2px solid #2b4a8a;color:#1a2b4a;border-radius:999px;padding:6px 12px;font-weight:900;font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:40px}
+@media (max-width:420px){.en-line{font-size:17px}.top h1{font-size:18px}}
+</style>
+<script src="./zhuyin.js"></script>
+</head>
+<body>
+<div class="top" id="top">
+  <h1>🐧 What's in the Egg, Little Pip? — 小企鵝 Pip 的蛋</h1>
+  <span class="sub">63 句課文學習單，附 KK 音標（給媽媽）、中文＋注音（給女兒）・FET Wk 15–16・南極企鵝風</span>
+</div>
+
+<div class="wrap">
+
+  <div class="tip"><div class="ic">💡</div><div>
+    <b>給媽媽的小提醒：</b>每張單字卡都會標 <span class="tag base">原形</span> 和 <span class="tag book">課本寫法</span>，例如
+    <b>huddled</b> 是 <b>huddle</b> 的過去式、<b>shook</b> 是 <b>shake</b> 的不規則過去式。KK 音標幫媽媽唸對，中文＋注音幫女兒秒懂。
+    <span id="starTip">有 ⭐ 的是 <span class="tag fet">FET Wk 15–16 的單字</span>，這兩週的二十個字（Wk 15 oval、waddle、huddle、flock、stare、frown、tuck、slide、wander、alone；Wk 16 cheerful、forget、storm、race、shield、glad、broken、gasp、chick、sigh）全部都在這一課裡。</span>
+  </div></div>
+
+  <details class="voice" id="voice">
+    <summary>🎧 語音設定 ▶ <small>聲音統一在左上角 ☰ 選單裡選</small></summary>
+    <div class="body">
+      <div id="voiceNow" style="color:var(--muted)"></div>
+      <label>速度：<span id="rateVal"></span><input type="range" id="rate" min="0.5" max="1.2" step="0.05"></label>
+      <button class="tog" id="voiceTest">🔊 試聽：Little Pip stared at the Egg. The large, white oval rested on Mama's feet just under her soft, warm belly. Pip used to sleep there, but there was no room for her now, not since the Egg. Mama and Papa asked, "What do you think, Little Pip?"</button>
+    </div>
+  </details>
+
+  <h2>📖 故事快覽 Story Map</h2>
+  <div class="map" id="map"></div>
+  <div class="cycle">🥚 蛋來了，Pip 不開心 → 🐟 媽媽去捕魚 → 🛝 和 Merry 去溜冰 → 🌨️ 暴風雪，快回家護蛋 → 🐣 蛋裂開了！→ 💙 一家人剛剛好</div>
+
+  <section id="read">
+  <div class="bar" id="bar">
+    <h2>✨ 逐句精讀 <span class="en" style="font-size:15px;color:var(--muted)">63 句</span></h2>
+    <button class="tog on" id="tZh">👁️ 中文 開</button>
+    <button class="tog on" id="tZy">ㄅ 注音 開</button>
+  </div>
+  <div class="legend">
+    🟠 <span class="hl">橘色底</span>：新單字，點開看卡片<br>
+    🟠 <span class="hl seen">橘色字白底</span>：前面已經出現過的單字，點了一樣看得到卡片<br>
+    <span id="starLegend">⭐ 右上角有星星：FET Wk 15–16 的單字</span>
+  </div>
+  <div id="sents"></div>
+  </section>
+
+
+  <h2>🔍 文法小偵探 Grammar Detective</h2>
+  <div class="gram" id="gram"></div>
+
+  <h2>🌳 單字探險 <span class="en" id="wcount"></span></h2>
+  <div class="filters" id="filters"></div>
+  <div class="stat"><span id="learnedStat"></span><span>點卡片看詳細・點 ☐ 我會了 打勾</span></div>
+  <div class="wgrid" id="wgrid"></div>
+
+  <h2>🏆 這句話是誰說的？ Who Said It?</h2>
+  <div class="chal" id="chal"></div>
+  <div class="extra">
+    <div><b>🗣️ 分角色唸</b>妳唸 Pip，媽媽唸 Mama 和 Merry，爸爸唸 Papa。唸到 WHOOP! WHISH! WHEEE! 要大聲喔！</div>
+    <div><b>💭 想一想</b>故事一開始 Pip 唱「Nobody cares about me」，最後唱「You make our family just right」。Pip 的心情為什麼變了？</div>
+    <div><b>🐧 企鵝小知識</b>企鵝爸爸媽媽輪流顧蛋：一個去海裡捕魚，另一個把蛋放在腳上、用肚子蓋住保暖。這就是課本問的「動物用固定的行為保護寶寶」。</div>
+    <div><b>✍️ 拼拼看 ⭐</b>媽媽唸 FET 單字（oval、waddle、huddle、cheerful、shield…），妳拼出來，再點卡片對答案。</div>
+  </div>
+
+  <footer>🐧 What's in the Egg, Little Pip? 學習單・南極企鵝風・63 句・<span id="fcount"></span>・媽媽的 KK ＋ 女兒的注音</footer>
+</div>
+
+<div class="mask" id="mask"><div class="card" id="card"></div></div>
+
+<script>
+const DATA = {"meta": {"key": "littlepip", "tag": "FET"}, "sections": [{"id": "A", "emoji": "🥚", "zh": "蛋來了", "en": "The Egg is here", "desc": "Pip 的位置被蛋占走了，她不太開心", "range": [1, 7], "color": "#7e57c2"}, {"id": "B", "emoji": "🐟", "zh": "媽媽去捕魚", "en": "Mama goes fishing", "desc": "爸爸顧蛋，Pip 捨不得媽媽", "range": [8, 15], "color": "#1e88e5"}, {"id": "C", "emoji": "🥱", "zh": "和爸爸顧蛋", "en": "Papa and the Egg", "desc": "「不能離開蛋嗎？」「一秒也不行。」", "range": [16, 26], "color": "#00897b"}, {"id": "D", "emoji": "🛝", "zh": "和 Merry 去溜冰", "en": "Let's slide!", "desc": "兩個好朋友都不想再聽到「蛋」", "range": [27, 33], "color": "#f9a825"}, {"id": "E", "emoji": "🌨️", "zh": "暴風雪來了", "en": "A storm!", "desc": "跑回家，擠在一起護著蛋", "range": [34, 44], "color": "#5c6bc0"}, {"id": "F", "emoji": "🐣", "zh": "蛋裂開了", "en": "CHIP, CHIP, CRACK", "desc": "蛋破了……是一隻小企鵝！", "range": [45, 55], "color": "#ef6c00"}, {"id": "G", "emoji": "💙", "zh": "一家人剛剛好", "en": "Just right", "desc": "Pip 幫弟弟取名叫 Sam", "range": [56, 63], "color": "#d81b60"}], "sentences": [{"n": 1, "en": "Little Pip stared at the Egg. The large, white oval rested on Mama's feet just under her soft, warm belly. Pip used to sleep there, but there was no room for her now, not since the Egg. Mama and Papa asked, \"What do you think, Little Pip?\"", "zh": "小 Pip 盯著那顆蛋看。那個又大又白的橢圓形，就放在媽媽的腳上，在她軟軟暖暖的肚子下面。Pip 以前都睡在那裡，可是自從有了蛋，那裡就沒有她的位子了。爸爸媽媽問：「Pip，妳覺得怎麼樣？」", "z": ["ㄒㄧㄠˇ", "", "", "", "", "", "ㄉㄧㄥ", "ㄓㄜ˙", "ㄋㄚˋ", "ㄎㄜ", "ㄉㄢˋ", "ㄎㄢˋ", "", "ㄋㄚˋ", "ㄍㄜ˙", "ㄧㄡˋ", "ㄉㄚˋ", "ㄧㄡˋ", "ㄅㄞˊ", "ㄉㄜ˙", "ㄊㄨㄛˇ", "ㄩㄢˊ", "ㄒㄧㄥˊ", "", "ㄐㄧㄡˋ", "ㄈㄤˋ", "ㄗㄞˋ", "ㄇㄚ", "ㄇㄚ˙", "ㄉㄜ˙", "ㄐㄧㄠˇ", "ㄕㄤˋ", "", "ㄗㄞˋ", "ㄊㄚ", "ㄖㄨㄢˇ", "ㄖㄨㄢˇ", "ㄋㄨㄢˇ", "ㄋㄨㄢˇ", "ㄉㄜ˙", "ㄉㄨˋ", "ㄗ˙", "ㄒㄧㄚˋ", "ㄇㄧㄢˋ", "", "", "", "", "", "ㄧˇ", "ㄑㄧㄢˊ", "ㄉㄡ", "ㄕㄨㄟˋ", "ㄗㄞˋ", "ㄋㄚˋ", "ㄌㄧˇ", "", "ㄎㄜˇ", "ㄕˋ", "ㄗˋ", "ㄘㄨㄥˊ", "ㄧㄡˇ", "ㄌㄜ˙", "ㄉㄢˋ", "", "ㄋㄚˋ", "ㄌㄧˇ", "ㄐㄧㄡˋ", "ㄇㄟˊ", "ㄧㄡˇ", "ㄊㄚ", "ㄉㄜ˙", "ㄨㄟˋ", "ㄗ˙", "ㄌㄜ˙", "", "ㄅㄚˋ", "ㄅㄚ˙", "ㄇㄚ", "ㄇㄚ˙", "ㄨㄣˋ", "", "", "", "", "", "", "ㄋㄧˇ", "ㄐㄩㄝˊ", "ㄉㄜ˙", "ㄗㄣˇ", "ㄇㄜ˙", "ㄧㄤˋ", "", ""], "w": ["stare", "oval", "rest", "belly", "used to", "room"], "f": ["stared", "oval", "rested", "belly", "used to", "room"], "sec": "A"}, {"n": 2, "en": "Pip shrugged. She wasn't sure.", "zh": "Pip 聳聳肩。她不太確定。", "z": ["", "", "", "", "ㄙㄨㄥˇ", "ㄙㄨㄥˇ", "ㄐㄧㄢ", "", "ㄊㄚ", "ㄅㄨˋ", "ㄊㄞˋ", "ㄑㄩㄝˋ", "ㄉㄧㄥˋ", ""], "w": ["shrug", "sure"], "f": ["shrugged", "sure"], "sec": "A"}, {"n": 3, "en": "Mama and Papa had talked about the Egg for a long time. Yesterday morning they had woken Pip and said, \"The Egg is finally here, Little Pip!\" As they showed her the Egg they sang this song:", "zh": "爸爸媽媽談這顆蛋已經談了好久。昨天早上，他們把 Pip 叫醒，說：「蛋終於來了，小 Pip！」他們一邊給她看蛋，一邊唱了這首歌：", "z": ["ㄅㄚˋ", "ㄅㄚ˙", "ㄇㄚ", "ㄇㄚ˙", "ㄊㄢˊ", "ㄓㄜˋ", "ㄎㄜ", "ㄉㄢˋ", "ㄧˇ", "ㄐㄧㄥ", "ㄊㄢˊ", "ㄌㄜ˙", "ㄏㄠˇ", "ㄐㄧㄡˇ", "", "ㄗㄨㄛˊ", "ㄊㄧㄢ", "ㄗㄠˇ", "ㄕㄤ˙", "", "ㄊㄚ", "ㄇㄣ˙", "ㄅㄚˇ", "", "", "", "", "", "ㄐㄧㄠˋ", "ㄒㄧㄥˇ", "", "ㄕㄨㄛ", "", "", "ㄉㄢˋ", "ㄓㄨㄥ", "ㄩˊ", "ㄌㄞˊ", "ㄌㄜ˙", "", "ㄒㄧㄠˇ", "", "", "", "", "", "", "ㄊㄚ", "ㄇㄣ˙", "ㄧˋ", "ㄅㄧㄢ", "ㄍㄟˇ", "ㄊㄚ", "ㄎㄢˋ", "ㄉㄢˋ", "", "ㄧˋ", "ㄅㄧㄢ", "ㄔㄤˋ", "ㄌㄜ˙", "ㄓㄜˋ", "ㄕㄡˇ", "ㄍㄜ", ""], "w": ["woken", "finally", "sang"], "f": ["woken", "finally", "sang"], "sec": "A"}, {"n": 4, "en": "\"The Egg, the Egg, the lovely Egg, a wonderful, glorious sight. A sister or brother for sweet Little Pip will soon make our family just right.\"", "zh": "「蛋啊蛋，可愛的蛋，真是美妙又燦爛的景象。給甜甜的小 Pip 一個妹妹或弟弟，我們的家很快就剛剛好。」", "z": ["", "ㄉㄢˋ", "ㄚ˙", "ㄉㄢˋ", "", "ㄎㄜˇ", "ㄞˋ", "ㄉㄜ˙", "ㄉㄢˋ", "", "ㄓㄣ", "ㄕˋ", "ㄇㄟˇ", "ㄇㄧㄠˋ", "ㄧㄡˋ", "ㄘㄢˋ", "ㄌㄢˋ", "ㄉㄜ˙", "ㄐㄧㄥˇ", "ㄒㄧㄤˋ", "", "ㄍㄟˇ", "ㄊㄧㄢˊ", "ㄊㄧㄢˊ", "ㄉㄜ˙", "ㄒㄧㄠˇ", "", "", "", "", "", "ㄧˊ", "ㄍㄜˋ", "ㄇㄟˋ", "ㄇㄟ˙", "ㄏㄨㄛˋ", "ㄉㄧˋ", "ㄉㄧ˙", "", "ㄨㄛˇ", "ㄇㄣ˙", "ㄉㄜ˙", "ㄐㄧㄚ", "ㄏㄣˇ", "ㄎㄨㄞˋ", "ㄐㄧㄡˋ", "ㄍㄤ", "ㄍㄤ", "ㄏㄠˇ", "", ""], "w": ["lovely", "glorious", "sight", "just right"], "f": ["lovely", "glorious", "sight", "just right"], "sec": "A"}, {"n": 5, "en": "Pip frowned. The Egg didn't look like much.", "zh": "Pip 皺起眉頭。這顆蛋看起來沒什麼了不起。", "z": ["", "", "", "", "ㄓㄡˋ", "ㄑㄧˇ", "ㄇㄟˊ", "ㄊㄡˊ", "", "ㄓㄜˋ", "ㄎㄜ", "ㄉㄢˋ", "ㄎㄢˋ", "ㄑㄧˇ", "ㄌㄞ˙", "ㄇㄟˊ", "ㄕㄣˊ", "ㄇㄜ˙", "ㄌㄧㄠˇ", "ㄅㄨˋ", "ㄑㄧˇ", ""], "w": ["frown", "look like much"], "f": ["frowned", "didn't look like much"], "sec": "A"}, {"n": 6, "en": "\"Our family is just right,\" Pip said. \"That old Egg can't make it better.\"", "zh": "「我們家已經剛剛好了，」Pip 說。「那顆舊蛋不會讓它變得更好。」", "z": ["", "ㄨㄛˇ", "ㄇㄣ˙", "ㄐㄧㄚ", "ㄧˇ", "ㄐㄧㄥ", "ㄍㄤ", "ㄍㄤ", "ㄏㄠˇ", "ㄌㄜ˙", "", "", "", "", "", "", "ㄕㄨㄛ", "", "", "ㄋㄚˋ", "ㄎㄜ", "ㄐㄧㄡˋ", "ㄉㄢˋ", "ㄅㄨˊ", "ㄏㄨㄟˋ", "ㄖㄤˋ", "ㄊㄚ", "ㄅㄧㄢˋ", "ㄉㄜ˙", "ㄍㄥˋ", "ㄏㄠˇ", "", ""], "w": [], "f": [], "sec": "A"}, {"n": 7, "en": "Mama nuzzled Pip and said, \"Just wait. You may be surprised. And now, Papa, it's time for you to take over.\"", "zh": "媽媽用嘴輕輕蹭了蹭 Pip，說：「等著看吧，妳可能會很驚喜喔。好了，爸爸，換你接手了。」", "z": ["ㄇㄚ", "ㄇㄚ˙", "ㄩㄥˋ", "ㄗㄨㄟˇ", "ㄑㄧㄥ", "ㄑㄧㄥ", "ㄘㄥˋ", "ㄌㄜ˙", "ㄘㄥˋ", "", "", "", "", "", "ㄕㄨㄛ", "", "", "ㄉㄥˇ", "ㄓㄜ˙", "ㄎㄢˋ", "ㄅㄚ˙", "", "ㄋㄧˇ", "ㄎㄜˇ", "ㄋㄥˊ", "ㄏㄨㄟˋ", "ㄏㄣˇ", "ㄐㄧㄥ", "ㄒㄧˇ", "ㄛ", "", "ㄏㄠˇ", "ㄌㄜ˙", "", "ㄅㄚˋ", "ㄅㄚ˙", "", "ㄏㄨㄢˋ", "ㄋㄧˇ", "ㄐㄧㄝ", "ㄕㄡˇ", "ㄌㄜ˙", "", ""], "w": ["nuzzle", "surprised", "take over"], "f": ["nuzzled", "surprised", "take over"], "sec": "A"}, {"n": 8, "en": "Mama carefully nudged the Egg and tucked it on Papa's feet. Then Papa nestled down onto the Egg.", "zh": "媽媽小心地把蛋輕輕推過去，塞到爸爸的腳上。然後爸爸舒服地坐下來，蓋住那顆蛋。", "z": ["ㄇㄚ", "ㄇㄚ˙", "ㄒㄧㄠˇ", "ㄒㄧㄣ", "ㄉㄜ˙", "ㄅㄚˇ", "ㄉㄢˋ", "ㄑㄧㄥ", "ㄑㄧㄥ", "ㄊㄨㄟ", "ㄍㄨㄛˋ", "ㄑㄩˋ", "", "ㄙㄞ", "ㄉㄠˋ", "ㄅㄚˋ", "ㄅㄚ˙", "ㄉㄜ˙", "ㄐㄧㄠˇ", "ㄕㄤˋ", "", "ㄖㄢˊ", "ㄏㄡˋ", "ㄅㄚˋ", "ㄅㄚ˙", "ㄕㄨ", "ㄈㄨˊ", "ㄉㄜ˙", "ㄗㄨㄛˋ", "ㄒㄧㄚˋ", "ㄌㄞˊ", "", "ㄍㄞˋ", "ㄓㄨˋ", "ㄋㄚˋ", "ㄎㄜ", "ㄉㄢˋ", ""], "w": ["nudge", "tuck", "nestle"], "f": ["nudged", "tucked", "nestled"], "sec": "B"}, {"n": 9, "en": "\"Where are you going, Mama?\" Pip asked.", "zh": "「媽媽，妳要去哪裡？」Pip 問。", "z": ["", "ㄇㄚ", "ㄇㄚ˙", "", "ㄋㄧˇ", "ㄧㄠˋ", "ㄑㄩˋ", "ㄋㄚˇ", "ㄌㄧˇ", "", "", "", "", "", "", "ㄨㄣˋ", ""], "w": [], "f": [], "sec": "B"}, {"n": 10, "en": "\"I need to go fish to bring food for you,\" Mama said, \"but somebody must always be with the Egg to keep it warm. So Papa will watch the Egg while I fish, and I will watch the Egg when Papa fishes.\"", "zh": "「我要去捕魚，帶食物回來給你們，」媽媽說，「可是一定要一直有人陪著蛋，讓它保持溫暖。所以我去捕魚的時候，爸爸顧蛋；爸爸去捕魚的時候，換我顧蛋。」", "z": ["", "ㄨㄛˇ", "ㄧㄠˋ", "ㄑㄩˋ", "ㄅㄨˇ", "ㄩˊ", "", "ㄉㄞˋ", "ㄕˊ", "ㄨˋ", "ㄏㄨㄟˊ", "ㄌㄞˊ", "ㄍㄟˇ", "ㄋㄧˇ", "ㄇㄣ˙", "", "", "ㄇㄚ", "ㄇㄚ˙", "ㄕㄨㄛ", "", "", "ㄎㄜˇ", "ㄕˋ", "ㄧˊ", "ㄉㄧㄥˋ", "ㄧㄠˋ", "ㄧˋ", "ㄓˊ", "ㄧㄡˇ", "ㄖㄣˊ", "ㄆㄟˊ", "ㄓㄜ˙", "ㄉㄢˋ", "", "ㄖㄤˋ", "ㄊㄚ", "ㄅㄠˇ", "ㄔˊ", "ㄨㄣ", "ㄋㄨㄢˇ", "", "ㄙㄨㄛˇ", "ㄧˇ", "ㄨㄛˇ", "ㄑㄩˋ", "ㄅㄨˇ", "ㄩˊ", "ㄉㄜ˙", "ㄕˊ", "ㄏㄡˋ", "", "ㄅㄚˋ", "ㄅㄚ˙", "ㄍㄨˋ", "ㄉㄢˋ", "", "ㄅㄚˋ", "ㄅㄚ˙", "ㄑㄩˋ", "ㄅㄨˇ", "ㄩˊ", "ㄉㄜ˙", "ㄕˊ", "ㄏㄡˋ", "", "ㄏㄨㄢˋ", "ㄨㄛˇ", "ㄍㄨˋ", "ㄉㄢˋ", "", ""], "w": ["somebody", "keep it warm"], "f": ["somebody", "keep it warm"], "sec": "B"}, {"n": 11, "en": "\"Can I go with you?\" Pip pleaded.", "zh": "「我可以跟妳去嗎？」Pip 哀求。", "z": ["", "ㄨㄛˇ", "ㄎㄜˇ", "ㄧˇ", "ㄍㄣ", "ㄋㄧˇ", "ㄑㄩˋ", "ㄇㄚ˙", "", "", "", "", "", "", "ㄞ", "ㄑㄧㄡˊ", ""], "w": ["plead"], "f": ["pleaded"], "sec": "B"}, {"n": 12, "en": "Mama smiled and shook her head. \"You stay and help Papa keep the Egg warm and safe. We must be ready for any storms. We don't want the Egg to get cold. We'll need you.\"", "zh": "媽媽笑了笑，搖搖頭。「妳留下來，幫爸爸讓蛋保持溫暖又安全。我們要隨時準備好面對暴風雪。我們不想讓蛋變冷。我們會需要妳的。」", "z": ["ㄇㄚ", "ㄇㄚ˙", "ㄒㄧㄠˋ", "ㄌㄜ˙", "ㄒㄧㄠˋ", "", "ㄧㄠˊ", "ㄧㄠˊ", "ㄊㄡˊ", "", "", "ㄋㄧˇ", "ㄌㄧㄡˊ", "ㄒㄧㄚˋ", "ㄌㄞˊ", "", "ㄅㄤ", "ㄅㄚˋ", "ㄅㄚ˙", "ㄖㄤˋ", "ㄉㄢˋ", "ㄅㄠˇ", "ㄔˊ", "ㄨㄣ", "ㄋㄨㄢˇ", "ㄧㄡˋ", "ㄢ", "ㄑㄩㄢˊ", "", "ㄨㄛˇ", "ㄇㄣ˙", "ㄧㄠˋ", "ㄙㄨㄟˊ", "ㄕˊ", "ㄓㄨㄣˇ", "ㄅㄟˋ", "ㄏㄠˇ", "ㄇㄧㄢˋ", "ㄉㄨㄟˋ", "ㄅㄠˋ", "ㄈㄥ", "ㄒㄩㄝˇ", "", "ㄨㄛˇ", "ㄇㄣ˙", "ㄅㄨˋ", "ㄒㄧㄤˇ", "ㄖㄤˋ", "ㄉㄢˋ", "ㄅㄧㄢˋ", "ㄌㄥˇ", "", "ㄨㄛˇ", "ㄇㄣ˙", "ㄏㄨㄟˋ", "ㄒㄩ", "ㄧㄠˋ", "ㄋㄧˇ", "ㄉㄜ˙", "", ""], "w": ["shook", "safe", "storm"], "f": ["shook", "safe", "storms"], "sec": "B"}, {"n": 13, "en": "Pip sighed. \"I'm too little to help. I'm still your baby.\"", "zh": "Pip 嘆了一口氣。「我太小了，幫不上忙。我還是你們的寶寶。」", "z": ["", "", "", "", "ㄊㄢˋ", "ㄌㄜ˙", "ㄧˋ", "ㄎㄡˇ", "ㄑㄧˋ", "", "", "ㄨㄛˇ", "ㄊㄞˋ", "ㄒㄧㄠˇ", "ㄌㄜ˙", "", "ㄅㄤ", "ㄅㄨˋ", "ㄕㄤˋ", "ㄇㄤˊ", "", "ㄨㄛˇ", "ㄏㄞˊ", "ㄕˋ", "ㄋㄧˇ", "ㄇㄣ˙", "ㄉㄜ˙", "ㄅㄠˇ", "ㄅㄠ˙", "", ""], "w": ["sigh", "too little to"], "f": ["sighed", "too little to"], "sec": "B"}, {"n": 14, "en": "Mama shook her head. \"You have grown up so much, Little Pip. You're big enough to help Papa. You're big enough to help me. You're even big enough to help the Egg! Remember that. But don't worry; you will always be our baby.\"", "zh": "媽媽搖搖頭。「小 Pip，妳已經長大好多了。妳夠大了，可以幫爸爸；妳夠大了，可以幫我；妳甚至夠大了，可以幫那顆蛋！要記得喔。不過別擔心，妳永遠都是我們的寶寶。」", "z": ["ㄇㄚ", "ㄇㄚ˙", "ㄧㄠˊ", "ㄧㄠˊ", "ㄊㄡˊ", "", "", "ㄒㄧㄠˇ", "", "", "", "", "", "ㄋㄧˇ", "ㄧˇ", "ㄐㄧㄥ", "ㄓㄤˇ", "ㄉㄚˋ", "ㄏㄠˇ", "ㄉㄨㄛ", "ㄌㄜ˙", "", "ㄋㄧˇ", "ㄍㄡˋ", "ㄉㄚˋ", "ㄌㄜ˙", "", "ㄎㄜˇ", "ㄧˇ", "ㄅㄤ", "ㄅㄚˋ", "ㄅㄚ˙", "", "ㄋㄧˇ", "ㄍㄡˋ", "ㄉㄚˋ", "ㄌㄜ˙", "", "ㄎㄜˇ", "ㄧˇ", "ㄅㄤ", "ㄨㄛˇ", "", "ㄋㄧˇ", "ㄕㄣˋ", "ㄓˋ", "ㄍㄡˋ", "ㄉㄚˋ", "ㄌㄜ˙", "", "ㄎㄜˇ", "ㄧˇ", "ㄅㄤ", "ㄋㄚˋ", "ㄎㄜ", "ㄉㄢˋ", "", "ㄧㄠˋ", "ㄐㄧˋ", "ㄉㄜ˙", "ㄛ", "", "ㄅㄨˋ", "ㄍㄨㄛˋ", "ㄅㄧㄝˊ", "ㄉㄢ", "ㄒㄧㄣ", "", "ㄋㄧˇ", "ㄩㄥˇ", "ㄩㄢˇ", "ㄉㄡ", "ㄕˋ", "ㄨㄛˇ", "ㄇㄣ˙", "ㄉㄜ˙", "ㄅㄠˇ", "ㄅㄠ˙", "", ""], "w": ["grown up", "big enough to", "remember"], "f": ["grown up", "big enough to", "Remember"], "sec": "B"}, {"n": 15, "en": "Pip wasn't so sure. As she watched her mama waddle away, a tear slipped down her cheek. Now it was just her and Papa . . . oh, and the Egg.", "zh": "Pip 可沒那麼確定。她看著媽媽搖搖擺擺地走遠，一滴眼淚從臉頰滑下來。現在只剩下她和爸爸……喔，還有那顆蛋。", "z": ["", "", "", "", "ㄎㄜˇ", "ㄇㄟˊ", "ㄋㄚˋ", "ㄇㄜ˙", "ㄑㄩㄝˋ", "ㄉㄧㄥˋ", "", "ㄊㄚ", "ㄎㄢˋ", "ㄓㄜ˙", "ㄇㄚ", "ㄇㄚ˙", "ㄧㄠˊ", "ㄧㄠˊ", "ㄅㄞˇ", "ㄅㄞˇ", "ㄉㄜ˙", "ㄗㄡˇ", "ㄩㄢˇ", "", "ㄧˋ", "ㄉㄧ", "ㄧㄢˇ", "ㄌㄟˋ", "ㄘㄨㄥˊ", "ㄌㄧㄢˇ", "ㄐㄧㄚˊ", "ㄏㄨㄚˊ", "ㄒㄧㄚˋ", "ㄌㄞˊ", "", "ㄒㄧㄢˋ", "ㄗㄞˋ", "ㄓˇ", "ㄕㄥˋ", "ㄒㄧㄚˋ", "ㄊㄚ", "ㄏㄜˊ", "ㄅㄚˋ", "ㄅㄚ˙", "", "", "ㄛ", "", "ㄏㄞˊ", "ㄧㄡˇ", "ㄋㄚˋ", "ㄎㄜ", "ㄉㄢˋ", ""], "w": ["waddle", "tear", "cheek"], "f": ["waddle", "tear", "cheek"], "sec": "B"}, {"n": 16, "en": "Later that day Pip chirped, \"Papa, let's slide on the ice.\"", "zh": "那天晚一點，Pip 嘰嘰喳喳地說：「爸爸，我們去冰上溜滑梯吧。」", "z": ["ㄋㄚˋ", "ㄊㄧㄢ", "ㄨㄢˇ", "ㄧˋ", "ㄉㄧㄢˇ", "", "", "", "", "", "ㄐㄧ", "ㄐㄧ", "ㄓㄚ", "ㄓㄚ", "ㄉㄜ˙", "ㄕㄨㄛ", "", "", "ㄅㄚˋ", "ㄅㄚ˙", "", "ㄨㄛˇ", "ㄇㄣ˙", "ㄑㄩˋ", "ㄅㄧㄥ", "ㄕㄤˋ", "ㄌㄧㄡ", "ㄏㄨㄚˊ", "ㄊㄧ", "ㄅㄚ˙", "", ""], "w": ["chirp", "slide", "ice"], "f": ["chirped", "slide", "ice"], "sec": "C"}, {"n": 17, "en": "Papa shook his head. \"I can't leave the Egg, Little Pip.\"", "zh": "爸爸搖搖頭。「小 Pip，我不能離開蛋。」", "z": ["ㄅㄚˋ", "ㄅㄚ˙", "ㄧㄠˊ", "ㄧㄠˊ", "ㄊㄡˊ", "", "", "ㄒㄧㄠˇ", "", "", "", "", "", "ㄨㄛˇ", "ㄅㄨˋ", "ㄋㄥˊ", "ㄌㄧˊ", "ㄎㄞ", "ㄉㄢˋ", "", ""], "w": [], "f": [], "sec": "C"}, {"n": 18, "en": "Pip frowned. \"Not even for a minute?\"", "zh": "Pip 皺起眉頭。「連一分鐘都不行嗎？」", "z": ["", "", "", "", "ㄓㄡˋ", "ㄑㄧˇ", "ㄇㄟˊ", "ㄊㄡˊ", "", "", "ㄌㄧㄢˊ", "ㄧˋ", "ㄈㄣ", "ㄓㄨㄥ", "ㄉㄡ", "ㄅㄨˋ", "ㄒㄧㄥˊ", "ㄇㄚ˙", "", ""], "w": ["frown", "not even"], "f": ["frowned", "Not even"], "sec": "C"}, {"n": 19, "en": "\"Not even for a second.\"", "zh": "「連一秒鐘都不行。」", "z": ["", "ㄌㄧㄢˊ", "ㄧˋ", "ㄇㄧㄠˇ", "ㄓㄨㄥ", "ㄉㄡ", "ㄅㄨˋ", "ㄒㄧㄥˊ", "", ""], "w": [], "f": [], "sec": "C"}, {"n": 20, "en": "\"But isn't it boring?\"", "zh": "「可是不會很無聊嗎？」", "z": ["", "ㄎㄜˇ", "ㄕˋ", "ㄅㄨˊ", "ㄏㄨㄟˋ", "ㄏㄣˇ", "ㄨˊ", "ㄌㄧㄠˊ", "ㄇㄚ˙", "", ""], "w": ["boring"], "f": ["boring"], "sec": "C"}, {"n": 21, "en": "\"A little,\" said Papa.", "zh": "「有一點，」爸爸說。", "z": ["", "ㄧㄡˇ", "ㄧˋ", "ㄉㄧㄢˇ", "", "", "ㄅㄚˋ", "ㄅㄚ˙", "ㄕㄨㄛ", ""], "w": [], "f": [], "sec": "C"}, {"n": 22, "en": "\"Then why do you do it?\" Pip asked.", "zh": "「那你為什麼還要做？」Pip 問。", "z": ["", "ㄋㄚˋ", "ㄋㄧˇ", "ㄨㄟˋ", "ㄕㄣˊ", "ㄇㄜ˙", "ㄏㄞˊ", "ㄧㄠˋ", "ㄗㄨㄛˋ", "", "", "", "", "", "", "ㄨㄣˋ", ""], "w": [], "f": [], "sec": "C"}, {"n": 23, "en": "Papa smiled. \"That's what families do, Little Pip. I did the same for you when you were just an egg.\"", "zh": "爸爸笑了。「小 Pip，家人就是會這樣做。妳還是一顆蛋的時候，我也這樣照顧妳。」", "z": ["ㄅㄚˋ", "ㄅㄚ˙", "ㄒㄧㄠˋ", "ㄌㄜ˙", "", "", "ㄒㄧㄠˇ", "", "", "", "", "", "ㄐㄧㄚ", "ㄖㄣˊ", "ㄐㄧㄡˋ", "ㄕˋ", "ㄏㄨㄟˋ", "ㄓㄜˋ", "ㄧㄤˋ", "ㄗㄨㄛˋ", "", "ㄋㄧˇ", "ㄏㄞˊ", "ㄕˋ", "ㄧˋ", "ㄎㄜ", "ㄉㄢˋ", "ㄉㄜ˙", "ㄕˊ", "ㄏㄡˋ", "", "ㄨㄛˇ", "ㄧㄝˇ", "ㄓㄜˋ", "ㄧㄤˋ", "ㄓㄠˋ", "ㄍㄨˋ", "ㄋㄧˇ", "", ""], "w": ["family"], "f": ["families"], "sec": "C"}, {"n": 24, "en": "Pip couldn't imagine that she was ever just an egg. Why had Mama and Papa even wanted the Egg? I should be enough! thought Pip.", "zh": "Pip 沒辦法想像自己也曾經只是一顆蛋。爸爸媽媽到底為什麼想要那顆蛋？有我就夠了啊！Pip 心想。", "z": ["", "", "", "", "ㄇㄟˊ", "ㄅㄢˋ", "ㄈㄚˇ", "ㄒㄧㄤˇ", "ㄒㄧㄤˋ", "ㄗˋ", "ㄐㄧˇ", "ㄧㄝˇ", "ㄘㄥˊ", "ㄐㄧㄥ", "ㄓˇ", "ㄕˋ", "ㄧˋ", "ㄎㄜ", "ㄉㄢˋ", "", "ㄅㄚˋ", "ㄅㄚ˙", "ㄇㄚ", "ㄇㄚ˙", "ㄉㄠˋ", "ㄉㄧˇ", "ㄨㄟˋ", "ㄕㄣˊ", "ㄇㄜ˙", "ㄒㄧㄤˇ", "ㄧㄠˋ", "ㄋㄚˋ", "ㄎㄜ", "ㄉㄢˋ", "", "ㄧㄡˇ", "ㄨㄛˇ", "ㄐㄧㄡˋ", "ㄍㄡˋ", "ㄌㄜ˙", "ㄚ˙", "", "", "", "", "", "ㄒㄧㄣ", "ㄒㄧㄤˇ", ""], "w": ["imagine", "enough"], "f": ["imagine", "enough"], "sec": "C"}, {"n": 25, "en": "She wandered off to think, and as she slumped along she sang,", "zh": "她晃到一旁去想一想，一邊垂頭喪氣地走，一邊唱：", "z": ["ㄊㄚ", "ㄏㄨㄤˋ", "ㄉㄠˋ", "ㄧˋ", "ㄆㄤˊ", "ㄑㄩˋ", "ㄒㄧㄤˇ", "ㄧˋ", "ㄒㄧㄤˇ", "", "ㄧˋ", "ㄅㄧㄢ", "ㄔㄨㄟˊ", "ㄊㄡˊ", "ㄙㄤˋ", "ㄑㄧˋ", "ㄉㄜ˙", "ㄗㄡˇ", "", "ㄧˋ", "ㄅㄧㄢ", "ㄔㄤˋ", ""], "w": ["wander", "slump"], "f": ["wandered", "slumped"], "sec": "C"}, {"n": 26, "en": "\"The Egg, the Egg, it's all the Egg. Nobody cares about me. I liked it best before the Egg, back when our family was three.\"", "zh": "「蛋啊蛋，全都是蛋。沒有人在乎我。我最喜歡還沒有蛋的時候，那時候我們家只有三個。」", "z": ["", "ㄉㄢˋ", "ㄚ˙", "ㄉㄢˋ", "", "ㄑㄩㄢˊ", "ㄉㄡ", "ㄕˋ", "ㄉㄢˋ", "", "ㄇㄟˊ", "ㄧㄡˇ", "ㄖㄣˊ", "ㄗㄞˋ", "ㄏㄨ", "ㄨㄛˇ", "", "ㄨㄛˇ", "ㄗㄨㄟˋ", "ㄒㄧˇ", "ㄏㄨㄢ", "ㄏㄞˊ", "ㄇㄟˊ", "ㄧㄡˇ", "ㄉㄢˋ", "ㄉㄜ˙", "ㄕˊ", "ㄏㄡˋ", "", "ㄋㄚˋ", "ㄕˊ", "ㄏㄡˋ", "ㄨㄛˇ", "ㄇㄣ˙", "ㄐㄧㄚ", "ㄓˇ", "ㄧㄡˇ", "ㄙㄢ", "ㄍㄜˋ", "", ""], "w": ["nobody", "care about"], "f": ["Nobody", "cares about"], "sec": "C"}, {"n": 27, "en": "Little Pip felt so all alone that she decided to look for her best friend, Merry. \"You want to go slide?\" she asked.", "zh": "小 Pip 覺得好孤單，所以她決定去找她最好的朋友 Merry。「妳想去溜滑梯嗎？」她問。", "z": ["ㄒㄧㄠˇ", "", "", "", "", "", "ㄐㄩㄝˊ", "ㄉㄜ˙", "ㄏㄠˇ", "ㄍㄨ", "ㄉㄢ", "", "ㄙㄨㄛˇ", "ㄧˇ", "ㄊㄚ", "ㄐㄩㄝˊ", "ㄉㄧㄥˋ", "ㄑㄩˋ", "ㄓㄠˇ", "ㄊㄚ", "ㄗㄨㄟˋ", "ㄏㄠˇ", "ㄉㄜ˙", "ㄆㄥˊ", "ㄧㄡˇ", "", "", "", "", "", "", "", "", "ㄋㄧˇ", "ㄒㄧㄤˇ", "ㄑㄩˋ", "ㄌㄧㄡ", "ㄏㄨㄚˊ", "ㄊㄧ", "ㄇㄚ˙", "", "", "ㄊㄚ", "ㄨㄣˋ", ""], "w": ["alone", "decide"], "f": ["alone", "decided"], "sec": "D"}, {"n": 28, "en": "\"I guess,\" said Merry. She didn't seem her usual cheerful self.", "zh": "「應該吧，」Merry 說。她看起來不像平常那麼開心。", "z": ["", "ㄧㄥ", "ㄍㄞ", "ㄅㄚ˙", "", "", "", "", "", "", "", "", "ㄕㄨㄛ", "", "ㄊㄚ", "ㄎㄢˋ", "ㄑㄧˇ", "ㄌㄞ˙", "ㄅㄨˋ", "ㄒㄧㄤˋ", "ㄆㄧㄥˊ", "ㄔㄤˊ", "ㄋㄚˋ", "ㄇㄜ˙", "ㄎㄞ", "ㄒㄧㄣ", ""], "w": ["guess", "usual", "cheerful"], "f": ["guess", "usual", "cheerful"], "sec": "D"}, {"n": 29, "en": "\"Does your family have an egg too?\" asked Pip.", "zh": "「妳們家也有一顆蛋嗎？」Pip 問。", "z": ["", "ㄋㄧˇ", "ㄇㄣ˙", "ㄐㄧㄚ", "ㄧㄝˇ", "ㄧㄡˇ", "ㄧˋ", "ㄎㄜ", "ㄉㄢˋ", "ㄇㄚ˙", "", "", "", "", "", "", "ㄨㄣˋ", ""], "w": [], "f": [], "sec": "D"}, {"n": 30, "en": "Merry nodded and stamped her foot. \"I don't see the fuss about the Egg. It just sits there and does nothing.\"", "zh": "Merry 點點頭，用力跺了一下腳。「我不懂大家為什麼對蛋那麼大驚小怪。它只會待在那裡，什麼事都不做。」", "z": ["", "", "", "", "", "", "ㄉㄧㄢˇ", "ㄉㄧㄢˇ", "ㄊㄡˊ", "", "ㄩㄥˋ", "ㄌㄧˋ", "ㄉㄨㄛˋ", "ㄌㄜ˙", "ㄧˊ", "ㄒㄧㄚˋ", "ㄐㄧㄠˇ", "", "", "ㄨㄛˇ", "ㄅㄨˋ", "ㄉㄨㄥˇ", "ㄉㄚˋ", "ㄐㄧㄚ", "ㄨㄟˋ", "ㄕㄣˊ", "ㄇㄜ˙", "ㄉㄨㄟˋ", "ㄉㄢˋ", "ㄋㄚˋ", "ㄇㄜ˙", "ㄉㄚˋ", "ㄐㄧㄥ", "ㄒㄧㄠˇ", "ㄍㄨㄞˋ", "", "ㄊㄚ", "ㄓˇ", "ㄏㄨㄟˋ", "ㄉㄞ", "ㄗㄞˋ", "ㄋㄚˋ", "ㄌㄧˇ", "", "ㄕㄣˊ", "ㄇㄜ˙", "ㄕˋ", "ㄉㄡ", "ㄅㄨˋ", "ㄗㄨㄛˋ", "", ""], "w": ["nod", "stamp", "fuss"], "f": ["nodded", "stamped", "fuss"], "sec": "D"}, {"n": 31, "en": "\"I know,\" said Pip. \"But it's all Mama and Papa ever talk about or think about anymore. I want to forget about the Eggs. Let's slide!\"", "zh": "「我知道，」Pip 說。「可是現在爸爸媽媽講的、想的全都是蛋。我想把蛋忘掉。我們去溜滑梯吧！」", "z": ["", "ㄨㄛˇ", "ㄓ", "ㄉㄠˋ", "", "", "", "", "", "", "ㄕㄨㄛ", "", "", "ㄎㄜˇ", "ㄕˋ", "ㄒㄧㄢˋ", "ㄗㄞˋ", "ㄅㄚˋ", "ㄅㄚ˙", "ㄇㄚ", "ㄇㄚ˙", "ㄐㄧㄤˇ", "ㄉㄜ˙", "", "ㄒㄧㄤˇ", "ㄉㄜ˙", "ㄑㄩㄢˊ", "ㄉㄡ", "ㄕˋ", "ㄉㄢˋ", "", "ㄨㄛˇ", "ㄒㄧㄤˇ", "ㄅㄚˇ", "ㄉㄢˋ", "ㄨㄤˋ", "ㄉㄧㄠˋ", "", "ㄨㄛˇ", "ㄇㄣ˙", "ㄑㄩˋ", "ㄌㄧㄡ", "ㄏㄨㄚˊ", "ㄊㄧ", "ㄅㄚ˙", "", ""], "w": ["anymore", "forget"], "f": ["anymore", "forget"], "sec": "D"}, {"n": 32, "en": "And so they did.", "zh": "於是她們就去了。", "z": ["ㄩˊ", "ㄕˋ", "ㄊㄚ", "ㄇㄣ˙", "ㄐㄧㄡˋ", "ㄑㄩˋ", "ㄌㄜ˙", ""], "w": [], "f": [], "sec": "D"}, {"n": 33, "en": "They didn't think about the Eggs again.", "zh": "她們再也沒有想到蛋。", "z": ["ㄊㄚ", "ㄇㄣ˙", "ㄗㄞˋ", "ㄧㄝˇ", "ㄇㄟˊ", "ㄧㄡˇ", "ㄒㄧㄤˇ", "ㄉㄠˋ", "ㄉㄢˋ", ""], "w": [], "f": [], "sec": "D"}, {"n": 34, "en": "But suddenly the sun disappeared behind a thick, black cloud.", "zh": "可是突然間，太陽躲到一片又厚又黑的雲後面不見了。", "z": ["ㄎㄜˇ", "ㄕˋ", "ㄊㄨ", "ㄖㄢˊ", "ㄐㄧㄢ", "", "ㄊㄞˋ", "ㄧㄤˊ", "ㄉㄨㄛˇ", "ㄉㄠˋ", "ㄧˊ", "ㄆㄧㄢˋ", "ㄧㄡˋ", "ㄏㄡˋ", "ㄧㄡˋ", "ㄏㄟ", "ㄉㄜ˙", "ㄩㄣˊ", "ㄏㄡˋ", "ㄇㄧㄢˋ", "ㄅㄨˊ", "ㄐㄧㄢˋ", "ㄌㄜ˙", ""], "w": ["suddenly", "disappear", "thick"], "f": ["suddenly", "disappeared", "thick"], "sec": "E"}, {"n": 35, "en": "\"A storm!\" squealed Pip.", "zh": "「暴風雪！」Pip 尖叫。", "z": ["", "ㄅㄠˋ", "ㄈㄥ", "ㄒㄩㄝˇ", "", "", "", "", "", "", "ㄐㄧㄢ", "ㄐㄧㄠˋ", ""], "w": ["storm", "squeal"], "f": ["storm", "squealed"], "sec": "E"}, {"n": 36, "en": "\"We must run! Hurry!\"", "zh": "「我們要快跑！快點！」", "z": ["", "ㄨㄛˇ", "ㄇㄣ˙", "ㄧㄠˋ", "ㄎㄨㄞˋ", "ㄆㄠˇ", "", "ㄎㄨㄞˋ", "ㄉㄧㄢˇ", "", ""], "w": ["hurry"], "f": ["Hurry"], "sec": "E"}, {"n": 37, "en": "\"We're too little,\" said Merry. \"We can't!\"", "zh": "「我們太小了，」Merry 說。「我們辦不到！」", "z": ["", "ㄨㄛˇ", "ㄇㄣ˙", "ㄊㄞˋ", "ㄒㄧㄠˇ", "ㄌㄜ˙", "", "", "", "", "", "", "", "", "ㄕㄨㄛ", "", "", "ㄨㄛˇ", "ㄇㄣ˙", "ㄅㄢˋ", "ㄅㄨˊ", "ㄉㄠˋ", "", ""], "w": [], "f": [], "sec": "E"}, {"n": 38, "en": "Pip ruffled her feathers and puffed out her chest.", "zh": "Pip 抖了抖羽毛，挺起胸膛。", "z": ["", "", "", "", "ㄉㄡˇ", "ㄌㄜ˙", "ㄉㄡˇ", "ㄩˇ", "ㄇㄠˊ", "", "ㄊㄧㄥˇ", "ㄑㄧˇ", "ㄒㄩㄥ", "ㄊㄤˊ", ""], "w": ["ruffle", "feather", "puff out", "chest"], "f": ["ruffled", "feathers", "puffed out", "chest"], "sec": "E"}, {"n": 39, "en": "\"My mama said I'm big enough to help the Egg. So are you. We have to go help. Now RUN!\"", "zh": "「我媽媽說我夠大了，可以幫蛋的忙。妳也是。我們要回去幫忙。現在，快跑！」", "z": ["", "ㄨㄛˇ", "ㄇㄚ", "ㄇㄚ˙", "ㄕㄨㄛ", "ㄨㄛˇ", "ㄍㄡˋ", "ㄉㄚˋ", "ㄌㄜ˙", "", "ㄎㄜˇ", "ㄧˇ", "ㄅㄤ", "ㄉㄢˋ", "ㄉㄜ˙", "ㄇㄤˊ", "", "ㄋㄧˇ", "ㄧㄝˇ", "ㄕˋ", "", "ㄨㄛˇ", "ㄇㄣ˙", "ㄧㄠˋ", "ㄏㄨㄟˊ", "ㄑㄩˋ", "ㄅㄤ", "ㄇㄤˊ", "", "ㄒㄧㄢˋ", "ㄗㄞˋ", "", "ㄎㄨㄞˋ", "ㄆㄠˇ", "", ""], "w": ["big enough to"], "f": ["big enough to"], "sec": "E"}, {"n": 40, "en": "They raced the cloud all the way home.", "zh": "她們和那片雲賽跑，一路跑回家。", "z": ["ㄊㄚ", "ㄇㄣ˙", "ㄏㄜˊ", "ㄋㄚˋ", "ㄆㄧㄢˋ", "ㄩㄣˊ", "ㄙㄞˋ", "ㄆㄠˇ", "", "ㄧˊ", "ㄌㄨˋ", "ㄆㄠˇ", "ㄏㄨㄟˊ", "ㄐㄧㄚ", ""], "w": ["race", "all the way"], "f": ["raced", "all the way"], "sec": "E"}, {"n": 41, "en": "Just as they reached camp, frozen sleet started to fall in cold, stinging drops. Pip snuggled tight against her papa, helping to shield the Egg.", "zh": "她們一回到營區，結冰的雨雪就開始落下來，一滴一滴又冷又刺痛。Pip 緊緊依偎在爸爸身邊，幫忙護住那顆蛋。", "z": ["ㄊㄚ", "ㄇㄣ˙", "ㄧˋ", "ㄏㄨㄟˊ", "ㄉㄠˋ", "ㄧㄥˊ", "ㄑㄩ", "", "ㄐㄧㄝˊ", "ㄅㄧㄥ", "ㄉㄜ˙", "ㄩˇ", "ㄒㄩㄝˇ", "ㄐㄧㄡˋ", "ㄎㄞ", "ㄕˇ", "ㄌㄨㄛˋ", "ㄒㄧㄚˋ", "ㄌㄞˊ", "", "ㄧˋ", "ㄉㄧ", "ㄧˋ", "ㄉㄧ", "ㄧㄡˋ", "ㄌㄥˇ", "ㄧㄡˋ", "ㄘˋ", "ㄊㄨㄥˋ", "", "", "", "", "", "ㄐㄧㄣˇ", "ㄐㄧㄣˇ", "ㄧ", "ㄨㄟ", "ㄗㄞˋ", "ㄅㄚˋ", "ㄅㄚ˙", "ㄕㄣ", "ㄅㄧㄢ", "", "ㄅㄤ", "ㄇㄤˊ", "ㄏㄨˋ", "ㄓㄨˋ", "ㄋㄚˋ", "ㄎㄜ", "ㄉㄢˋ", ""], "w": ["reach", "frozen", "sleet", "sting", "snuggle", "shield"], "f": ["reached", "frozen", "sleet", "stinging", "snuggled", "shield"], "sec": "E"}, {"n": 42, "en": "There they huddled, and there they waited.", "zh": "他們就在那裡擠在一起，在那裡等著。", "z": ["ㄊㄚ", "ㄇㄣ˙", "ㄐㄧㄡˋ", "ㄗㄞˋ", "ㄋㄚˋ", "ㄌㄧˇ", "ㄐㄧˇ", "ㄗㄞˋ", "ㄧˋ", "ㄑㄧˇ", "", "ㄗㄞˋ", "ㄋㄚˋ", "ㄌㄧˇ", "ㄉㄥˇ", "ㄓㄜ˙", ""], "w": ["huddle"], "f": ["huddled"], "sec": "E"}, {"n": 43, "en": "And waited.", "zh": "等啊等。", "z": ["ㄉㄥˇ", "ㄚ˙", "ㄉㄥˇ", ""], "w": [], "f": [], "sec": "E"}, {"n": 44, "en": "And waited.", "zh": "一直等。", "z": ["ㄧˋ", "ㄓˊ", "ㄉㄥˇ", ""], "w": [], "f": [], "sec": "E"}, {"n": 45, "en": "Finally Mama returned. Pip's tummy growled.", "zh": "媽媽終於回來了。Pip 的肚子咕嚕咕嚕叫。", "z": ["ㄇㄚ", "ㄇㄚ˙", "ㄓㄨㄥ", "ㄩˊ", "ㄏㄨㄟˊ", "ㄌㄞˊ", "ㄌㄜ˙", "", "", "", "", "", "ㄉㄜ˙", "ㄉㄨˋ", "ㄗ˙", "ㄍㄨ", "ㄌㄨ", "ㄍㄨ", "ㄌㄨ", "ㄐㄧㄠˋ", ""], "w": ["return", "tummy", "growl"], "f": ["returned", "tummy", "growled"], "sec": "F"}, {"n": 46, "en": "She was glad to eat the fish Mama had brought back for them.", "zh": "她很高興可以吃媽媽帶回來的魚。", "z": ["ㄊㄚ", "ㄏㄣˇ", "ㄍㄠ", "ㄒㄧㄥˋ", "ㄎㄜˇ", "ㄧˇ", "ㄔ", "ㄇㄚ", "ㄇㄚ˙", "ㄉㄞˋ", "ㄏㄨㄟˊ", "ㄌㄞˊ", "ㄉㄜ˙", "ㄩˊ", ""], "w": ["glad", "brought"], "f": ["glad", "brought"], "sec": "F"}, {"n": 47, "en": "But then Papa had to go fishing.", "zh": "可是接著換爸爸要去捕魚了。", "z": ["ㄎㄜˇ", "ㄕˋ", "ㄐㄧㄝ", "ㄓㄜ˙", "ㄏㄨㄢˋ", "ㄅㄚˋ", "ㄅㄚ˙", "ㄧㄠˋ", "ㄑㄩˋ", "ㄅㄨˇ", "ㄩˊ", "ㄌㄜ˙", ""], "w": [], "f": [], "sec": "F"}, {"n": 48, "en": "Storms came and went, and the Egg always had to be kept warm. Pip, Mama, and Papa huddled around the Egg for many weeks. Sometimes Mama left to fish, sometimes Papa, but Pip always stayed with the Egg.", "zh": "暴風雪來了又走，蛋一直都要保持溫暖。Pip、媽媽和爸爸圍著蛋擠在一起，過了好幾個星期。有時候媽媽去捕魚，有時候換爸爸，可是 Pip 一直都陪著蛋。", "z": ["ㄅㄠˋ", "ㄈㄥ", "ㄒㄩㄝˇ", "ㄌㄞˊ", "ㄌㄜ˙", "ㄧㄡˋ", "ㄗㄡˇ", "", "ㄉㄢˋ", "ㄧˋ", "ㄓˊ", "ㄉㄡ", "ㄧㄠˋ", "ㄅㄠˇ", "ㄔˊ", "ㄨㄣ", "ㄋㄨㄢˇ", "", "", "", "", "", "ㄇㄚ", "ㄇㄚ˙", "ㄏㄜˊ", "ㄅㄚˋ", "ㄅㄚ˙", "ㄨㄟˊ", "ㄓㄜ˙", "ㄉㄢˋ", "ㄐㄧˇ", "ㄗㄞˋ", "ㄧˋ", "ㄑㄧˇ", "", "ㄍㄨㄛˋ", "ㄌㄜ˙", "ㄏㄠˇ", "ㄐㄧˇ", "ㄍㄜˋ", "ㄒㄧㄥ", "ㄑㄧˊ", "", "ㄧㄡˇ", "ㄕˊ", "ㄏㄡˋ", "ㄇㄚ", "ㄇㄚ˙", "ㄑㄩˋ", "ㄅㄨˇ", "ㄩˊ", "", "ㄧㄡˇ", "ㄕˊ", "ㄏㄡˋ", "ㄏㄨㄢˋ", "ㄅㄚˋ", "ㄅㄚ˙", "", "ㄎㄜˇ", "ㄕˋ", "", "", "", "", "", "ㄧˋ", "ㄓˊ", "ㄉㄡ", "ㄆㄟˊ", "ㄓㄜ˙", "ㄉㄢˋ", ""], "w": ["storm", "huddle"], "f": ["Storms", "huddled"], "sec": "F"}, {"n": 49, "en": "Then one bright, sunny day, while Mama was away fishing . . .", "zh": "然後，在一個明亮、陽光燦爛的日子，媽媽出去捕魚的時候……", "z": ["ㄖㄢˊ", "ㄏㄡˋ", "", "ㄗㄞˋ", "ㄧˊ", "ㄍㄜˋ", "ㄇㄧㄥˊ", "ㄌㄧㄤˋ", "", "ㄧㄤˊ", "ㄍㄨㄤ", "ㄘㄢˋ", "ㄌㄢˋ", "ㄉㄜ˙", "ㄖˋ", "ㄗ˙", "", "ㄇㄚ", "ㄇㄚ˙", "ㄔㄨ", "ㄑㄩˋ", "ㄅㄨˇ", "ㄩˊ", "ㄉㄜ˙", "ㄕˊ", "ㄏㄡˋ", "", ""], "w": ["sunny"], "f": ["sunny"], "sec": "F"}, {"n": 50, "en": "CHIP, CHIP, CRACK.", "zh": "喀、喀、喀啦。", "z": ["ㄎㄚ", "", "ㄎㄚ", "", "ㄎㄚ", "ㄌㄚ˙", ""], "w": ["crack"], "f": ["CRACK"], "sec": "F"}, {"n": 51, "en": "\"The Egg is broken, Papa!\" Pip cried, and buried her head into Papa's chest. All that work, for nothing.", "zh": "「爸爸，蛋破掉了！」Pip 哭著說，把頭埋進爸爸的胸口。那麼多辛苦，全都白費了。", "z": ["", "ㄅㄚˋ", "ㄅㄚ˙", "", "ㄉㄢˋ", "ㄆㄛˋ", "ㄉㄧㄠˋ", "ㄌㄜ˙", "", "", "", "", "", "", "ㄎㄨ", "ㄓㄜ˙", "ㄕㄨㄛ", "", "ㄅㄚˇ", "ㄊㄡˊ", "ㄇㄞˊ", "ㄐㄧㄣˋ", "ㄅㄚˋ", "ㄅㄚ˙", "ㄉㄜ˙", "ㄒㄩㄥ", "ㄎㄡˇ", "", "ㄋㄚˋ", "ㄇㄜ˙", "ㄉㄨㄛ", "ㄒㄧㄣ", "ㄎㄨˇ", "", "ㄑㄩㄢˊ", "ㄉㄡ", "ㄅㄞˊ", "ㄈㄟˋ", "ㄌㄜ˙", ""], "w": ["broken", "bury", "for nothing"], "f": ["broken", "buried", "for nothing"], "sec": "F"}, {"n": 52, "en": "Pip gasped. The Egg was gone.", "zh": "Pip 倒抽一口氣。蛋不見了。", "z": ["", "", "", "", "ㄉㄠˋ", "ㄔㄡ", "ㄧˋ", "ㄎㄡˇ", "ㄑㄧˋ", "", "ㄉㄢˋ", "ㄅㄨˊ", "ㄐㄧㄢˋ", "ㄌㄜ˙", ""], "w": ["gasp", "gone"], "f": ["gasped", "gone"], "sec": "F"}, {"n": 53, "en": "In its place sat a beautiful penguin chick.", "zh": "原來蛋的位置上，坐著一隻漂亮的企鵝寶寶。", "z": ["ㄩㄢˊ", "ㄌㄞˊ", "ㄉㄢˋ", "ㄉㄜ˙", "ㄨㄟˋ", "ㄓˋ", "ㄕㄤˋ", "", "ㄗㄨㄛˋ", "ㄓㄜ˙", "ㄧˋ", "ㄓ", "ㄆㄧㄠˋ", "ㄌㄧㄤˋ", "ㄉㄜ˙", "ㄑㄧˋ", "ㄜˊ", "ㄅㄠˇ", "ㄅㄠ˙", ""], "w": ["penguin", "chick"], "f": ["penguin", "chick"], "sec": "F"}, {"n": 54, "en": "\"It's a chick! A chick, Papa!\"", "zh": "「是小寶寶！爸爸，是企鵝寶寶！」", "z": ["", "ㄕˋ", "ㄒㄧㄠˇ", "ㄅㄠˇ", "ㄅㄠ˙", "", "ㄅㄚˋ", "ㄅㄚ˙", "", "ㄕˋ", "ㄑㄧˋ", "ㄜˊ", "ㄅㄠˇ", "ㄅㄠ˙", "", ""], "w": [], "f": [], "sec": "F"}, {"n": 55, "en": "\"Little Pip, meet your brother.\"", "zh": "「小 Pip，來見見妳的弟弟。」", "z": ["", "ㄒㄧㄠˇ", "", "", "", "", "", "ㄌㄞˊ", "ㄐㄧㄢˋ", "ㄐㄧㄢˋ", "ㄋㄧˇ", "ㄉㄜ˙", "ㄉㄧˋ", "ㄉㄧ˙", "", ""], "w": [], "f": [], "sec": "F"}, {"n": 56, "en": "At the beach lots of penguins were squawking and talking. Pip saw a flock of penguins just back from fishing. Mama! She was home.", "zh": "海灘上好多企鵝嘎嘎叫、聊著天。Pip 看到一群剛捕魚回來的企鵝。是媽媽！她回家了。", "z": ["ㄏㄞˇ", "ㄊㄢ", "ㄕㄤˋ", "ㄏㄠˇ", "ㄉㄨㄛ", "ㄑㄧˋ", "ㄜˊ", "ㄍㄚ", "ㄍㄚ", "ㄐㄧㄠˋ", "", "ㄌㄧㄠˊ", "ㄓㄜ˙", "ㄊㄧㄢ", "", "", "", "", "", "ㄎㄢˋ", "ㄉㄠˋ", "ㄧˋ", "ㄑㄩㄣˊ", "ㄍㄤ", "ㄅㄨˇ", "ㄩˊ", "ㄏㄨㄟˊ", "ㄌㄞˊ", "ㄉㄜ˙", "ㄑㄧˋ", "ㄜˊ", "", "ㄕˋ", "ㄇㄚ", "ㄇㄚ˙", "", "ㄊㄚ", "ㄏㄨㄟˊ", "ㄐㄧㄚ", "ㄌㄜ˙", ""], "w": ["squawk", "flock"], "f": ["squawking", "flock"], "sec": "G"}, {"n": 57, "en": "Mama sighed with happiness. \"He looks just like you when you were a baby, Pip!\"", "zh": "媽媽開心地嘆了一口氣。「Pip，他長得跟妳小時候一模一樣！」", "z": ["ㄇㄚ", "ㄇㄚ˙", "ㄎㄞ", "ㄒㄧㄣ", "ㄉㄜ˙", "ㄊㄢˋ", "ㄌㄜ˙", "ㄧˋ", "ㄎㄡˇ", "ㄑㄧˋ", "", "", "", "", "", "", "ㄊㄚ", "ㄓㄤˇ", "ㄉㄜ˙", "ㄍㄣ", "ㄋㄧˇ", "ㄒㄧㄠˇ", "ㄕˊ", "ㄏㄡˋ", "ㄧˋ", "ㄇㄨˊ", "ㄧˊ", "ㄧㄤˋ", "", ""], "w": ["sigh", "happiness"], "f": ["sighed", "happiness"], "sec": "G"}, {"n": 58, "en": "Pip smiled. \"I was that small?\"", "zh": "Pip 笑了。「我以前那麼小嗎？」", "z": ["", "", "", "", "ㄒㄧㄠˋ", "ㄌㄜ˙", "", "", "ㄨㄛˇ", "ㄧˇ", "ㄑㄧㄢˊ", "ㄋㄚˋ", "ㄇㄜ˙", "ㄒㄧㄠˇ", "ㄇㄚ˙", "", ""], "w": [], "f": [], "sec": "G"}, {"n": 59, "en": "\"Oh yes,\" said Mama. \"Just that small.\"", "zh": "「對呀，」媽媽說。「就是那麼小。」", "z": ["", "ㄉㄨㄟˋ", "ㄧㄚ˙", "", "", "ㄇㄚ", "ㄇㄚ˙", "ㄕㄨㄛ", "", "", "ㄐㄧㄡˋ", "ㄕˋ", "ㄋㄚˋ", "ㄇㄜ˙", "ㄒㄧㄠˇ", "", ""], "w": [], "f": [], "sec": "G"}, {"n": 60, "en": "Pip looked at her new brother and she sang, \"Welcome, chick, you lovely chick. What a wonderful, glorious sight. Little brother, I name you Sam. You make our family just right.\"", "zh": "Pip 看著她的新弟弟，唱起歌來：「歡迎你，小寶寶，可愛的小寶寶。真是美妙又燦爛的景象。小弟弟，我幫你取名叫 Sam。有了你，我們的家剛剛好。」", "z": ["", "", "", "", "ㄎㄢˋ", "ㄓㄜ˙", "ㄊㄚ", "ㄉㄜ˙", "ㄒㄧㄣ", "ㄉㄧˋ", "ㄉㄧ˙", "", "ㄔㄤˋ", "ㄑㄧˇ", "ㄍㄜ", "ㄌㄞˊ", "", "", "ㄏㄨㄢ", "ㄧㄥˊ", "ㄋㄧˇ", "", "ㄒㄧㄠˇ", "ㄅㄠˇ", "ㄅㄠ˙", "", "ㄎㄜˇ", "ㄞˋ", "ㄉㄜ˙", "ㄒㄧㄠˇ", "ㄅㄠˇ", "ㄅㄠ˙", "", "ㄓㄣ", "ㄕˋ", "ㄇㄟˇ", "ㄇㄧㄠˋ", "ㄧㄡˋ", "ㄘㄢˋ", "ㄌㄢˋ", "ㄉㄜ˙", "ㄐㄧㄥˇ", "ㄒㄧㄤˋ", "", "ㄒㄧㄠˇ", "ㄉㄧˋ", "ㄉㄧ˙", "", "ㄨㄛˇ", "ㄅㄤ", "ㄋㄧˇ", "ㄑㄩˇ", "ㄇㄧㄥˊ", "ㄐㄧㄠˋ", "", "", "", "", "", "ㄧㄡˇ", "ㄌㄜ˙", "ㄋㄧˇ", "", "ㄨㄛˇ", "ㄇㄣ˙", "ㄉㄜ˙", "ㄐㄧㄚ", "ㄍㄤ", "ㄍㄤ", "ㄏㄠˇ", "", ""], "w": ["welcome"], "f": ["Welcome"], "sec": "G"}, {"n": 61, "en": "Little Pip looked around and saw all the penguin families snuggling new chicks in their pebbly nests. Pip waved to Merry and Merry waved back, a huge smile on her face.", "zh": "小 Pip 看看四周，看到所有的企鵝家庭，都在鋪滿小石頭的窩裡依偎著新生的寶寶。Pip 向 Merry 揮揮手，Merry 也揮手回應，臉上帶著大大的笑容。", "z": ["ㄒㄧㄠˇ", "", "", "", "", "", "ㄎㄢˋ", "ㄎㄢˋ", "ㄙˋ", "ㄓㄡ", "", "ㄎㄢˋ", "ㄉㄠˋ", "ㄙㄨㄛˇ", "ㄧㄡˇ", "ㄉㄜ˙", "ㄑㄧˋ", "ㄜˊ", "ㄐㄧㄚ", "ㄊㄧㄥˊ", "", "ㄉㄡ", "ㄗㄞˋ", "ㄆㄨ", "ㄇㄢˇ", "ㄒㄧㄠˇ", "ㄕˊ", "ㄊㄡ˙", "ㄉㄜ˙", "ㄨㄛ", "ㄌㄧˇ", "ㄧ", "ㄨㄟ", "ㄓㄜ˙", "ㄒㄧㄣ", "ㄕㄥ", "ㄉㄜ˙", "ㄅㄠˇ", "ㄅㄠ˙", "", "", "", "", "", "ㄒㄧㄤˋ", "", "", "", "", "", "", "", "ㄏㄨㄟ", "ㄏㄨㄟ", "ㄕㄡˇ", "", "", "", "", "", "", "", "ㄧㄝˇ", "ㄏㄨㄟ", "ㄕㄡˇ", "ㄏㄨㄟˊ", "ㄧㄥˋ", "", "ㄌㄧㄢˇ", "ㄕㄤˋ", "ㄉㄞˋ", "ㄓㄜ˙", "ㄉㄚˋ", "ㄉㄚˋ", "ㄉㄜ˙", "ㄒㄧㄠˋ", "ㄖㄨㄥˊ", ""], "w": ["pebbly", "nest"], "f": ["pebbly", "nests"], "sec": "G"}, {"n": 62, "en": "Pip smiled too.", "zh": "Pip 也笑了。", "z": ["", "", "", "", "ㄧㄝˇ", "ㄒㄧㄠˋ", "ㄌㄜ˙", ""], "w": [], "f": [], "sec": "G"}, {"n": 63, "en": "Everything felt just right.", "zh": "一切都感覺剛剛好。", "z": ["ㄧˊ", "ㄑㄧㄝˋ", "ㄉㄡ", "ㄍㄢˇ", "ㄐㄩㄝˊ", "ㄍㄤ", "ㄍㄤ", "ㄏㄠˇ", ""], "w": [], "f": [], "sec": "G"}], "words": [{"id": "stare", "t": "stared", "b": "stare", "kb": "[stɛr]", "kt": "[stɛrd]", "zh": "盯著看", "z": ["ㄉㄧㄥ", "ㄓㄜ˙", "ㄎㄢˋ"], "diff": "stared 是 stare 的過去式：e 結尾直接加 d", "tip": "眼睛一直看著不動，就是 stare", "fet": "Wk 15", "s": 1, "sec": "A"}, {"id": "oval", "t": "oval", "b": "oval", "kb": "[ˋovḷ]", "kt": "[ˋovḷ]", "zh": "橢圓形", "z": ["ㄊㄨㄛˇ", "ㄩㄢˊ", "ㄒㄧㄥˊ"], "diff": "原形就是課本的樣子", "tip": "課本解釋：having the shape of an egg 像蛋的形狀", "fet": "Wk 15", "s": 1, "sec": "A"}, {"id": "rest", "t": "rested", "b": "rest", "kb": "[rɛst]", "kt": "[ˋrɛstɪd]", "zh": "放著、靠著", "z": ["ㄈㄤˋ", "ㄓㄜ˙", "", "ㄎㄠˋ", "ㄓㄜ˙"], "diff": "rested 是 rest 的過去式", "tip": "rest 休息；rested on… 放在…上面", "fet": "", "s": 1, "sec": "A"}, {"id": "belly", "t": "belly", "b": "belly", "kb": "[ˋbɛlɪ]", "kt": "[ˋbɛlɪ]", "zh": "肚子", "z": ["ㄉㄨˋ", "ㄗ˙"], "diff": "原形就是課本的樣子", "tip": "企鵝用肚子蓋住腳上的蛋保暖", "fet": "", "s": 1, "sec": "A"}, {"id": "used to", "t": "used to", "b": "used to", "kb": "[ˋjustə]", "kt": "[ˋjustə]", "zh": "以前常常", "z": ["ㄧˇ", "ㄑㄧㄢˊ", "ㄔㄤˊ", "ㄔㄤˊ"], "diff": "片語，要一起記", "tip": "Pip used to sleep there 以前都睡在那裡（現在不行了）", "fet": "", "s": 1, "sec": "A"}, {"id": "room", "t": "room", "b": "room", "kb": "[rum]", "kt": "[rum]", "zh": "空間、位子", "z": ["ㄎㄨㄥ", "ㄐㄧㄢ", "", "ㄨㄟˋ", "ㄗ˙"], "diff": "no room for her 沒有她的位子", "tip": "room 是房間，也是「空間」", "fet": "", "s": 1, "sec": "A"}, {"id": "shrug", "t": "shrugged", "b": "shrug", "kb": "[ʃrʌg]", "kt": "[ʃrʌgd]", "zh": "聳肩", "z": ["ㄙㄨㄥˇ", "ㄐㄧㄢ"], "diff": "shrugged 是 shrug 的過去式：g 多寫一個", "tip": "不知道的時候肩膀抬一下", "fet": "", "s": 2, "sec": "A"}, {"id": "sure", "t": "sure", "b": "sure", "kb": "[ʃʊr]", "kt": "[ʃʊr]", "zh": "確定的", "z": ["ㄑㄩㄝˋ", "ㄉㄧㄥˋ", "ㄉㄜ˙"], "diff": "原形就是課本的樣子", "tip": "She wasn't sure. 她不確定", "fet": "", "s": 2, "sec": "A"}, {"id": "woken", "t": "woken", "b": "wake", "kb": "[wek]", "kt": "[ˋwokən]", "zh": "叫醒", "z": ["ㄐㄧㄠˋ", "ㄒㄧㄥˇ"], "diff": "woken 是 wake 的過去分詞（wake - woke - woken）", "tip": "had woken Pip 把 Pip 叫醒了", "fet": "", "s": 3, "sec": "A"}, {"id": "finally", "t": "finally", "b": "finally", "kb": "[ˋfaɪnḷɪ]", "kt": "[ˋfaɪnḷɪ]", "zh": "終於", "z": ["ㄓㄨㄥ", "ㄩˊ"], "diff": "final + ly", "tip": "等了好久好久，終於…", "fet": "", "s": 3, "sec": "A"}, {"id": "sang", "t": "sang", "b": "sing", "kb": "[sɪŋ]", "kt": "[sæŋ]", "zh": "唱歌", "z": ["ㄔㄤˋ", "ㄍㄜ"], "diff": "sang 是 sing 的不規則過去式（sing - sang - sung）", "tip": "這個故事裡唱了三首歌", "fet": "", "s": 3, "sec": "A"}, {"id": "lovely", "t": "lovely", "b": "lovely", "kb": "[ˋlʌvlɪ]", "kt": "[ˋlʌvlɪ]", "zh": "可愛的", "z": ["ㄎㄜˇ", "ㄞˋ", "ㄉㄜ˙"], "diff": "love + ly，變成形容詞", "tip": "the lovely Egg 可愛的蛋", "fet": "", "s": 4, "sec": "A"}, {"id": "glorious", "t": "glorious", "b": "glorious", "kb": "[ˋglorɪəs]", "kt": "[ˋglorɪəs]", "zh": "燦爛的、了不起的", "z": ["ㄘㄢˋ", "ㄌㄢˋ", "ㄉㄜ˙", "", "ㄌㄧㄠˇ", "ㄅㄨˋ", "ㄑㄧˇ", "ㄉㄜ˙"], "diff": "原形就是課本的樣子", "tip": "glory 榮耀 → glorious 燦爛輝煌的", "fet": "", "s": 4, "sec": "A"}, {"id": "sight", "t": "sight", "b": "sight", "kb": "[saɪt]", "kt": "[saɪt]", "zh": "景象", "z": ["ㄐㄧㄥˇ", "ㄒㄧㄤˋ"], "diff": "原形就是課本的樣子", "tip": "gh 不發音，和 night、light 押韻", "fet": "", "s": 4, "sec": "A"}, {"id": "just right", "t": "just right", "b": "just right", "kb": "[dʒʌst raɪt]", "kt": "[dʒʌst raɪt]", "zh": "剛剛好", "z": ["ㄍㄤ", "ㄍㄤ", "ㄏㄠˇ"], "diff": "片語，要一起記", "tip": "這課的關鍵句：our family just right 我們家剛剛好", "fet": "", "s": 4, "sec": "A"}, {"id": "frown", "t": "frowned", "b": "frown", "kb": "[fraʊn]", "kt": "[fraʊnd]", "zh": "皺眉頭", "z": ["ㄓㄡˋ", "ㄇㄟˊ", "ㄊㄡ˙"], "diff": "frowned 是 frown 的過去式", "tip": "不高興的時候眉頭皺起來", "fet": "Wk 15", "s": 5, "sec": "A"}, {"id": "look like much", "t": "didn't look like much", "b": "look like much", "kb": "[lʊk laɪk mʌtʃ]", "kt": "[lʊk laɪk mʌtʃ]", "zh": "看起來沒什麼了不起", "z": ["ㄎㄢˋ", "ㄑㄧˇ", "ㄌㄞ˙", "ㄇㄟˊ", "ㄕㄣˊ", "ㄇㄜ˙", "ㄌㄧㄠˇ", "ㄅㄨˋ", "ㄑㄧˇ"], "diff": "didn't look like much 是否定的說法", "tip": "看起來很普通，沒什麼特別", "fet": "", "s": 5, "sec": "A"}, {"id": "nuzzle", "t": "nuzzled", "b": "nuzzle", "kb": "[ˋnʌzḷ]", "kt": "[ˋnʌzḷd]", "zh": "用鼻子或嘴輕輕蹭", "z": ["ㄩㄥˋ", "ㄅㄧˊ", "ㄗ˙", "ㄏㄨㄛˋ", "ㄗㄨㄟˇ", "ㄑㄧㄥ", "ㄑㄧㄥ", "ㄘㄥˋ"], "diff": "nuzzled 是 nuzzle 的過去式", "tip": "動物表示親愛的時候，用嘴或鼻子蹭一蹭", "fet": "", "s": 7, "sec": "A"}, {"id": "surprised", "t": "surprised", "b": "surprised", "kb": "[sɚˋpraɪzd]", "kt": "[sɚˋpraɪzd]", "zh": "驚喜的、驚訝的", "z": ["ㄐㄧㄥ", "ㄒㄧˇ", "ㄉㄜ˙", "", "ㄐㄧㄥ", "ㄧㄚˋ", "ㄉㄜ˙"], "diff": "原形就是課本的樣子", "tip": "You may be surprised. 妳可能會很驚喜", "fet": "", "s": 7, "sec": "A"}, {"id": "take over", "t": "take over", "b": "take over", "kb": "[tek ˋovɚ]", "kt": "[tek ˋovɚ]", "zh": "接手", "z": ["ㄐㄧㄝ", "ㄕㄡˇ"], "diff": "片語，要一起記", "tip": "換你來做，就是 take over", "fet": "", "s": 7, "sec": "A"}, {"id": "nudge", "t": "nudged", "b": "nudge", "kb": "[nʌdʒ]", "kt": "[nʌdʒd]", "zh": "輕輕推", "z": ["ㄑㄧㄥ", "ㄑㄧㄥ", "ㄊㄨㄟ"], "diff": "nudged 是 nudge 的過去式", "tip": "用身體輕輕推一下", "fet": "", "s": 8, "sec": "B"}, {"id": "tuck", "t": "tucked", "b": "tuck", "kb": "[tʌk]", "kt": "[tʌkt]", "zh": "塞進去、收好", "z": ["ㄙㄞ", "ㄐㄧㄣˋ", "ㄑㄩˋ", "", "ㄕㄡ", "ㄏㄠˇ"], "diff": "tucked 是 tuck 的過去式，ed 唸 [t]", "tip": "tuck it on Papa's feet 把蛋塞到爸爸腳上", "fet": "Wk 15", "s": 8, "sec": "B"}, {"id": "nestle", "t": "nestled", "b": "nestle", "kb": "[ˋnɛsḷ]", "kt": "[ˋnɛsḷd]", "zh": "舒服地窩著", "z": ["ㄕㄨ", "ㄈㄨˊ", "ㄉㄜ˙", "ㄨㄛ", "ㄓㄜ˙"], "diff": "nestled 是 nestle 的過去式", "tip": "nest 窩 → nestle 舒服地窩下來；t 不發音", "fet": "", "s": 8, "sec": "B"}, {"id": "somebody", "t": "somebody", "b": "somebody", "kb": "[ˋsʌmˌbɑdɪ]", "kt": "[ˋsʌmˌbɑdɪ]", "zh": "某個人", "z": ["ㄇㄡˇ", "ㄍㄜˋ", "ㄖㄣˊ"], "diff": "原形就是課本的樣子", "tip": "some + body = 某人；第 26 句 nobody 是「沒有人」", "fet": "", "s": 10, "sec": "B"}, {"id": "keep it warm", "t": "keep it warm", "b": "keep it warm", "kb": "[kip ɪt wɔrm]", "kt": "[kip ɪt wɔrm]", "zh": "讓它保持溫暖", "z": ["ㄖㄤˋ", "ㄊㄚ", "ㄅㄠˇ", "ㄔˊ", "ㄨㄣ", "ㄋㄨㄢˇ"], "diff": "keep + 東西 + 形容詞：讓…保持…", "tip": "蛋一定要一直 keep warm", "fet": "", "s": 10, "sec": "B"}, {"id": "plead", "t": "pleaded", "b": "plead", "kb": "[plid]", "kt": "[ˋplidɪd]", "zh": "哀求", "z": ["ㄞ", "ㄑㄧㄡˊ"], "diff": "pleaded 是 plead 的過去式", "tip": "很想要、一直拜託，就是 plead", "fet": "", "s": 11, "sec": "B"}, {"id": "shook", "t": "shook", "b": "shake", "kb": "[ʃek]", "kt": "[ʃʊk]", "zh": "搖", "z": ["ㄧㄠˊ"], "diff": "shook 是 shake 的不規則過去式（shake - shook）", "tip": "shook her head 搖搖頭＝不行", "fet": "", "s": 12, "sec": "B"}, {"id": "safe", "t": "safe", "b": "safe", "kb": "[sef]", "kt": "[sef]", "zh": "安全的", "z": ["ㄢ", "ㄑㄩㄢˊ", "ㄉㄜ˙"], "diff": "原形就是課本的樣子", "tip": "warm and safe 又溫暖又安全", "fet": "", "s": 12, "sec": "B"}, {"id": "storm", "t": "storm", "b": "storm", "kb": "[stɔrm]", "kt": "[stɔrm]", "zh": "暴風雪、暴風雨", "z": ["ㄅㄠˋ", "ㄈㄥ", "ㄒㄩㄝˇ", "", "ㄅㄠˋ", "ㄈㄥ", "ㄩˇ"], "diff": "原形就是課本的樣子；第 12 句是複數 storms", "tip": "南極的 storm 會下冰冷的雨雪", "fet": "Wk 16", "s": 12, "sec": "B"}, {"id": "sigh", "t": "sighed", "b": "sigh", "kb": "[saɪ]", "kt": "[saɪd]", "zh": "嘆氣", "z": ["ㄊㄢˋ", "ㄑㄧˋ"], "diff": "sighed 是 sigh 的過去式", "tip": "gh 不發音；難過或放心的時候都會 sigh", "fet": "Wk 16", "s": 13, "sec": "B"}, {"id": "too little to", "t": "too little to", "b": "too little to", "kb": "[tu ˋlɪtḷ tu]", "kt": "[tu ˋlɪtḷ tu]", "zh": "太小了，不能…", "z": ["ㄊㄞˋ", "ㄒㄧㄠˇ", "ㄌㄜ˙", "", "ㄅㄨˋ", "ㄋㄥˊ", ""], "diff": "片語：too + 形容詞 + to 做某事", "tip": "I'm too little to help. 我太小了，幫不了忙", "fet": "", "s": 13, "sec": "B"}, {"id": "grown up", "t": "grown up", "b": "grow up", "kb": "[gro ʌp]", "kt": "[gron ʌp]", "zh": "長大", "z": ["ㄓㄤˇ", "ㄉㄚˋ"], "diff": "grown 是 grow 的過去分詞（grow - grew - grown）", "tip": "You have grown up so much. 妳長大好多了", "fet": "", "s": 14, "sec": "B"}, {"id": "big enough to", "t": "big enough to", "b": "big enough to", "kb": "[bɪg əˋnʌf tu]", "kt": "[bɪg əˋnʌf tu]", "zh": "夠大了，可以…", "z": ["ㄍㄡˋ", "ㄉㄚˋ", "ㄌㄜ˙", "", "ㄎㄜˇ", "ㄧˇ", ""], "diff": "片語：形容詞 + enough to 做某事", "tip": "You're big enough to help. 妳夠大了，可以幫忙", "fet": "", "s": 14, "sec": "B"}, {"id": "remember", "t": "Remember", "b": "remember", "kb": "[rɪˋmɛmbɚ]", "kt": "[rɪˋmɛmbɚ]", "zh": "記得", "z": ["ㄐㄧˋ", "ㄉㄜ˙"], "diff": "Remember 大寫是因為在句首", "tip": "Remember that. 要記得喔", "fet": "", "s": 14, "sec": "B"}, {"id": "waddle", "t": "waddle", "b": "waddle", "kb": "[ˋwɑdḷ]", "kt": "[ˋwɑdḷ]", "zh": "搖搖擺擺地走", "z": ["ㄧㄠˊ", "ㄧㄠˊ", "ㄅㄞˇ", "ㄅㄞˇ", "ㄉㄜ˙", "ㄗㄡˇ"], "diff": "原形就是課本的樣子（watched her mama waddle away）", "tip": "課本解釋：短短的步伐、身體左右搖擺地走，就像企鵝", "fet": "Wk 15", "s": 15, "sec": "B"}, {"id": "tear", "t": "tear", "b": "tear", "kb": "[tɪr]", "kt": "[tɪr]", "zh": "眼淚", "z": ["ㄧㄢˇ", "ㄌㄟˋ"], "diff": "原形就是課本的樣子", "tip": "眼淚唸 [tɪr]；「撕破」的 tear 唸 [tɛr]", "fet": "", "s": 15, "sec": "B"}, {"id": "cheek", "t": "cheek", "b": "cheek", "kb": "[tʃik]", "kt": "[tʃik]", "zh": "臉頰", "z": ["ㄌㄧㄢˇ", "ㄐㄧㄚˊ"], "diff": "原形就是課本的樣子", "tip": "ee 唸長長的 [i]，long e！", "fet": "", "s": 15, "sec": "B"}, {"id": "chirp", "t": "chirped", "b": "chirp", "kb": "[tʃɝp]", "kt": "[tʃɝpt]", "zh": "嘰嘰喳喳地說", "z": ["ㄐㄧ", "ㄐㄧ", "ㄓㄚ", "ㄓㄚ", "ㄉㄜ˙", "ㄕㄨㄛ"], "diff": "chirped 是 chirp 的過去式", "tip": "小鳥 chirp 啾啾叫", "fet": "", "s": 16, "sec": "C"}, {"id": "slide", "t": "slide", "b": "slide", "kb": "[slaɪd]", "kt": "[slaɪd]", "zh": "滑、溜滑梯", "z": ["ㄏㄨㄚˊ", "", "ㄌㄧㄡ", "ㄏㄨㄚˊ", "ㄊㄧ"], "diff": "原形就是課本的樣子", "tip": "企鵝用肚子在冰上 slide", "fet": "Wk 15", "s": 16, "sec": "C"}, {"id": "ice", "t": "ice", "b": "ice", "kb": "[aɪs]", "kt": "[aɪs]", "zh": "冰", "z": ["ㄅㄧㄥ"], "diff": "原形就是課本的樣子", "tip": "ice cream 冰淇淋", "fet": "", "s": 16, "sec": "C"}, {"id": "not even", "t": "Not even", "b": "not even", "kb": "[nɑt ˋivən]", "kt": "[nɑt ˋivən]", "zh": "連…都不", "z": ["ㄌㄧㄢˊ", "", "ㄉㄡ", "ㄅㄨˋ"], "diff": "Not 大寫是因為在句首", "tip": "Not even for a minute? 連一分鐘都不行嗎？", "fet": "", "s": 18, "sec": "C"}, {"id": "boring", "t": "boring", "b": "boring", "kb": "[ˋborɪŋ]", "kt": "[ˋborɪŋ]", "zh": "無聊的", "z": ["ㄨˊ", "ㄌㄧㄠˊ", "ㄉㄜ˙"], "diff": "原形就是課本的樣子", "tip": "東西 boring 無聊；人 bored 覺得無聊", "fet": "", "s": 20, "sec": "C"}, {"id": "family", "t": "family", "b": "family", "kb": "[ˋfæməlɪ]", "kt": "[ˋfæməlɪ]", "zh": "家人、家庭", "z": ["ㄐㄧㄚ", "ㄖㄣˊ", "", "ㄐㄧㄚ", "ㄊㄧㄥˊ"], "diff": "原形就是課本的樣子；第 23 句是複數 families（y 變 i 加 es）", "tip": "That's what families do. 家人就是會這樣做", "fet": "", "s": 23, "sec": "C"}, {"id": "imagine", "t": "imagine", "b": "imagine", "kb": "[ɪˋmædʒɪn]", "kt": "[ɪˋmædʒɪn]", "zh": "想像", "z": ["ㄒㄧㄤˇ", "ㄒㄧㄤˋ"], "diff": "原形就是課本的樣子", "tip": "FET Wk 11 學過 imagine", "fet": "", "s": 24, "sec": "C"}, {"id": "enough", "t": "enough", "b": "enough", "kb": "[əˋnʌf]", "kt": "[əˋnʌf]", "zh": "足夠的", "z": ["ㄗㄨˊ", "ㄍㄡˋ", "ㄉㄜ˙"], "diff": "原形就是課本的樣子", "tip": "gh 唸 [f]！I should be enough! 有我就夠了", "fet": "", "s": 24, "sec": "C"}, {"id": "wander", "t": "wandered", "b": "wander", "kb": "[ˋwɑndɚ]", "kt": "[ˋwɑndɚd]", "zh": "閒晃、漫無目的地走", "z": ["ㄒㄧㄢˊ", "ㄏㄨㄤˋ", "", "ㄇㄢˋ", "ㄨˊ", "ㄇㄨˋ", "ㄉㄧˋ", "ㄉㄜ˙", "ㄗㄡˇ"], "diff": "wandered 是 wander 的過去式", "tip": "wander off 晃到一旁去", "fet": "Wk 15", "s": 25, "sec": "C"}, {"id": "slump", "t": "slumped", "b": "slump", "kb": "[slʌmp]", "kt": "[slʌmpt]", "zh": "垂頭喪氣地走", "z": ["ㄔㄨㄟˊ", "ㄊㄡˊ", "ㄙㄤˋ", "ㄑㄧˋ", "ㄉㄜ˙", "ㄗㄡˇ"], "diff": "slumped 是 slump 的過去式", "tip": "難過的時候肩膀垂下來、沒精神地走", "fet": "", "s": 25, "sec": "C"}, {"id": "nobody", "t": "Nobody", "b": "nobody", "kb": "[ˋnoˌbɑdɪ]", "kt": "[ˋnoˌbɑdɪ]", "zh": "沒有人", "z": ["ㄇㄟˊ", "ㄧㄡˇ", "ㄖㄣˊ"], "diff": "Nobody 大寫是因為在句首", "tip": "no + body = 沒有人", "fet": "", "s": 26, "sec": "C"}, {"id": "care about", "t": "cares about", "b": "care about", "kb": "[kɛr əˋbaʊt]", "kt": "[kɛrz əˋbaʊt]", "zh": "在乎、關心", "z": ["ㄗㄞˋ", "ㄏㄨ", "", "ㄍㄨㄢ", "ㄒㄧㄣ"], "diff": "cares 是三單：Nobody（沒有一個人）cares", "tip": "Nobody cares about me. 沒有人在乎我", "fet": "", "s": 26, "sec": "C"}, {"id": "alone", "t": "alone", "b": "alone", "kb": "[əˋlon]", "kt": "[əˋlon]", "zh": "孤單的、獨自的", "z": ["ㄍㄨ", "ㄉㄢ", "ㄉㄜ˙", "", "ㄉㄨˊ", "ㄗˋ", "ㄉㄜ˙"], "diff": "原形就是課本的樣子", "tip": "all alone 孤孤單單一個人", "fet": "Wk 15", "s": 27, "sec": "D"}, {"id": "decide", "t": "decided", "b": "decide", "kb": "[dɪˋsaɪd]", "kt": "[dɪˋsaɪdɪd]", "zh": "決定", "z": ["ㄐㄩㄝˊ", "ㄉㄧㄥˋ"], "diff": "decided 是 decide 的過去式", "tip": "decided to look for… 決定去找…", "fet": "", "s": 27, "sec": "D"}, {"id": "guess", "t": "guess", "b": "guess", "kb": "[gɛs]", "kt": "[gɛs]", "zh": "猜、應該吧", "z": ["ㄘㄞ", "", "ㄧㄥ", "ㄍㄞ", "ㄅㄚ˙"], "diff": "原形就是課本的樣子", "tip": "I guess. 應該吧（不太想的回答）", "fet": "", "s": 28, "sec": "D"}, {"id": "usual", "t": "usual", "b": "usual", "kb": "[ˋjuʒʊəl]", "kt": "[ˋjuʒʊəl]", "zh": "平常的", "z": ["ㄆㄧㄥˊ", "ㄔㄤˊ", "ㄉㄜ˙"], "diff": "原形就是課本的樣子", "tip": "usual → usually 通常", "fet": "", "s": 28, "sec": "D"}, {"id": "cheerful", "t": "cheerful", "b": "cheerful", "kb": "[ˋtʃɪrfəl]", "kt": "[ˋtʃɪrfəl]", "zh": "開朗的、高興的", "z": ["ㄎㄞ", "ㄌㄤˇ", "ㄉㄜ˙", "", "ㄍㄠ", "ㄒㄧㄥˋ", "ㄉㄜ˙"], "diff": "cheer + ful", "tip": "her usual cheerful self 平常那個開朗的她", "fet": "Wk 16", "s": 28, "sec": "D"}, {"id": "nod", "t": "nodded", "b": "nod", "kb": "[nɑd]", "kt": "[ˋnɑdɪd]", "zh": "點頭", "z": ["ㄉㄧㄢˇ", "ㄊㄡˊ"], "diff": "nodded 是 nod 的過去式：d 多寫一個", "tip": "nod 點頭＝對；shake head 搖頭＝不對", "fet": "", "s": 30, "sec": "D"}, {"id": "stamp", "t": "stamped", "b": "stamp", "kb": "[stæmp]", "kt": "[stæmpt]", "zh": "跺腳", "z": ["ㄉㄨㄛˋ", "ㄐㄧㄠˇ"], "diff": "stamped 是 stamp 的過去式", "tip": "生氣的時候用力 stamp 腳", "fet": "", "s": 30, "sec": "D"}, {"id": "fuss", "t": "fuss", "b": "fuss", "kb": "[fʌs]", "kt": "[fʌs]", "zh": "大驚小怪", "z": ["ㄉㄚˋ", "ㄐㄧㄥ", "ㄒㄧㄠˇ", "ㄍㄨㄞˋ"], "diff": "原形就是課本的樣子", "tip": "I don't see the fuss. 我不懂有什麼好大驚小怪的", "fet": "", "s": 30, "sec": "D"}, {"id": "anymore", "t": "anymore", "b": "anymore", "kb": "[ˌɛnɪˋmor]", "kt": "[ˌɛnɪˋmor]", "zh": "現在（都）", "z": ["ㄒㄧㄢˋ", "ㄗㄞˋ", "", "ㄉㄡ", ""], "diff": "原形就是課本的樣子", "tip": "all they talk about anymore 現在講的全都是…", "fet": "", "s": 31, "sec": "D"}, {"id": "forget", "t": "forget", "b": "forget", "kb": "[fɚˋgɛt]", "kt": "[fɚˋgɛt]", "zh": "忘記", "z": ["ㄨㄤˋ", "ㄐㄧˋ"], "diff": "原形就是課本的樣子", "tip": "forget about… 把…忘掉；過去式 forgot", "fet": "Wk 16", "s": 31, "sec": "D"}, {"id": "suddenly", "t": "suddenly", "b": "suddenly", "kb": "[ˋsʌdṇlɪ]", "kt": "[ˋsʌdṇlɪ]", "zh": "突然", "z": ["ㄊㄨ", "ㄖㄢˊ"], "diff": "sudden + ly", "tip": "一下子、沒想到就發生了", "fet": "", "s": 34, "sec": "E"}, {"id": "disappear", "t": "disappeared", "b": "disappear", "kb": "[ˌdɪsəˋpɪr]", "kt": "[ˌdɪsəˋpɪrd]", "zh": "不見、消失", "z": ["ㄅㄨˊ", "ㄐㄧㄢˋ", "", "ㄒㄧㄠ", "ㄕ"], "diff": "disappeared 是 disappear 的過去式", "tip": "dis + appear 出現 = 不見了；CET Wk 3 學過", "fet": "", "s": 34, "sec": "E"}, {"id": "thick", "t": "thick", "b": "thick", "kb": "[θɪk]", "kt": "[θɪk]", "zh": "厚的", "z": ["ㄏㄡˋ", "ㄉㄜ˙"], "diff": "原形就是課本的樣子", "tip": "CET Wk 7 學過 thick", "fet": "", "s": 34, "sec": "E"}, {"id": "squeal", "t": "squealed", "b": "squeal", "kb": "[skwil]", "kt": "[skwild]", "zh": "尖叫", "z": ["ㄐㄧㄢ", "ㄐㄧㄠˋ"], "diff": "squealed 是 squeal 的過去式", "tip": "嚇到或興奮的時候高聲尖叫", "fet": "", "s": 35, "sec": "E"}, {"id": "hurry", "t": "Hurry", "b": "hurry", "kb": "[ˋhɝɪ]", "kt": "[ˋhɝɪ]", "zh": "趕快", "z": ["ㄍㄢˇ", "ㄎㄨㄞˋ"], "diff": "Hurry 大寫是因為在句首", "tip": "Hurry! 快一點！", "fet": "", "s": 36, "sec": "E"}, {"id": "ruffle", "t": "ruffled", "b": "ruffle", "kb": "[ˋrʌfḷ]", "kt": "[ˋrʌfḷd]", "zh": "抖動（羽毛）", "z": ["ㄉㄡˇ", "ㄉㄨㄥˋ", "", "ㄩˇ", "ㄇㄠˊ", ""], "diff": "ruffled 是 ruffle 的過去式", "tip": "鳥把羽毛抖鬆、豎起來", "fet": "", "s": 38, "sec": "E"}, {"id": "feather", "t": "feathers", "b": "feather", "kb": "[ˋfɛðɚ]", "kt": "[ˋfɛðɚz]", "zh": "羽毛", "z": ["ㄩˇ", "ㄇㄠˊ"], "diff": "feathers 是 feather 的複數", "tip": "ea 唸 [ɛ]，跟 weather 押韻", "fet": "", "s": 38, "sec": "E"}, {"id": "puff out", "t": "puffed out", "b": "puff out", "kb": "[pʌf aʊt]", "kt": "[pʌft aʊt]", "zh": "鼓起、挺起", "z": ["ㄍㄨˇ", "ㄑㄧˇ", "", "ㄊㄧㄥˇ", "ㄑㄧˇ"], "diff": "puffed 是 puff 的過去式", "tip": "puffed out her chest 挺起胸膛＝我不怕！", "fet": "", "s": 38, "sec": "E"}, {"id": "chest", "t": "chest", "b": "chest", "kb": "[tʃɛst]", "kt": "[tʃɛst]", "zh": "胸口", "z": ["ㄒㄩㄥ", "ㄎㄡˇ"], "diff": "原形就是課本的樣子", "tip": "第 51 句 Pip 把頭埋進爸爸的 chest", "fet": "", "s": 38, "sec": "E"}, {"id": "race", "t": "raced", "b": "race", "kb": "[res]", "kt": "[rest]", "zh": "賽跑、比快", "z": ["ㄙㄞˋ", "ㄆㄠˇ", "", "ㄅㄧˇ", "ㄎㄨㄞˋ"], "diff": "raced 是 race 的過去式：e 結尾直接加 d", "tip": "raced the cloud 和雲賽跑", "fet": "Wk 16", "s": 40, "sec": "E"}, {"id": "all the way", "t": "all the way", "b": "all the way", "kb": "[ɔl ðə we]", "kt": "[ɔl ðə we]", "zh": "一路上", "z": ["ㄧˊ", "ㄌㄨˋ", "ㄕㄤˋ"], "diff": "片語，要一起記", "tip": "all the way home 一路跑回家", "fet": "", "s": 40, "sec": "E"}, {"id": "reach", "t": "reached", "b": "reach", "kb": "[ritʃ]", "kt": "[ritʃt]", "zh": "到達", "z": ["ㄉㄠˋ", "ㄉㄚˊ"], "diff": "reached 是 reach 的過去式", "tip": "reached camp 回到營區", "fet": "", "s": 41, "sec": "E"}, {"id": "frozen", "t": "frozen", "b": "freeze", "kb": "[friz]", "kt": "[ˋfrozṇ]", "zh": "結冰的", "z": ["ㄐㄧㄝˊ", "ㄅㄧㄥ", "ㄉㄜ˙"], "diff": "frozen 是 freeze 的過去分詞（freeze - froze - frozen）", "tip": "CET Wk 7 學過 freeze", "fet": "", "s": 41, "sec": "E"}, {"id": "sleet", "t": "sleet", "b": "sleet", "kb": "[slit]", "kt": "[slit]", "zh": "冰雨、雨夾雪", "z": ["ㄅㄧㄥ", "ㄩˇ", "", "ㄩˇ", "ㄐㄧㄚ", "ㄒㄩㄝˇ"], "diff": "原形就是課本的樣子", "tip": "ee 唸 long e", "fet": "", "s": 41, "sec": "E"}, {"id": "sting", "t": "stinging", "b": "sting", "kb": "[stɪŋ]", "kt": "[ˋstɪŋɪŋ]", "zh": "刺痛的", "z": ["ㄘˋ", "ㄊㄨㄥˋ", "ㄉㄜ˙"], "diff": "stinging 是 sting 加 ing：刺刺的、痛痛的", "tip": "蜜蜂叮人也是 sting", "fet": "", "s": 41, "sec": "E"}, {"id": "snuggle", "t": "snuggled", "b": "snuggle", "kb": "[ˋsnʌgḷ]", "kt": "[ˋsnʌgḷd]", "zh": "依偎", "z": ["ㄧ", "ㄨㄟ"], "diff": "snuggled 是 snuggle 的過去式", "tip": "緊緊靠在一起取暖", "fet": "", "s": 41, "sec": "E"}, {"id": "shield", "t": "shield", "b": "shield", "kb": "[ʃild]", "kt": "[ʃild]", "zh": "保護、擋住", "z": ["ㄅㄠˇ", "ㄏㄨˋ", "", "ㄉㄤˇ", "ㄓㄨˋ"], "diff": "原形就是課本的樣子", "tip": "ie 唸 long e！ie 發音練習也有這個字", "fet": "Wk 16", "s": 41, "sec": "E"}, {"id": "huddle", "t": "huddled", "b": "huddle", "kb": "[ˋhʌdḷ]", "kt": "[ˋhʌdḷd]", "zh": "擠在一起", "z": ["ㄐㄧˇ", "ㄗㄞˋ", "ㄧˋ", "ㄑㄧˇ"], "diff": "huddled 是 huddle 的過去式", "tip": "課本解釋：crowded together 擠在一起", "fet": "Wk 15", "s": 42, "sec": "E"}, {"id": "return", "t": "returned", "b": "return", "kb": "[rɪˋtɝn]", "kt": "[rɪˋtɝnd]", "zh": "回來", "z": ["ㄏㄨㄟˊ", "ㄌㄞˊ"], "diff": "returned 是 return 的過去式", "tip": "re 再 + turn 轉＝轉回來", "fet": "", "s": 45, "sec": "F"}, {"id": "tummy", "t": "tummy", "b": "tummy", "kb": "[ˋtʌmɪ]", "kt": "[ˋtʌmɪ]", "zh": "肚子", "z": ["ㄉㄨˋ", "ㄗ˙"], "diff": "原形就是課本的樣子", "tip": "小朋友說肚子的可愛說法", "fet": "", "s": 45, "sec": "F"}, {"id": "growl", "t": "growled", "b": "growl", "kb": "[graʊl]", "kt": "[graʊld]", "zh": "咕嚕叫、低吼", "z": ["ㄍㄨ", "ㄌㄨ", "ㄐㄧㄠˋ", "", "ㄉㄧ", "ㄏㄡˇ"], "diff": "growled 是 growl 的過去式", "tip": "tummy growled 肚子餓得咕嚕叫", "fet": "", "s": 45, "sec": "F"}, {"id": "glad", "t": "glad", "b": "glad", "kb": "[glæd]", "kt": "[glæd]", "zh": "高興的", "z": ["ㄍㄠ", "ㄒㄧㄥˋ", "ㄉㄜ˙"], "diff": "原形就是課本的樣子", "tip": "glad to eat 很高興可以吃", "fet": "Wk 16", "s": 46, "sec": "F"}, {"id": "brought", "t": "brought", "b": "bring", "kb": "[brɪŋ]", "kt": "[brɔt]", "zh": "帶來", "z": ["ㄉㄞˋ", "ㄌㄞˊ"], "diff": "brought 是 bring 的不規則過去式", "tip": "gh 不發音", "fet": "", "s": 46, "sec": "F"}, {"id": "sunny", "t": "sunny", "b": "sunny", "kb": "[ˋsʌnɪ]", "kt": "[ˋsʌnɪ]", "zh": "晴朗的", "z": ["ㄑㄧㄥˊ", "ㄌㄤˇ", "ㄉㄜ˙"], "diff": "sun + n + y", "tip": "太陽出來的好天氣", "fet": "", "s": 49, "sec": "F"}, {"id": "crack", "t": "CRACK", "b": "crack", "kb": "[kræk]", "kt": "[kræk]", "zh": "喀啦（裂開的聲音）", "z": ["ㄎㄚ", "ㄌㄚ˙", "", "ㄌㄧㄝˋ", "ㄎㄞ", "ㄉㄜ˙", "ㄕㄥ", "ㄧㄣ", ""], "diff": "CRACK 全部大寫是狀聲字，要大聲唸", "tip": "蛋殼裂開的聲音：CHIP, CHIP, CRACK", "fet": "", "s": 50, "sec": "F"}, {"id": "broken", "t": "broken", "b": "break", "kb": "[brek]", "kt": "[ˋbrokən]", "zh": "破掉的", "z": ["ㄆㄛˋ", "ㄉㄧㄠˋ", "ㄉㄜ˙"], "diff": "broken 是 break 的過去分詞（break - broke - broken）", "tip": "The Egg is broken! 蛋破掉了！", "fet": "Wk 16", "s": 51, "sec": "F"}, {"id": "bury", "t": "buried", "b": "bury", "kb": "[ˋbɛrɪ]", "kt": "[ˋbɛrɪd]", "zh": "埋", "z": ["ㄇㄞˊ"], "diff": "buried 是 bury 的過去式：y 變 i 加 ed", "tip": "u 唸 [ɛ]，跟 berry 一樣", "fet": "", "s": 51, "sec": "F"}, {"id": "for nothing", "t": "for nothing", "b": "for nothing", "kb": "[fɚ ˋnʌθɪŋ]", "kt": "[fɚ ˋnʌθɪŋ]", "zh": "白費", "z": ["ㄅㄞˊ", "ㄈㄟˋ"], "diff": "片語，要一起記", "tip": "All that work, for nothing. 那麼多辛苦都白費了（其實沒有！）", "fet": "", "s": 51, "sec": "F"}, {"id": "gasp", "t": "gasped", "b": "gasp", "kb": "[gæsp]", "kt": "[gæspt]", "zh": "倒抽一口氣", "z": ["ㄉㄠˋ", "ㄔㄡ", "ㄧˋ", "ㄎㄡˇ", "ㄑㄧˋ"], "diff": "gasped 是 gasp 的過去式", "tip": "嚇一跳的時候「哈！」吸一口氣", "fet": "Wk 16", "s": 52, "sec": "F"}, {"id": "gone", "t": "gone", "b": "go", "kb": "[go]", "kt": "[gɔn]", "zh": "不見了", "z": ["ㄅㄨˊ", "ㄐㄧㄢˋ", "ㄌㄜ˙"], "diff": "gone 是 go 的過去分詞（go - went - gone）", "tip": "The Egg was gone. 蛋不見了", "fet": "", "s": 52, "sec": "F"}, {"id": "penguin", "t": "penguin", "b": "penguin", "kb": "[ˋpɛngwɪn]", "kt": "[ˋpɛngwɪn]", "zh": "企鵝", "z": ["ㄑㄧˋ", "ㄜˊ"], "diff": "原形就是課本的樣子", "tip": "課本解釋：腳短短、黑白色、不會飛、住在南極附近的海鳥", "fet": "", "s": 53, "sec": "F"}, {"id": "chick", "t": "chick", "b": "chick", "kb": "[tʃɪk]", "kt": "[tʃɪk]", "zh": "小鳥寶寶", "z": ["ㄒㄧㄠˇ", "ㄋㄧㄠˇ", "ㄅㄠˇ", "ㄅㄠ˙"], "diff": "原形就是課本的樣子", "tip": "penguin chick 企鵝寶寶；chicken 是雞", "fet": "Wk 16", "s": 53, "sec": "F"}, {"id": "squawk", "t": "squawking", "b": "squawk", "kb": "[skwɔk]", "kt": "[ˋskwɔkɪŋ]", "zh": "嘎嘎叫", "z": ["ㄍㄚ", "ㄍㄚ", "ㄐㄧㄠˋ"], "diff": "squawking 是 squawk 加 ing", "tip": "鳥很吵地大聲叫", "fet": "", "s": 56, "sec": "G"}, {"id": "flock", "t": "flock", "b": "flock", "kb": "[flɑk]", "kt": "[flɑk]", "zh": "一群（鳥）", "z": ["ㄧˋ", "ㄑㄩㄣˊ", "", "ㄋㄧㄠˇ", ""], "diff": "原形就是課本的樣子", "tip": "課本解釋：a group of animals such as birds 一群鳥", "fet": "Wk 15", "s": 56, "sec": "G"}, {"id": "happiness", "t": "happiness", "b": "happiness", "kb": "[ˋhæpɪnɪs]", "kt": "[ˋhæpɪnɪs]", "zh": "幸福、快樂", "z": ["ㄒㄧㄥˋ", "ㄈㄨˊ", "", "ㄎㄨㄞˋ", "ㄌㄜˋ"], "diff": "happy → y 變 i → happiness", "tip": "sighed with happiness 開心地嘆氣", "fet": "", "s": 57, "sec": "G"}, {"id": "welcome", "t": "Welcome", "b": "welcome", "kb": "[ˋwɛlkəm]", "kt": "[ˋwɛlkəm]", "zh": "歡迎", "z": ["ㄏㄨㄢ", "ㄧㄥˊ"], "diff": "Welcome 大寫是因為在歌詞開頭", "tip": "Welcome, chick! 歡迎你，小寶寶！", "fet": "", "s": 60, "sec": "G"}, {"id": "pebbly", "t": "pebbly", "b": "pebbly", "kb": "[ˋpɛbḷɪ]", "kt": "[ˋpɛbḷɪ]", "zh": "鋪滿小石頭的", "z": ["ㄆㄨ", "ㄇㄢˇ", "ㄒㄧㄠˇ", "ㄕˊ", "ㄊㄡ˙", "ㄉㄜ˙"], "diff": "pebble 小石頭 + y", "tip": "企鵝用小石頭蓋窩", "fet": "", "s": 61, "sec": "G"}, {"id": "nest", "t": "nests", "b": "nest", "kb": "[nɛst]", "kt": "[nɛsts]", "zh": "窩、巢", "z": ["ㄨㄛ", "", "ㄔㄠˊ"], "diff": "nests 是 nest 的複數", "tip": "第 8 句的 nestle 就是從 nest 來的", "fet": "", "s": 61, "sec": "G"}], "grammar": [["1) 說故事用過去式", "stared、rested、asked、frowned、smiled —— 大部分加 <b>ed</b>。短短的字多寫一個字母：shrug → <b>shrugged</b>、nod → <b>nodded</b>。y 變 i：bury → <b>buried</b>。不規則的要背：sing → <b>sang</b>、shake → <b>shook</b>、bring → <b>brought</b>、sit → <b>sat</b>、see → <b>saw</b>。"], ["2) 太小了／夠大了", "Pip 說：I'm <b>too little to</b> help.（我太小了，幫不了忙）媽媽說：You're <b>big enough to</b> help Papa.（妳夠大了，可以幫爸爸）<br><b>too</b> + 形容詞 + to… ＝ 太…所以不能…；形容詞 + <b>enough to</b>… ＝ 夠…所以可以…。最後 Pip 對 Merry 說：My mama said I'm big enough to help the Egg!"], ["3) 說話的方式", "\"…,\" Pip <b>asked</b>（問）/ <b>pleaded</b>（哀求）/ <b>chirped</b>（嘰嘰喳喳）/ <b>squealed</b>（尖叫）/ <b>cried</b>（哭著說）。看說話的動詞，就知道 Pip 的心情！"], ["4) 狀聲字", "<b>WHOOP! WHISH! WHEEE!</b> 是溜滑梯的聲音；<b>CHIP, CHIP, CRACK.</b> 是蛋殼裂開的聲音。字寫得大大的，就要唸得大聲、唸得像聲音。"], ["5) 歌詞前後對照", "一開始爸媽唱：A sister or brother… will soon <b>make our family just right</b>. Pip 生氣時唱：Nobody <b>cares about</b> me. 最後 Pip 唱：Little brother, I name you Sam. You <b>make our family just right</b>. —— 同一句話又回來了，表示 Pip 的心情改變了。"]], "events": [["🥚", "Our family is just right. That old Egg can't make it better.", "pip"], ["🥺", "I'm too little to help. I'm still your baby.", "pip"], ["🛝", "Papa, let's slide on the ice.", "pip"], ["🌨️", "A storm! We must run! Hurry!", "pip"], ["🐣", "It's a chick! A chick, Papa!", "pip"], ["🎁", "Just wait. You may be surprised.", "mama"], ["💪", "You're big enough to help Papa.", "mama"], ["👶", "He looks just like you when you were a baby, Pip!", "mama"], ["🐟", "I need to go fish to bring food for you.", "mama"], ["⏱️", "I can't leave the Egg. Not even for a second.", "papa"], ["🤍", "That's what families do, Little Pip.", "papa"], ["👋", "Little Pip, meet your brother.", "papa"], ["😤", "I don't see the fuss about the Egg. It just sits there and does nothing.", "merry"], ["😟", "We're too little. We can't!", "merry"], ["🤷", "I guess.", "merry"]], "challenge": {"title": "這句話是誰說的？ Who Said It?", "intro": "讀一句話，猜猜看是誰說的。", "ask": "這句話是誰說的？", "win": "妳把故事讀得好仔細！", "cats": [["pip", "🐧", "Pip", "#3949ab"], ["mama", "👩", "Mama", "#d81b60"], ["papa", "👨", "Papa", "#00897b"], ["merry", "🧒", "Merry", "#ef6c00"]]}};
+(function () {
+  'use strict';
+  const M = DATA.meta;
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(DATA.meta.key + '_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(DATA.meta.key + '_' + k, JSON.stringify(v)); } catch (e) {} },
+  };
+  const SEC = {}; DATA.sections.forEach((s) => { SEC[s.id] = s; });
+  const WORD = {}; DATA.words.forEach((w) => { WORD[w.id] = w; });
+  const soft = (c) => c + '22';
+  const zyHtml = (zh, z) => (typeof renderZhuyin === 'function' ? renderZhuyin(zh, z) : esc(zh));
+  let learned = new Set(store.get('learned', []));
+
+  // ── 語音 ──
+  const synth = window.speechSynthesis;
+  let rate = store.get('rate', 0.8);
+  // 聲音由全站的 speech.js 決定：有錄好的音檔就播音檔，沒有就用這台裝置最好的美式女聲。
+  // 這裡只管速度。
+  function showVoice() {
+    const sp = window.daisySpeech;
+    $('#voiceNow').textContent = !sp ? '' : (sp.hasClip(DATA.sentences[0].en)
+      ? '🎙️ 課文句子用錄好的老師聲音' : '目前的聲音：' + (sp.current() || '裝置預設'));
+  }
+  function say(text, onend) {
+    if (!synth) return;
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance(text.replace(/\s*\.\s*\.\s*\./g, '…'));
+    u.lang = 'en-US';
+    u.rate = rate;
+    if (onend) u.onend = u.onerror = onend;
+    synth.speak(u);
+  }
+  setTimeout(showVoice, 1200);
+  $('#voice').addEventListener('toggle', showVoice);
+  $('#rate').value = rate; $('#rateVal').textContent = rate + 'x';
+  $('#rate').oninput = (e) => { rate = +e.target.value; $('#rateVal').textContent = rate + 'x'; store.set('rate', rate); };
+  $('#voiceTest').onclick = () => say(DATA.sentences[0].en);
+
+  // ── 故事快覽 ──
+  $('#map').innerHTML = DATA.sections.map((s) =>
+    '<button class="mcard" style="--soft:' + soft(s.color) + '" data-go="' + s.id + '">'
+    + '<div class="em">' + s.emoji + '</div><div class="t">' + esc(s.zh) + '</div>'
+    + '<div class="e en">' + esc(s.en) + '</div><div class="d">' + esc(s.desc) + '</div>'
+    + '<span class="r">第' + s.range[0] + '-' + s.range[1] + '句</span><div class="bg">' + s.emoji + '</div></button>').join('');
+  $('#map').onclick = (e) => { const b = e.target.closest('[data-go]'); if (b) document.getElementById('sec-' + b.dataset.go).scrollIntoView({ behavior: 'smooth' }); };
+
+  // ── 逐句精讀 ──
+  function markSentence(s, seen) {
+    // 依課本寫法在句子裡標出單字；同一個字第一次出現是橘底，之後是橘字
+    let html = esc(s.en);
+    const marks = [];
+    s.w.forEach((id, k) => {
+      const w = WORD[id]; const t = esc((s.f && s.f[k]) || w.t);
+      const i = html.indexOf(t);
+      if (i < 0) return;
+      const cls = 'hl' + (seen.has(id) ? ' seen' : '') + (w.fet ? ' fet' : '');
+      const tok = '\u0000' + marks.length + '\u0000';
+      marks.push('<button class="' + cls + '" data-w="' + esc(id) + '">' + t + '</button>');
+      html = html.slice(0, i) + tok + html.slice(i + t.length);
+      seen.add(id);
+    });
+    return html.replace(/\u0000(\d+)\u0000/g, (m, n) => marks[+n]);
+  }
+  (function renderSentences() {
+    const seen = new Set();
+    let html = '', cur = '';
+    DATA.sentences.forEach((s) => {
+      if (s.sec !== cur) {
+        cur = s.sec; const sec = SEC[cur];
+        html += '<div class="sec" id="sec-' + cur + '" style="--soft:' + soft(sec.color) + '">'
+          + '<span>' + cur + '. ' + esc(sec.zh) + ' ' + sec.emoji + '</span><small>第' + sec.range[0] + '-' + sec.range[1] + '句</small></div>'
+          + (sec.img ? '<img class="secimg" src="' + esc(sec.img) + '" alt="" loading="lazy">' : '');
+      }
+      const sec = SEC[s.sec];
+      const fet = s.w.filter((id) => WORD[id].fet).map((id) => WORD[id].b);
+      html += '<div class="sent" id="s' + s.n + '" style="--soft:' + soft(sec.color) + '">'
+        + '<div><div class="num">' + s.n + '</div><button class="say" data-say="' + s.n + '" aria-label="唸這一句">🔊</button></div>'
+        + '<div><div class="en-line en">' + markSentence(s, seen) + '</div>'
+        + '<div class="zh-line">' + zyHtml(s.zh, s.z) + '</div>'
+        + (s.w.length ? '<div class="chips">' + s.w.map((id, k) => '<span class="chip">' + esc((s.f && s.f[k]) || WORD[id].t) + '</span>').join('') + '</div>' : '')
+        + (fet.length ? '<div class="fetbar">⭐ ' + M.tag + ' 單字：' + fet.map(esc).join('、') + '</div>' : '')
+        + '</div></div>';
+    });
+    $('#sents').innerHTML = html;
+  })();
+  $('#sents').onclick = (e) => {
+    const w = e.target.closest('[data-w]'); if (w) return openCard(w.dataset.w);
+    const b = e.target.closest('[data-say]');
+    if (b) {
+      const s = DATA.sentences[b.dataset.say - 1]; const el = $('#s' + s.n);
+      document.querySelectorAll('.sent.playing').forEach((x) => x.classList.remove('playing'));
+      el.classList.add('playing');
+      return say(s.en, () => el.classList.remove('playing'));
+    }
+    const zh = e.target.closest('.zh-line'); if (zh) zh.classList.toggle('peek');
+  };
+
+  // 中文／注音開關
+  function setTog(btn, on, label) { btn.classList.toggle('on', on); btn.textContent = label + (on ? ' 開' : ' 關'); }
+  let zhOn = store.get('zh', true), zyOn = store.get('zy', true);
+  function applyTogs() {
+    document.body.classList.toggle('hide-zh', !zhOn); document.body.classList.toggle('no-zy', !zyOn);
+    setTog($('#tZh'), zhOn, '👁️ 中文'); setTog($('#tZy'), zyOn, 'ㄅ 注音');
+  }
+  $('#tZh').onclick = () => { zhOn = !zhOn; store.set('zh', zhOn); document.querySelectorAll('.peek').forEach((x) => x.classList.remove('peek')); applyTogs(); };
+  $('#tZy').onclick = () => { zyOn = !zyOn; store.set('zy', zyOn); applyTogs(); };
+  applyTogs();
+  const setTop = () => document.documentElement.style.setProperty('--toph', $('#top').offsetHeight + 'px');
+  setTop(); addEventListener('resize', setTop);
+
+  // ── 文法 ──
+  $('#gram').innerHTML = DATA.grammar.map((g) => '<div class="gitem"><h3>' + esc(g[0]) + '</h3>' + g[1] + '</div>').join('');
+
+  // ── 單字卡 ──
+  let openId = null;
+  function openCard(id) {
+    const w = WORD[id]; openId = id;
+    const s = w.s ? DATA.sentences[w.s - 1] : null;
+    const sec = w.sec ? SEC[w.sec] : null;
+    $('#card').innerHTML =
+      '<button class="x" data-x aria-label="關閉">✕</button>'
+      + '<span class="tag base">原形 ' + esc(w.b) + '</span><span class="tag book">課本 ' + esc(w.t) + '</span>'
+      + (w.fet ? '<span class="tag fet">⭐ ' + M.tag + ' ' + esc(w.fet) + '</span>' : '')
+      + (sec ? '<span class="tag" style="background:' + soft(sec.color) + '">' + sec.emoji + ' ' + w.sec + '</span>' : '')
+      + '<div class="word">' + esc(w.b) + '<span class="kk">' + esc(w.kb) + '</span></div>'
+      + (w.t.toLowerCase() !== w.b.toLowerCase() ? '<div class="kk" style="margin:0 0 4px">課本寫法 <b>' + esc(w.t) + '</b> ' + esc(w.kt) + '</div>' : '')
+      + '<div class="mean">' + zyHtml(w.zh, w.z) + '</div>'
+      + (s ? '<div class="box src"><b>課文原句 第' + s.n + '句</b><i class="en">"' + esc(s.en) + '"</i>' + esc(s.zh) + '</div>'
+           : '<div class="box src"><b>課文裡沒有這個字</b>' + M.tag + ' 單字表上有，所以一起放進來。</div>')
+      + '<div class="box diff">🔄 <b>原形 vs 課本寫法：</b>' + esc(w.diff) + '</div>'
+      + '<div class="box how">💡 <b>記憶小技巧：</b>' + esc(w.tip) + '</div>'
+      + '<div class="acts"><button class="play" data-play>🔊 聽發音 ' + esc(w.kb) + '</button>'
+      + (s ? '<button class="got" data-ps>📖 聽原句</button>' : '')
+      + '<button class="got' + (learned.has(id) ? ' on' : '') + '" data-got>' + (learned.has(id) ? '✅ 我會了' : '☐ 我會了') + '</button></div>';
+    $('#mask').classList.add('show');
+    say(w.b);
+  }
+  function closeCard() { $('#mask').classList.remove('show'); openId = null; }
+  $('#mask').onclick = (e) => {
+    if (e.target === $('#mask') || e.target.closest('[data-x]')) return closeCard();
+    const w = WORD[openId]; if (!w) return;
+    if (e.target.closest('[data-play]')) say(w.b);
+    if (e.target.closest('[data-ps]')) say(DATA.sentences[w.s - 1].en);
+    const g = e.target.closest('[data-got]');
+    if (g) {
+      learned.has(openId) ? learned.delete(openId) : learned.add(openId);
+      store.set('learned', [...learned]);
+      g.classList.toggle('on', learned.has(openId)); g.textContent = learned.has(openId) ? '✅ 我會了' : '☐ 我會了';
+      renderWords();
+    }
+  };
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCard(); });
+
+  // ── 單字探險 ──
+  let filter = 'all';
+  const FILTERS = [['all', '全部']].concat(DATA.sections.map((s) => [s.id, s.emoji + ' ' + s.id]), (DATA.words.some((w) => w.fet) ? [['fet', '⭐ ' + M.tag]] : []), [['todo', '還沒會']]);
+  // 沒有週次單字的課（例如 myON 文章）就不顯示 ⭐ 的說明
+  if (!DATA.words.some((w) => w.fet)) { const t = document.getElementById('starTip'); if (t) t.remove(); const l = document.getElementById('starLegend'); if (l) { l.previousElementSibling && l.previousElementSibling.tagName === 'BR' && l.previousElementSibling.remove(); l.remove(); } }
+  function renderWords() {
+    const list = DATA.words.filter((w) => filter === 'all' || w.sec === filter || (filter === 'fet' && w.fet) || (filter === 'todo' && !learned.has(w.id)));
+    $('#filters').innerHTML = FILTERS.map((f) => {
+      const n = DATA.words.filter((w) => f[0] === 'all' || w.sec === f[0] || (f[0] === 'fet' && w.fet) || (f[0] === 'todo' && !learned.has(w.id))).length;
+      return '<button class="f' + (filter === f[0] ? ' on' : '') + '" data-f="' + f[0] + '">' + esc(f[1]) + ' ' + n + '</button>';
+    }).join('');
+    $('#wgrid').innerHTML = list.map((w) =>
+      '<button class="wc' + (learned.has(w.id) ? ' learned' : '') + '" data-w="' + esc(w.id) + '">'
+      + '<span class="b">' + (learned.has(w.id) ? '✅' : '') + (w.fet ? '⭐' : '') + '</span>'
+      + '<div class="w">' + esc(w.b) + '</div><div class="k">' + esc(w.kb) + (w.s ? '・第' + w.s + '句' : '・課文沒有') + '</div>'
+      + '<div class="m">' + zyHtml(w.zh, w.z) + '</div></button>').join('');
+    const nl = DATA.words.filter((w) => learned.has(w.id)).length;
+    $('#learnedStat').textContent = '已學會 ' + nl + ' / ' + DATA.words.length;
+    $('#wcount').textContent = DATA.words.length + ' Words';
+    $('#fcount').textContent = DATA.words.length + ' 字';
+  }
+  $('#filters').onclick = (e) => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; renderWords(); } };
+  $('#wgrid').onclick = (e) => { const b = e.target.closest('[data-w]'); if (b) openCard(b.dataset.w); };
+  renderWords();
+
+  // ── 挑戰：課文裡的事 → 分類（季節、心情…，由資料決定）──
+  const C = DATA.challenge; const SEAS = C.cats;
+  let round = [], idx = 0, score = 0, locked = false;
+  function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function startChal() {
+    round = shuffle(DATA.events.slice()).slice(0, 8); idx = 0; score = 0; showQ();
+  }
+  function showQ() {
+    locked = false;
+    if (idx >= round.length) {
+      const best = Math.max(store.get('best', 0), score); store.set('best', best);
+      $('#chal').innerHTML = '<div class="ev">' + (score === round.length ? '🏆' : score >= 6 ? '🌟' : '🍏') + '</div>'
+        + '<div class="q">答對 ' + score + ' / ' + round.length + ' 題！' + (score === round.length ? C.win : '再玩一次會更厲害喔') + '</div>'
+        + '<div class="fb">最高紀錄 ' + best + ' / ' + round.length + '</div><button class="go" data-start>再玩一次</button>';
+      return;
+    }
+    const ev = round[idx];
+    $('#chal').innerHTML = '<div class="prog"><div style="width:' + (idx / round.length * 100) + '%"></div></div>'
+      + '<div style="font-size:13px;color:var(--muted)">第 ' + (idx + 1) + ' / ' + round.length + ' 題・' + esc(C.ask) + '</div>'
+      + '<div class="ev">' + ev[0] + '</div><div class="q en">' + esc(ev[1]) + ' <button class="tog" data-sayq>🔊</button></div>'
+      + '<div class="seasons">' + SEAS.map((s) => '<button data-s="' + s[0] + '" style="background:' + s[3] + '"><span class="s">' + s[1] + '</span>' + s[2] + '</button>').join('') + '</div>'
+      + '<div class="fb" id="fb"></div>';
+  }
+  $('#chal').onclick = (e) => {
+    if (e.target.closest('[data-start]')) return startChal();
+    if (e.target.closest('[data-sayq]')) return say(round[idx][1]);
+    const b = e.target.closest('[data-s]'); if (!b || locked) return;
+    locked = true;
+    const ev = round[idx]; const ok = b.dataset.s === ev[2];
+    if (ok) score++;
+    const right = SEAS.find((s) => s[0] === ev[2]);
+    $('#fb').innerHTML = ok ? '✅ 答對了！' : '❌ 是 ' + right[1] + ' ' + right[2] + ' 喔';
+    $('#fb').style.color = ok ? 'var(--green)' : 'var(--apple)';
+    say(ok ? 'Yes! ' + right[2] + '!' : 'It is ' + right[2] + '.');
+    setTimeout(() => { idx++; showQ(); }, ok ? 900 : 1700);
+  };
+  $('#chal').innerHTML = '<div class="ev">' + SEAS.map((s) => s[1]).join('') + '</div><div class="q">' + esc(C.intro) + '<br><small style="font-weight:400;color:var(--muted)">每次 8 題，看句子選季節</small></div><button class="go" data-start>開始挑戰</button>';
+})();
+</script>
+<script src="./version.js"></script>
+<script src="./menu.js"></script>
+</body>
+</html>

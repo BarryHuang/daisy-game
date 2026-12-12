@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daisy-20261204-0754';
+const CACHE_NAME = 'daisy-20261211-2333';
 
 const LOCAL_ASSETS = [
   './',
@@ -15,6 +15,7 @@ const LOCAL_ASSETS = [
   './lesson_big_swim.html',
   './lesson_stars_planets.html',
   './lesson_night_sky.html',
+  './lesson_little_pip.html',
   './lesson_img/nightsky_cover.webp',
   './lesson_img/nightsky_stars.webp',
   './lesson_img/nightsky_meteor.webp',
@@ -67,6 +68,7 @@ const LOCAL_ASSETS = [
   './daisy_fet_read_cactus.html',
   './daisy_cet_cloze.html',
   './daisy_cet_dictation.html',
+  './daisy_phonics_ie.html',
   './passage_cloze.js',
   './daisy_cet_wk1.html',
   './daisy_cet_wk3.html',
