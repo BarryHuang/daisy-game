@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>🎙️ 說給我看</title>
+<link rel="icon" href="icon-192.png">
+<script src="./zhuyin.js"></script>
+<script src="./zhuyin_chars.js"></script>
+<!--
+  說給我看：按住按鈕說中文，放開之後，畫面用大字＋注音顯示她剛剛說的話。
+
+  為什麼：她口語很流利，但認得的字只有小二程度。把自己說的話變成「看得到的字」，
+  再配上注音，就是最貼近她的識字練習 —— 每個字都是她自己剛說出口的。
+
+  · 語音辨識用瀏覽器內建的 Web Speech API（zh-TW）。Chrome、Edge、Android 都有；
+    iPad／iPhone 的 Safari 要在「設定 → Siri」或「一般 → 鍵盤 → 聽寫」開啟才能用。
+    沒有的話改成打字（鍵盤上的 🎤 也可以），一樣會轉注音。
+  · 注音用 cedict.js（7 萬多個詞，已依台灣讀音調過）：從左邊開始找「最長的詞」，
+    所以破音字（長大／好玩／音樂）會照詞的讀法標；沒組成詞的字查 zhuyin_chars.js
+    （tools/build_char_zhuyin.py 產生，每個字單獨出現時的口語讀音）。
+-->
+<style>
+:root{--bg:#fffaf3;--ink:#3b2f4a;--muted:#8a7f99;--line:#f0e4d6;--accent:#ef6c00;--accent2:#7e57c2}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC",-apple-system,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 60px}
+header{padding:18px 16px 14px 70px;background:linear-gradient(120deg,#fff3e0,#f3e5f5);border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:22px}
+header p{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.stage{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:28px;min-height:230px;padding:22px 18px;
+  box-shadow:0 4px 16px #0000000d;display:flex;align-items:center;justify-content:center;text-align:center}
+.said{font-size:clamp(40px,9vw,64px);font-weight:700;line-height:1.75;word-break:break-all}
+.said .zy{margin:0 .04em}
+.said .zy-plain{margin:0 .04em}
+.said.live{color:#b0a6bd}
+.hint{color:var(--muted);font-size:18px;line-height:1.7}
+.hint b{color:var(--ink)}
+.tools{display:flex;justify-content:center;gap:10px;margin:12px 0 4px;flex-wrap:wrap}
+.tools button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-size:15px;font-weight:800;color:var(--ink);font-family:inherit}
+.tools button.on{background:#ede7f6;border-color:#d1c4e9}
+.mic-area{display:flex;flex-direction:column;align-items:center;margin:22px 0 8px;gap:10px}
+.mic{width:160px;height:160px;border-radius:50%;border:0;font-size:58px;color:#fff;font-family:inherit;
+  background:radial-gradient(circle at 35% 30%,#ffb74d,#ef6c00);box-shadow:0 10px 24px #ef6c0055,inset 0 -6px 0 #0000001a;
+  touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:pointer;transition:transform .12s}
+.mic.listening{transform:scale(1.08);background:radial-gradient(circle at 35% 30%,#ef5350,#c62828);animation:pulse 1.1s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #ef535088}100%{box-shadow:0 0 0 28px #ef535000}}
+.mic-label{font-size:18px;font-weight:900;-webkit-user-select:none;user-select:none}
+.status{min-height:24px;font-size:14px;color:var(--muted)}
+.status.err{color:#c62828;font-weight:700}
+.typebox{display:none;gap:8px;margin-top:6px}
+.typebox.show{display:flex}
+.typebox input{flex:1;min-width:0;font-size:22px;padding:12px 14px;border:2px solid #ffcc80;border-radius:16px;font-family:inherit}
+.typebox button{border:0;border-radius:16px;padding:0 16px;font-size:16px;font-weight:900;background:var(--accent);color:#fff;font-family:inherit}
+h2{font-size:17px;margin:26px 0 10px}
+.hist{display:grid;gap:8px}
+.hist button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:16px;padding:10px 14px;font-size:20px;font-family:inherit;color:var(--ink);line-height:1.7}
+.hist small{display:block;font-size:12px;color:var(--muted)}
+body.no-zy .zy-rail{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎙️ 說給我看</h1>
+  <p>按住大按鈕說話，放開，就會看到妳說的字和注音</p>
+</header>
+<div class="wrap">
+  <div class="stage"><div id="out" class="hint">按住下面的 <b>🎙️ 大按鈕</b>，<br>說一句話，說完再放開。</div></div>
+  <div class="tools">
+    <button id="tSay">🔊 唸給我聽</button>
+    <button id="tZy" class="on">ㄅ 注音 開</button>
+    <button id="tClear">🧽 清掉</button>
+  </div>
+
+  <div class="mic-area">
+    <button class="mic" id="mic" aria-label="按住說話">🎙️</button>
+    <div class="mic-label" id="micLabel">按住說話</div>
+    <div class="status" id="status"></div>
+  </div>
+  <div class="typebox" id="typebox">
+    <input id="typed" placeholder="用鍵盤打字，或按鍵盤上的 🎤 說" enterkeyhint="done">
+    <button id="typedGo">變成注音</button>
+  </div>
+
+  <h2>🕘 剛剛說過的話</h2>
+  <div class="hist" id="hist"></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const HKEY = 'daisy_speak_history';
+
+  // ── 中文 → 注音：cedict.js 的詞庫，從左邊開始找最長的詞 ──
+  let dict = null, maxLen = 1, loading = null;
+  function loadDict() {
+    if (loading) return loading;
+    loading = new Promise((resolve) => {
+      const s = document.createElement('script');
+      s.src = './cedict.js';
+      s.onload = () => {
+        dict = new Map();
+        // 同一個詞出現好幾次時，cedict.js 已經把台灣常用讀音排在前面，所以只留第一筆
+        for (let i = 0; i < CEDICT.w.length; i++) {
+          const w = CEDICT.w[i];
+          if (!dict.has(w)) { dict.set(w, i); if (w.length > maxLen) maxLen = Math.min(w.length, 8); }
+        }
+        resolve(true);
+      };
+      s.onerror = () => resolve(false);
+      document.head.appendChild(s);
+    });
+    return loading;
+  }
+  const isHan = (c) => /[㐀-鿿豈-﫿]/.test(c);
+  function readings(text) {
+    const chars = [...text], out = new Array(chars.length).fill('');
+    if (!dict) return out;
+    let i = 0;
+    while (i < chars.length) {
+      if (!isHan(chars[i])) { i++; continue; }
+      let hit = 0;
+      for (let n = Math.min(maxLen, chars.length - i); n >= 2; n--) {
+        const w = chars.slice(i, i + n).join('');
+        const id = dict.get(w);
+        if (id === undefined) continue;
+        const z = CEDICT.z[id].split(',');
+        if (z.length !== n) continue;          // 讀音數對不上字數的詞（少數）不用
+        z.forEach((k, j) => { out[i + j] = CEDICT.s[+k]; });
+        hit = n; break;
+      }
+      if (!hit) {                               // 沒有組成詞：查單字讀音表
+        // zhuyin_chars.js：每個字單獨出現時的口語讀音（了 ㄌㄜ˙、們 ㄇㄣ˙、跑 ㄆㄠˇ…），
+        // cedict 的單字條目很多常用字沒有、或第一個讀音不是口語讀音，所以不用它
+        const id = dict.get(chars[i]);
+        out[i] = (typeof ZHUYIN_CHAR !== 'undefined' && ZHUYIN_CHAR[chars[i]]) || (id !== undefined ? CEDICT.s[+CEDICT.z[id].split(',')[0]] : '');
+      }
+      i += hit || 1;
+    }
+    return out;
+  }
+  function render(text, live) {
+    const o = $('#out');
+    o.className = 'said' + (live ? ' live' : '');
+    o.innerHTML = typeof renderZhuyin === 'function' ? renderZhuyin(text, readings(text)) : esc(text);
+  }
+
+  // ── 目前顯示的句子、歷史紀錄 ──
+  let current = '';
+  function show(text, save) {
+    current = text.trim();
+    if (!current) return;
+    render(current, false);
+    if (save) {
+      let h = [];
+      try { h = JSON.parse(localStorage.getItem(HKEY)) || []; } catch (e) { }
+      h = [{ t: current, at: Date.now() }].concat(h.filter((x) => x.t !== current)).slice(0, 20);
+      try { localStorage.setItem(HKEY, JSON.stringify(h)); } catch (e) { }
+      renderHist();
+    }
+  }
+  function renderHist() {
+    let h = [];
+    try { h = JSON.parse(localStorage.getItem(HKEY)) || []; } catch (e) { }
+    $('#hist').innerHTML = h.length ? h.map((x, i) => {
+      const d = new Date(x.at);
+      return '<button data-i="' + i + '">' + (typeof renderZhuyin === 'function' ? renderZhuyin(x.t, readings(x.t)) : esc(x.t))
+        + '<small>' + (d.getMonth() + 1) + '/' + d.getDate() + ' ' + d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0') + '</small></button>';
+    }).join('') : '<div class="status">還沒有。按住大按鈕說說看！</div>';
+    $('#hist').onclick = (e) => { const b = e.target.closest('[data-i]'); if (b) { show(h[+b.dataset.i].t, false); scrollTo({ top: 0, behavior: 'smooth' }); } };
+  }
+
+  // ── 唸給我聽（中文，用裝置的中文語音）──
+  $('#tSay').onclick = () => {
+    if (!current || !window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(current);
+    u.lang = 'zh-TW'; u.rate = 0.9;
+    const v = speechSynthesis.getVoices().find((x) => /zh[-_]TW/i.test(x.lang));
+    if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  };
+  let zyOn = true;
+  try { zyOn = localStorage.getItem('daisy_speak_zy') !== '0'; } catch (e) { }
+  function applyZy() {
+    document.body.classList.toggle('no-zy', !zyOn);
+    $('#tZy').classList.toggle('on', zyOn); $('#tZy').textContent = 'ㄅ 注音 ' + (zyOn ? '開' : '關');
+  }
+  $('#tZy').onclick = () => { zyOn = !zyOn; try { localStorage.setItem('daisy_speak_zy', zyOn ? '1' : '0'); } catch (e) { } applyZy(); };
+  applyZy();
+  $('#tClear').onclick = () => { current = ''; const o = $('#out'); o.className = 'hint'; o.innerHTML = '按住下面的 <b>🎙️ 大按鈕</b>，<br>說一句話，說完再放開。'; };
+
+  // ── 按住說話 ──
+  const Recog = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const mic = $('#mic'), label = $('#micLabel'), status = $('#status');
+  function setStatus(t, err) { status.textContent = t || ''; status.classList.toggle('err', !!err); }
+  function typeMode(msg) {
+    $('#typebox').classList.add('show');
+    mic.style.opacity = .35; label.textContent = '這台裝置不能用語音辨識';
+    setStatus(msg || '可以打字，或用鍵盤上的 🎤 說話，再按「變成注音」。');
+  }
+  $('#typedGo').onclick = () => { const v = $('#typed').value; if (v.trim()) { show(v, true); $('#typed').value = ''; } };
+  $('#typed').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#typedGo').click(); });
+
+  if (!Recog) {
+    typeMode();
+  } else {
+    let recog = null, holding = false, finalText = '', interim = '', gotAny = false;
+    function startListen(e) {
+      e.preventDefault();
+      if (holding) return;
+      holding = true; finalText = ''; interim = ''; gotAny = false;
+      try { mic.setPointerCapture && e.pointerId !== undefined && mic.setPointerCapture(e.pointerId); } catch (x) { }
+      if (window.speechSynthesis) speechSynthesis.cancel();
+      recog = new Recog();
+      recog.lang = 'zh-TW';
+      recog.continuous = true;          // 按住的時候中間停頓也不要斷
+      recog.interimResults = true;      // 邊說邊顯示（灰色），放開後變成黑色定稿
+      recog.maxAlternatives = 1;
+      recog.onresult = (ev) => {
+        let fin = '', mid = '';
+        for (let i = 0; i < ev.results.length; i++) {
+          const t = ev.results[i][0].transcript;
+          if (ev.results[i].isFinal) fin += t; else mid += t;
+        }
+        finalText = fin; interim = mid; gotAny = true;
+        render(fin + mid, holding);
+      };
+      recog.onerror = (ev) => {
+        if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
+          setStatus('要允許使用麥克風才能說話喔（瀏覽器網址列旁邊可以開）。', true);
+        } else if (ev.error === 'no-speech') {
+          setStatus('沒聽到聲音，按住再說一次。', true);
+        } else if (ev.error === 'network') {
+          setStatus('語音辨識要連網路，現在好像沒有網路。', true);
+        } else if (ev.error !== 'aborted') {
+          setStatus('出了點問題（' + ev.error + '），再試一次。', true);
+        }
+      };
+      recog.onend = () => {
+        mic.classList.remove('listening'); label.textContent = '按住說話';
+        const text = (finalText + interim).trim();
+        if (text) { show(text, true); setStatus(''); }
+        else if (!status.classList.contains('err')) setStatus(gotAny ? '' : '沒聽到聲音，按住再說一次。', !gotAny);
+        recog = null;
+      };
+      try {
+        recog.start();
+        mic.classList.add('listening'); label.textContent = '說完就放開 👂'; setStatus('正在聽…');
+      } catch (x) { holding = false; setStatus('麥克風還在忙，等一下再按。', true); }
+    }
+    function stopListen() {
+      if (!holding) return;
+      holding = false;
+      label.textContent = '變成字中…';
+      try { recog && recog.stop(); } catch (x) { }
+    }
+    mic.addEventListener('pointerdown', startListen);
+    mic.addEventListener('pointerup', stopListen);
+    mic.addEventListener('pointercancel', stopListen);
+    mic.addEventListener('lostpointercapture', stopListen);
+    mic.addEventListener('contextmenu', (e) => e.preventDefault());
+    // 鍵盤：按住空白鍵也可以（電腦）
+    let spaceDown = false;
+    addEventListener('keydown', (e) => { if (e.code === 'Space' && !spaceDown && document.activeElement !== $('#typed')) { spaceDown = true; startListen(e); } });
+    addEventListener('keyup', (e) => { if (e.code === 'Space' && spaceDown) { spaceDown = false; stopListen(); } });
+    // 有語音辨識也留著打字的入口（收起來），辨識不準的時候可以自己改
+    setStatus('');
+  }
+
+  // 注音資料（4.8 MB）在背景載入，好了就把畫面上的字補上注音
+  setStatus(status.textContent || '注音資料準備中…');
+  loadDict().then((ok) => {
+    if (status.textContent === '注音資料準備中…') setStatus(ok ? '' : '注音資料載入失敗，重新整理再試一次。', !ok);
+    if (current) render(current, false);
+    renderHist();
+  });
+  renderHist();
+})();
+</script>
+<script src="./version.js"></script>
+<script src="./menu.js"></script>
+</body>
+</html>

@@ -795,6 +795,18 @@ FET Phonics Week 13 Vowel Digraph **ie**（考前練習）：ie 大多唸 long e
 版面在 `tools/phonics/ie_template.html`。單字和例句的 Leda 音檔由 `tools/tts/build_audio.py`
 一起產生（讀頁面裡 `<script id="phonics-data">` 的 JSON）。之後每週的 phonics 可以照這個做一份。
 
+## 說給我看（`daisy_speak.html`）
+
+按住大麥克風說中文（`webkitSpeechRecognition`，`zh-TW`，interim 結果即時灰字顯示），放開後
+把說的話用大字＋注音顯示；可以 🔊 唸回來、注音開關、最近 20 句存在 localStorage
+（`daisy_speak_history`）。沒有語音辨識 API 的瀏覽器改成打字框（可用鍵盤上的 🎤 聽寫）。
+iPad／iPhone 需要開 Siri 與聽寫，辨識要連網。
+
+注音：先懶載入 `cedict.js`，用最長詞比對（詞的讀音較準，例如 音樂、長大）；比對不到詞的單字
+查 `zhuyin_chars.js`。`zhuyin_chars.js` 由 `tools/build_char_zhuyin.py` 產生——cedict 很多常用字
+沒有單字條目、或第一個讀音是罕用音（王、打、跑、了），所以改用 pypinyin 的預設音，再加一張
+口語覆寫表（了ㄌㄜ˙、得ㄉㄜ˙、們ㄇㄣ˙、和ㄏㄜˊ……）。讀錯的字加進那張表後重跑即可。
+
 ## 英文朗讀（`speech.js` ＋ `tools/tts/build_audio.py`）
 
 全站二十幾頁都用 `speechSynthesis` 唸英文，各頁各自挑聲音（大多沒挑）—— iPad 上會落到
@@ -828,6 +840,20 @@ python3 tools/tts/build_audio.py                   # 產生缺的音檔、更新
   `build_audio.py` 的 `norm()` 必須一模一樣，不然查不到音檔，會默默退回內建語音。
 - 音檔不預先快取：聽過的才由 Service Worker 存起來。`<audio>` 用 Range 分段抓，
   回來是 206，`cache.put()` 存不了，所以 `sw.js` 對帶 `Range` 的 request 直接放行。
+
+### 音檔有沒有唸對（`tools/tts/audit_audio.py`）
+
+我們聽不到音檔，所以用兩個語音辨識模型當耳朵：Whisper 把音檔轉成文字、wav2vec2 轉成音素（IPA），
+跟字典音比對，列出可疑的字。踩過的坑：
+- **單獨一個字很容易唸歪**：nestle 唸成雀巢 Nestlé、pace→peace、spin→ten、字尾被吃掉。
+  所以單字音檔一律送「字＋句點」（`build_audio.py` 的 `_say`），錯誤少很多。
+- **一字多音**：單獨一個字時 Google 不知道是哪個意思（record 名詞/動詞、live [lɪv]/[laɪv]、tear）。
+  在 `build_audio.py` 的 `PRONOUNCE` 指定 IPA（只用在單字音檔，句子讓 Google 看上下文）。
+- **Chirp 每次產生的聲音不一樣**：同一個字重做可能變對也可能變錯。`audit_audio.py --fix 字…`
+  會重做幾次、兩個耳朵打分數，留下最好的（直接覆蓋原檔名）。所以**不要隨便整批重做音檔**。
+
+新增課文產生音檔後：`python3 tools/tts/audit_audio.py` → 看列出來的字（同音字誤報略過）→
+一字多音加 `PRONOUNCE`、其他用 `--fix`。需要 `pip install faster-whisper transformers torch`、ffmpeg、espeak-ng。
 
 ## 課文教學（`lesson_hub.html` / `lesson_*.html`）
 
