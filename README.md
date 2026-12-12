@@ -795,6 +795,18 @@ FET Phonics Week 13 Vowel Digraph **ie**（考前練習）：ie 大多唸 long e
 版面在 `tools/phonics/ie_template.html`。單字和例句的 Leda 音檔由 `tools/tts/build_audio.py`
 一起產生（讀頁面裡 `<script id="phonics-data">` 的 JSON）。之後每週的 phonics 可以照這個做一份。
 
+## 說給我看（`daisy_speak.html`）
+
+按住大麥克風說中文（`webkitSpeechRecognition`，`zh-TW`，interim 結果即時灰字顯示），放開後
+把說的話用大字＋注音顯示；可以 🔊 唸回來、注音開關、最近 20 句存在 localStorage
+（`daisy_speak_history`）。沒有語音辨識 API 的瀏覽器改成打字框（可用鍵盤上的 🎤 聽寫）。
+iPad／iPhone 需要開 Siri 與聽寫，辨識要連網。
+
+注音：先懶載入 `cedict.js`，用最長詞比對（詞的讀音較準，例如 音樂、長大）；比對不到詞的單字
+查 `zhuyin_chars.js`。`zhuyin_chars.js` 由 `tools/build_char_zhuyin.py` 產生——cedict 很多常用字
+沒有單字條目、或第一個讀音是罕用音（王、打、跑、了），所以改用 pypinyin 的預設音，再加一張
+口語覆寫表（了ㄌㄜ˙、得ㄉㄜ˙、們ㄇㄣ˙、和ㄏㄜˊ……）。讀錯的字加進那張表後重跑即可。
+
 ## 英文朗讀（`speech.js` ＋ `tools/tts/build_audio.py`）
 
 全站二十幾頁都用 `speechSynthesis` 唸英文，各頁各自挑聲音（大多沒挑）—— iPad 上會落到

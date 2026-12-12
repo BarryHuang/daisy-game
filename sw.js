@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daisy-20261211-2333';
+const CACHE_NAME = 'daisy-20261212-0849';
 
 const LOCAL_ASSETS = [
   './',
@@ -26,6 +26,8 @@ const LOCAL_ASSETS = [
   './zhuyin.js',
   './inflect.js',
   './cedict.js',
+  './daisy_speak.html',
+  './zhuyin_chars.js',
   './lookups.js',
   './mastery.js',
   './calendar.js',
