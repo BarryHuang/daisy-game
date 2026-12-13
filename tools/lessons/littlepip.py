@@ -13,6 +13,7 @@ META = dict(
   source='Karma Wilson，myView 2.1 p.343–365，FET Wk 15–16',
   weeks='FET Wk 15–16',
   style='南極企鵝風',
+  hero='lesson_img/pip_cover.webp',
   tip_example='<b>huddled</b> 是 <b>huddle</b> 的過去式、<b>shook</b> 是 <b>shake</b> 的不規則過去式',
   tip_list='這兩週的二十個字（Wk 15 oval、waddle、huddle、flock、stare、frown、tuck、slide、wander、alone；Wk 16 cheerful、forget、storm、race、shield、glad、broken、gasp、chick、sigh）全部都在這一課裡。',
   cycle='🥚 蛋來了，Pip 不開心 → 🐟 媽媽去捕魚 → 🛝 和 Merry 去溜冰 → 🌨️ 暴風雪，快回家護蛋 → 🐣 蛋裂開了！→ 💙 一家人剛剛好',
@@ -34,6 +35,10 @@ META = dict(
     ('✍️ 拼拼看 ⭐', '媽媽唸 FET 單字（oval、waddle、huddle、cheerful、shield…），妳拼出來，再點卡片對答案。'),
   ],
 )
+
+# 課本插圖（Jane Chapman 繪，從課本 PDF 每頁裁下插圖部分）：句號 → 圖
+PICS = {n: 'lesson_img/pip_%02d.webp' % n for n in
+        (1, 4, 5, 8, 11, 13, 15, 16, 25, 27, 30, 32, 35, 40, 41, 43, 45, 48, 51, 53, 56, 61)}
 
 SECTIONS = [
   dict(id='A', emoji='🥚', zh='蛋來了', en='The Egg is here', desc='Pip 的位置被蛋占走了，她不太開心', range=(1, 7), color='#7e57c2'),

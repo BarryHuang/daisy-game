@@ -38,6 +38,7 @@ export const SECTIONS = [
       { page: 'daisy_dictionary.html', em: '📖', name: '查單字',   zy: 'ㄔㄚˊ ㄉㄢ ㄗˋ' },
       { page: 'flashcards.html',       em: '🃏', name: '單字卡',   zy: 'ㄉㄢ ㄗˋ ㄎㄚˇ' },
       { page: 'wordbook.html',         em: '📒', name: '單字總表', zy: 'ㄉㄢ ㄗˋ ㄗㄨㄥˇ ㄅㄧㄠˇ' },
+      { page: 'daisy_speak.html',      em: '🎙️', name: '說給我看', zy: 'ㄕㄨㄛ ㄍㄟˇ ㄨㄛˇ ㄎㄢˋ' },
     ] },
   { id: 'papers', em: '📝', name: '考卷', zy: 'ㄎㄠˇ ㄐㄩㄢˋ', color: 'mint',
     say: '考卷。寫寫看，看自己會了多少。',

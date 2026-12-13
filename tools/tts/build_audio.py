@@ -35,6 +35,16 @@ MANIFEST = os.path.join(AUDIO, 'clips.json')
 # ── 聲音設定（試聽後在這裡定案）───────────────────────────────────────────
 VOICE = 'en-US-Chirp3-HD-Leda'
 RATE = 0.9          # 1.0 是正常速度；唸給七歲小孩聽稍微慢一點
+# 單字卡（整段只有一個字）唸錯時，在這裡指定 IPA（Google 的 customPronunciations）。
+# 只套用在「整段就是這個字」的音檔；句子裡 Google 會看上下文選讀音，不要硬改。
+# 怎麼發現唸錯：tools/tts/audit_audio.py（見 README）。
+# 寫法：開頭不要放重音符號 ˈ、不要用 l̩（會被拒或唸怪）；改了這裡，對應的音檔會自動重做。
+PRONOUNCE = {
+    'nestle': 'nɛsəl',      # 單獨唸會變成雀巢 Nestlé（nes-lay）
+    'record': 'rɪˈkɔrd',    # 單獨唸會唸成名詞 REcord；課本是動詞（ready to record）
+    'live':   'lɪv',        # 單獨唸會唸成 [laɪv]（現場直播）；課本是「活著」
+    'tear':   'tɪr',        # 眼淚；不要唸成「撕破」[tɛr]
+}
 CANDIDATES = ['Leda', 'Zephyr', 'Aoede', 'Laomedeia', 'Autonoe', 'Sulafat', 'Despina', 'Callirrhoe']
 SAMPLE_TEXT = ("Hi Daisy! Let's read the story together. "
                "Olivia paced nervously up and down the tiny beach. "
@@ -100,8 +110,23 @@ def collect():
     return uniq
 
 
+def _prons(text):
+    """整段只有一個字、而且在 PRONOUNCE 裡 → [(原文, IPA)]；否則 []。"""
+    w = text.strip()
+    ipa = PRONOUNCE.get(w.lower())
+    return [(w, ipa)] if ipa else []
+
+
+def _say(text):
+    """實際送給 Google 的文字。單獨一個字後面加句點：光一個字時 Chirp 常常唸歪
+    （pace→peace、safe→sief、spin→ten、字尾被吃掉），加了句點就正常（audit_audio.py 驗過）。"""
+    t = text.strip()
+    return t + '.' if ' ' not in t and t[-1:].isalpha() else text
+
+
 def file_for(text):
-    return hashlib.sha1(norm(text).encode('utf-8')).hexdigest()[:12] + '.mp3'
+    key = norm(text) + ('|say=' + _say(text) if _say(text) != text else '') + ''.join('|%s=%s' % (w.lower(), i) for w, i in _prons(text))
+    return hashlib.sha1(key.encode('utf-8')).hexdigest()[:12] + '.mp3'
 
 
 def _ctx():
@@ -127,7 +152,12 @@ def _call(path, body=None):
 
 
 def synth(text, voice=VOICE, rate=RATE):
-    body = {'input': {'text': text},
+    inp = {'text': _say(text)}
+    pr = _prons(text)
+    if pr:
+        inp['customPronunciations'] = {'pronunciations': [
+            {'phrase': w, 'phoneticEncoding': 'PHONETIC_ENCODING_IPA', 'pronunciation': i} for w, i in pr]}
+    body = {'input': inp,
             'voice': {'languageCode': 'en-US', 'name': voice},
             'audioConfig': {'audioEncoding': 'MP3', 'speakingRate': rate}}
     return base64.b64decode(_call('text:synthesize', body)['audioContent'])

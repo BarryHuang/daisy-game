@@ -126,7 +126,9 @@ def build(name, show_zy=False):
             wids.append(wid); forms.append(form)
             if wid not in words:
                 words[wid] = card(wid, L.W[wid], i, sect_of(i))
-        sentences.append(dict(n=i, en=en, zh=zh, z=zy(zh), w=wids, f=forms, sec=sect_of(i)))
+        sent = dict(n=i, en=en, zh=zh, z=zy(zh), w=wids, f=forms, sec=sect_of(i))
+        if i in getattr(L, 'PICS', {}): sent['pic'] = L.PICS[i]   # 插圖：放在這一句旁邊
+        sentences.append(sent)
     unused = set(L.W) - set(words)
     assert not unused, '這些單字卡沒有掛在任何句子上：%s' % unused
     for wid, w in getattr(L, 'EXTRA', {}).items():
@@ -144,6 +146,7 @@ def build(name, show_zy=False):
         'CHAL_TITLE': esc(M['challenge']['title']), 'EXTRA': extra,
         'FIRST': esc(sentences[0]['en']), 'N': str(len(sentences)),
         # 封面圖（選填）：META['hero'] = 'lesson_img/xxx.webp'；段落插圖放在 SECTIONS 的 img
+        # 句子插圖（選填）：PICS = {句號: 'lesson_img/xxx.webp'}，平板／電腦放在那一句右邊，手機放在下面
         # 特別的教學小單元（選填）：放在逐句精讀之後、文法之前，例如 Night Sky 的「找北極星」
         'FEATURE': feature_html(M.get('feature'), fix, zylog),
         'HERO': ('  <img class="hero-img" src="%s" alt="">' % esc(M['hero'])) if M.get('hero') else '',
