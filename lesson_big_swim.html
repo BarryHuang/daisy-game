@@ -69,6 +69,9 @@ button{font-family:inherit;cursor:pointer}
 .sec small{font-weight:700;color:var(--muted)}
 .sent{display:grid;grid-template-columns:44px 1fr;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;margin-bottom:12px;box-shadow:0 3px 10px #0000000a}
 .sent.playing{outline:3px solid #ffcc80}
+.sent .pic{grid-column:1/-1;margin-top:4px}
+.sent .pic img{width:100%;border-radius:16px;display:block;box-shadow:0 3px 10px #00000014}
+@media (min-width:700px){.sent.has-pic{grid-template-columns:44px 1fr 40%}.sent .pic{grid-column:auto;margin-top:0;align-self:start}}
 .num{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:var(--soft);font-size:15px}
 .say{margin-top:8px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:16px}
 .en-line{font-size:18px;line-height:1.85}
@@ -290,13 +293,13 @@ const DATA = {"meta": {"key": "bigswim", "tag": "CET"}, "sections": [{"id": "A",
       }
       const sec = SEC[s.sec];
       const fet = s.w.filter((id) => WORD[id].fet).map((id) => WORD[id].b);
-      html += '<div class="sent" id="s' + s.n + '" style="--soft:' + soft(sec.color) + '">'
+      html += '<div class="sent' + (s.pic ? ' has-pic' : '') + '" id="s' + s.n + '" style="--soft:' + soft(sec.color) + '">'
         + '<div><div class="num">' + s.n + '</div><button class="say" data-say="' + s.n + '" aria-label="唸這一句">🔊</button></div>'
         + '<div><div class="en-line en">' + markSentence(s, seen) + '</div>'
         + '<div class="zh-line">' + zyHtml(s.zh, s.z) + '</div>'
         + (s.w.length ? '<div class="chips">' + s.w.map((id, k) => '<span class="chip">' + esc((s.f && s.f[k]) || WORD[id].t) + '</span>').join('') + '</div>' : '')
         + (fet.length ? '<div class="fetbar">⭐ ' + M.tag + ' 單字：' + fet.map(esc).join('、') + '</div>' : '')
-        + '</div></div>';
+        + '</div>' + (s.pic ? '<div class="pic"><img src="' + esc(s.pic) + '" alt="" loading="lazy"></div>' : '') + '</div>';
     });
     $('#sents').innerHTML = html;
   })();
