@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>The Big Swim 閱讀測驗</title>
+<link rel="icon" href="icon-192.png">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-database-compat.js"></script>
+<script src="./firebase-config.js"></script>
+<script src="./mastery.js"></script>
+<script src="./rewards.js"></script>
+<script src="./cloze_quiz.js"></script>
+</head>
+<body>
+<script>
+// The Big Swim（Rachelle Marsan，Rubicon，CET Wk 14–17）的閱讀測驗。
+// 課文學習頁是 lesson_big_swim.html（74 句，分三章）。課本講義沒有頁碼，source 寫第幾章。
+//
+// 題庫模式，和 Little Pip、Cactus 一樣：九段，每次各段輪流抽，湊 10 題；考過的先不出。
+// A–H 照課文學習頁的八段；I 考角色的感覺和轉變、順序、寫實小說、故事想告訴我們的事。
+// 答案都能在課文裡找到依據；誘答盡量用課文別處真的出現過的東西（別的人、別的時候、別的地方）。
+// lemma 只標在答案剛好是 CET Wk 14／15／16&17 單字的題目。
+startClozeQuiz({
+  title: '閱讀測驗 — The Big Swim',
+  subtitle: 'Rachelle Marsan ・ Rubicon ・ CET Wk 14–17 ・ 每次 10 題，題目會換',
+  accent: '#0277BD',
+  instr: '讀完課文再作答。答案都在課文裡。',
+  poolKey: 'cet_bigswim',
+  count: 10,
+  pool: [
+    // ── A：湖邊小屋的早晨（第 1–10 句，Chapter 1）──
+    { id: 'a1', part: 'A', source: 'Chapter 1', lemma: 'cereal',
+      sentence: ['What did Olivia and Sam eat for breakfast?', 'What did Olivia ask Nana for at the beginning?'],
+      answer: 'sugar cereal', wrong: ['marshmallows', 'ice cream', 'junk food'] },
+    { id: 'a2', part: 'A', source: 'Chapter 1',
+      sentence: ['Who is Sam?'],
+      answer: "Olivia's older brother", wrong: ["Olivia's dad", "Olivia's little brother", "Olivia's swimming teacher"] },
+    { id: 'a3', part: 'A', source: 'Chapter 1',
+      sentence: ['Where does the story happen?', 'Where does the family go every summer?'],
+      answer: 'Mary Lake', wrong: ['the general store', 'the beach at home', 'a swimming pool'] },
+    { id: 'a4', part: 'A', source: 'Chapter 1',
+      sentence: ['When could Olivia and Sam eat sugar cereal?'],
+      answer: 'only during their summers at Mary Lake', wrong: ['every day at home', 'only on their birthdays', 'only at night by the campfire'] },
+    { id: 'a5', part: 'A', source: 'Chapter 1',
+      sentence: ['Why were Mom and Dad still sleeping?'],
+      answer: 'They were up very late playing board games.', wrong: ['They were sick.', 'They swam all night.', 'They went to the store.'] },
+    { id: 'a6', part: 'A', source: 'Chapter 1', lemma: 'cottage',
+      sentence: ['Where does the whole family stay at Mary Lake?', 'Every year Nana and her entire family cram into the same ___.'],
+      answer: 'the same cottage', wrong: ['a big hotel', 'a tent', 'the diving raft'] },
+    { id: 'a7', part: 'A', source: 'Chapter 1',
+      sentence: ['How long has Nana been coming to the cottage?'],
+      answer: 'since before Mom was born', wrong: ['since last year', 'since Olivia was seven', 'for the first time this year'] },
+    { id: 'a8', part: 'A', source: 'Chapter 1',
+      sentence: ['When did Olivia come to Mary Lake for the first time?'],
+      answer: 'when she was just a baby', wrong: ['when she was seven', 'last year', 'this summer'] },
+
+    // ── B：家族的傳統（第 11–16 句）──
+    { id: 'b1', part: 'B', source: 'Chapter 1',
+      sentence: ['What did the family have many of?', 'Her family had many, many ___.'],
+      answer: 'traditions', wrong: ['cottages', 'rafts', 'boats'] },
+    { id: 'b2', part: 'B', source: 'Chapter 1',
+      sentence: ['What did they eat by the campfire at night?'],
+      answer: 'marshmallows', wrong: ['sugar cereal', 'ice cream', 'fish'] },
+    { id: 'b3', part: 'B', source: 'Chapter 1', lemma: 'general',
+      sentence: ['Where did they walk every day for ice cream?'],
+      answer: 'to the general store', wrong: ['to the cottage', 'to the diving raft', 'to the campfire'] },
+    { id: 'b4', part: 'B', source: 'Chapter 1',
+      sentence: ['Where did the family sit during the day?'],
+      answer: 'on the dock, with their chairs facing one another', wrong: ['on the raft', 'in the general store', 'by the campfire'] },
+    { id: 'b5', part: 'B', source: 'Chapter 1',
+      sentence: ['What did the family do every night?'],
+      answer: 'looked at the stars and played card games', wrong: ['swam to the raft', 'walked to the store', 'took swimming lessons'] },
+    { id: 'b6', part: 'B', source: 'Chapter 1',
+      sentence: ['What special drink were Olivia and Sam allowed to have?'],
+      answer: 'soda', wrong: ['coffee', 'hot chocolate', 'juice'] },
+    { id: 'b7', part: 'B', source: 'Chapter 1',
+      sentence: ['Why were the special foods special?'],
+      answer: "They weren't allowed to eat them at home.", wrong: ['Nana made them.', 'They were very healthy.', 'They came from the lake.'] },
+
+    // ── C：還不能游到浮台（第 17–22 句）──
+    { id: 'c1', part: 'C', source: 'Chapter 1',
+      sentence: ['What did everyone do to cool off?', 'Where did everyone swim to cool off?'],
+      answer: 'swim out to the diving raft', wrong: ['eat ice cream', 'sit on the dock', 'drink soda'] },
+    { id: 'c2', part: 'C', source: 'Chapter 1',
+      sentence: ['Where is the diving raft?'],
+      answer: 'near the middle of the lake', wrong: ['next to the dock', 'behind the cottage', 'at the general store'] },
+    { id: 'c3', part: 'C', source: 'Chapter 1',
+      sentence: ['How old is Olivia?'],
+      answer: 'seven years old', wrong: ['five years old', 'ten years old', 'just a baby'] },
+    { id: 'c4', part: 'C', source: 'Chapter 1',
+      sentence: ['When did Olivia learn how to swim?'],
+      answer: 'last year', wrong: ['this year', 'when she was a baby', 'yesterday'] },
+    { id: 'c5', part: 'C', source: 'Chapter 1',
+      sentence: ['Last year, why did Dad say Olivia could not swim to the raft?', 'What did Dad say last year?'],
+      answer: 'She was not a strong enough swimmer yet.', wrong: ['The water was too cold.', 'She was too old.', 'The raft was broken.'] },
+    { id: 'c6', part: 'C', source: 'Chapter 1', lemma: 'beg',
+      sentence: ['What did Olivia do when Dad said no last year?'],
+      answer: 'She cried and begged.', wrong: ['She laughed.', 'She swam anyway.', 'She went to sleep.'] },
+    { id: 'c7', part: 'C', source: 'Chapter 1', lemma: 'lesson',
+      sentence: ['What did Dad say Olivia needed before she tried?', 'Dad said maybe next year, after a few more ___.'],
+      answer: 'a few more swimming lessons', wrong: ['a new swimsuit', 'more sunscreen', 'a bigger raft'] },
+
+    // ── D：今年準備好了（第 23–33 句，Chapter 2）──
+    { id: 'd1', part: 'D', source: 'Chapter 2', lemma: 'excited',
+      sentence: ['How did Olivia feel at breakfast this year?', 'Olivia said, "I\'m so ___, Nana!"'],
+      answer: 'excited', wrong: ['sleepy', 'angry', 'bored'] },
+    { id: 'd2', part: 'D', source: 'Chapter 2',
+      sentence: ['What did Olivia have to wear to swim to the raft?', 'Dad said she can try if she wears her ___.'],
+      answer: 'her life jacket', wrong: ['her sunscreen', 'a hat', 'her swimming goggles'] },
+    { id: 'd3', part: 'D', source: 'Chapter 2',
+      sentence: ['Who said she would swim beside Olivia?', 'Who would swim next to Olivia, just in case?'],
+      answer: 'Mom', wrong: ['Dad', 'Sam', 'Nana'] },
+    { id: 'd4', part: 'D', source: 'Chapter 2',
+      sentence: ['What did the grown-ups bring down to the dock?'],
+      answer: 'their coffees', wrong: ['their water bottles', 'sugar cereal', 'board games'] },
+    { id: 'd5', part: 'D', source: 'Chapter 2', lemma: 'nervously',
+      sentence: ['How did Olivia walk up and down the beach?', 'Olivia paced ___ up and down the tiny beach.'],
+      answer: 'nervously', wrong: ['happily', 'slowly', 'sleepily'] },
+    { id: 'd6', part: 'D', source: 'Chapter 2',
+      sentence: ['Who was ready with cameras?'],
+      answer: 'Nana, Auntie Jan, and Auntie Pat', wrong: ['Mom and Dad', 'Sam and Dad', 'the swimming teacher'] },
+    { id: 'd7', part: 'D', source: 'Chapter 2', lemma: 'exclaim',
+      sentence: ['How did Olivia answer, "Yes, I\'m ready!"?', '"Yes, I\'m ready!" Olivia ___.'],
+      answer: 'She exclaimed it.', wrong: ['She whispered it.', 'She cried it.', 'She sang it.'] },
+
+    // ── E：水好冰，好害怕（第 34–40 句）──
+    { id: 'e1', part: 'E', source: 'Chapter 2', lemma: 'slip into',
+      sentence: ['How did Mom get into the water?'],
+      answer: 'She climbed down the ladder and slipped in.', wrong: ['She dived off the raft.', 'She jumped off the beach.', 'She took a boat.'] },
+    { id: 'e2', part: 'E', source: 'Chapter 2', lemma: 'gasp',
+      sentence: ['Why did Olivia gasp when she got in?', 'Olivia gasped. Why?'],
+      answer: 'The water was so cold.', wrong: ['She saw a fish.', 'She lost her life jacket.', 'Sam splashed her.'] },
+    { id: 'e3', part: 'E', source: 'Chapter 2',
+      sentence: ['What did Olivia do after she let go of the ladder?'],
+      answer: 'She started to tread water.', wrong: ['She swam to the raft.', 'She climbed back out.', 'She waved to Nana.'] },
+    { id: 'e4', part: 'E', source: 'Chapter 2',
+      sentence: ['When Olivia looked toward the raft, how did it seem?'],
+      answer: 'very far away', wrong: ['very close', 'very small', 'very cold'] },
+    { id: 'e5', part: 'E', source: 'Chapter 2', lemma: 'scared',
+      sentence: ['What did Olivia whisper to Mom?'],
+      answer: "I'm scared, Mom.", wrong: ['I love you, Mom.', "I'm ready, Mom.", "I'm hungry, Mom."] },
+    { id: 'e6', part: 'E', source: 'Chapter 2',
+      sentence: ['What did Mom say when Olivia felt scared?'],
+      answer: "You don't have to swim if you feel scared.", wrong: ['You have to swim now.', 'Go back to the cottage.', 'Keep going, we are almost there!'] },
+    { id: 'e7', part: 'E', source: 'Chapter 2',
+      sentence: ['At the end of Chapter 2, what was Olivia\'s problem?'],
+      answer: 'She did not know what to do.', wrong: ['She lost her camera.', 'She could not find Mom.', 'She was too hungry.'] },
+
+    // ── F：做出決定（第 41–52 句，Chapter 3）──
+    { id: 'f1', part: 'F', source: 'Chapter 3', lemma: 'decision',
+      sentence: ['After a long time, what had Olivia made?', 'After what felt like a long time, Olivia had made her ___.'],
+      answer: 'her decision', wrong: ['a sandcastle', 'a wish', 'a phone call'] },
+    { id: 'f2', part: 'F', source: 'Chapter 3',
+      sentence: ['Who was watching Olivia from the beach?'],
+      answer: 'Nana, the aunties, and even Sam', wrong: ['only Dad', 'nobody', 'her swimming teacher'] },
+    { id: 'f3', part: 'F', source: 'Chapter 3',
+      sentence: ['Why did Nana and the aunties have cameras and phones?'],
+      answer: 'to record this important moment', wrong: ['to call Dad', 'to take pictures of the stars', 'to play games'] },
+    { id: 'f4', part: 'F', source: 'Chapter 3', lemma: 'deep',
+      sentence: ['What did Olivia do before she pushed away from the dock?'],
+      answer: 'She took a deep breath.', wrong: ['She ate some cereal.', 'She put on sunscreen.', 'She said goodbye.'] },
+    { id: 'f5', part: 'F', source: 'Chapter 3',
+      sentence: ['How did Olivia swim first?', 'What did Olivia do as hard as she could?'],
+      answer: 'She dog-paddled.', wrong: ['She floated on her back.', 'She dived.', 'She walked.'] },
+    { id: 'f6', part: 'F', source: 'Chapter 3',
+      sentence: ['How did Olivia swim after that?'],
+      answer: 'with big strokes and strong kicks', wrong: ['with small, slow kicks', 'on a boat', 'holding the ladder'] },
+    { id: 'f7', part: 'F', source: 'Chapter 3',
+      sentence: ['When Olivia looked back at the dock, how did the people look?'],
+      answer: 'so small', wrong: ['very big', 'very angry', 'very wet'] },
+    { id: 'f8', part: 'F', source: 'Chapter 3', lemma: 'almost',
+      sentence: ['What did Mom call out from beside Olivia?'],
+      answer: "Keep going, sweetie. We're almost there!", wrong: ["You don't have to swim.", 'We\'d better head back.', "I'm so proud of you."] },
+
+    // ── G：抓到浮台了！（第 53–64 句）──
+    { id: 'g1', part: 'G', source: 'Chapter 3', lemma: 'worry',
+      sentence: ['Olivia gasped, "I\'m scared, Mom." What did Mom say?'],
+      answer: "I'm right next to you, baby. Don't worry!", wrong: ["Go back to the dock.", "Not this year, sweetie.", "You need more sunscreen."] },
+    { id: 'g2', part: 'G', source: 'Chapter 3', lemma: 'stretch',
+      sentence: ['What did Olivia do differently the next time?', 'This time she kicked even harder and ___ her arms even farther.'],
+      answer: 'She kicked harder and stretched her arms farther.', wrong: ['She stopped swimming.', 'She held on to Mom.', 'She swam back to the dock.'] },
+    { id: 'g3', part: 'G', source: 'Chapter 3',
+      sentence: ['How did Olivia\'s arms and legs feel?', 'Her arms and legs felt like ___.'],
+      answer: 'like jelly', wrong: ['like rocks', 'like ice', 'like feathers'] },
+    { id: 'g4', part: 'G', source: 'Chapter 3',
+      sentence: ['What happened when Olivia reached forward?'],
+      answer: 'She grabbed hold of the raft!', wrong: ['She grabbed the ladder.', 'She lost her life jacket.', 'She turned back.'] },
+    { id: 'g5', part: 'G', source: 'Chapter 3', lemma: 'cheer',
+      sentence: ['What did everyone do when Olivia grabbed the raft?'],
+      answer: 'Everyone cheered.', wrong: ['Everyone went to sleep.', 'Everyone laughed at her.', 'Everyone went home.'] },
+    { id: 'g6', part: 'G', source: 'Chapter 3', lemma: 'wave',
+      sentence: ['What did Olivia and Mom do on the raft?', 'On the raft, they ___ at Nana and the aunties.'],
+      answer: 'They waved at Nana and the aunties.', wrong: ['They took pictures.', 'They ate ice cream.', 'They played card games.'] },
+    { id: 'g7', part: 'G', source: 'Chapter 3', lemma: 'proud',
+      sentence: ['How did Olivia feel on the raft?', 'Olivia felt so ___.'],
+      answer: 'proud', wrong: ['scared', 'nervous', 'cold'] },
+
+    // ── H：永遠不會忘記（第 65–74 句）──
+    { id: 'h1', part: 'H', source: 'Chapter 3',
+      sentence: ['What did Olivia and Mom do on the raft for a long time?'],
+      answer: 'They sat and soaked up the sun.', wrong: ['They swam around the lake.', 'They played board games.', 'They walked to the store.'] },
+    { id: 'h2', part: 'H', source: 'Chapter 3', lemma: 'even though',
+      sentence: ['Why was Mom proud of Olivia?'],
+      answer: 'She decided to do something and did it, even though it was scary.',
+      wrong: ['She ate all her cereal.', 'She swam faster than Sam.', 'She did not get wet.'] },
+    { id: 'h3', part: 'H', source: 'Chapter 3', lemma: 'sunscreen',
+      sentence: ['What did Mom smell like?', 'Mom\'s skin was hot from the sun. What did she smell like?'],
+      answer: 'sunscreen', wrong: ['coffee', 'marshmallows', 'the campfire'] },
+    { id: 'h4', part: 'H', source: 'Chapter 3', lemma: 'forget',
+      sentence: ['What did Olivia know about this summer?', 'Olivia knew that she would never ___ this summer.'],
+      answer: 'She would never forget it.', wrong: ['It was boring.', 'It was too cold.', 'It was her last summer at the lake.'] },
+    { id: 'h5', part: 'H', source: 'Chapter 3',
+      sentence: ['How did Olivia and Mom get back to shore?'],
+      answer: 'They dived in and swam.', wrong: ['They took a boat.', 'Dad carried them.', 'They walked on the dock.'] },
+    { id: 'h6', part: 'H', source: 'Chapter 3',
+      sentence: ['On the way back, what did Olivia do differently?', 'What does "Olivia never looked back" tell us?'],
+      answer: 'She was not scared anymore.', wrong: ['She was more scared.', 'She was very hungry.', 'She forgot the way.'] },
+
+    // ── I：讀懂這個故事（角色、順序、寫實小說、主旨）──
+    { id: 'i1', part: 'I', source: 'Character',
+      sentence: ['How did Olivia change from the beginning to the end?', 'How were Olivia\'s feelings about swimming different at the end?'],
+      answer: 'At first she was scared, but at the end she felt proud and brave.',
+      wrong: ['At first she was proud, but at the end she was scared.', 'She was scared the whole time.', 'She did not change at all.'] },
+    { id: 'i2', part: 'I', source: 'Character',
+      sentence: ['Which words best describe Olivia?', 'In this story, Olivia is ___.'],
+      answer: 'brave and does not give up', wrong: ['lazy and bored', 'mean and rude', 'silly and sleepy'] },
+    { id: 'i3', part: 'I', source: 'Character',
+      sentence: ['Which word best describes Mom in this story?'],
+      answer: 'kind and helpful', wrong: ['angry', 'lazy', 'scary'] },
+    { id: 'i4', part: 'I', source: 'Sequence',
+      sentence: ['Which of these happened FIRST?'],
+      answer: 'Olivia ate sugar cereal.', wrong: ['Olivia grabbed the raft.', 'Everyone cheered.', 'Olivia rested her head on Mom\'s shoulder.'] },
+    { id: 'i5', part: 'I', source: 'Sequence',
+      sentence: ['What happened right after Olivia took a deep breath?'],
+      answer: 'She pushed herself away from the dock.', wrong: ['She climbed onto the raft.', 'She ate breakfast.', 'She put on sunscreen.'] },
+    { id: 'i6', part: 'I', source: 'Genre',
+      sentence: ['What kind of story is The Big Swim?', 'Why is this story realistic fiction?'],
+      answer: 'It could happen in real life, but it is made up.', wrong: ['It has talking animals.', 'It teaches facts about lakes.', 'It is a true story about the writer.'] },
+    { id: 'i7', part: 'I', source: 'Theme',
+      sentence: ['What lesson can we learn from this story?', 'What is the big idea of this story?'],
+      answer: 'You can do hard things even when you feel scared.', wrong: ['Always eat sugar cereal.', 'Never swim in a lake.', 'Stay on the dock if you are scared.'] },
+  ]
+});
+</script>
+<script src="./version.js"></script>
+<script src="./menu.js"></script>
+</body>
+</html>
