@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>What's in the Egg, Little Pip? 閱讀測驗</title>
+<link rel="icon" href="icon-192.png">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-database-compat.js"></script>
+<script src="./firebase-config.js"></script>
+<script src="./mastery.js"></script>
+<script src="./rewards.js"></script>
+<script src="./cloze_quiz.js"></script>
+</head>
+<body>
+<script>
+// What's in the Egg, Little Pip?（Karma Wilson，myView 2.1 p.343–365，FET Wk 15–16）的閱讀測驗。
+// 課文學習頁是 lesson_little_pip.html（段落編號 1–63 和這裡的頁碼都照課本）。
+//
+// 題庫模式，和 You Can't Climb a Cactus 一樣：八段，每次各段輪流抽，湊 10 題；
+// 考過的題目下次先不出。很多題有兩種問法，誘答從三、四個裡隨機挑兩個。
+//
+// A–G 照故事順序；H 考課本這一課的閱讀重點（Describe and Understand Characters、
+// Make Inferences、fiction 的特徵、順序），還有單元問題「動物的行為怎麼保護寶寶」。
+// 答案都能在課文裡找到依據；誘答盡量用課文別處真的出現過的東西，不能靠「看起來合理」猜。
+// lemma 只標在答案剛好是 FET Wk 15／16 拼字單字的題目（跑 tools/check_mastery_keys.js 檢查）。
+startClozeQuiz({
+  title: "閱讀測驗 — What's in the Egg, Little Pip?",
+  subtitle: 'Karma Wilson ・ myView p.343–365 ・ 每次 10 題，題目會換',
+  accent: '#3949AB',
+  instr: '讀完課文再作答。答案都在課文裡。',
+  poolKey: 'fet_pip',
+  count: 10,
+  pool: [
+    // ── A：蛋來了（第 1–7 段，p.344–346）──
+    { id: 'a1', part: 'A', source: 'p.344', lemma: 'oval',
+      sentence: ['What shape was the Egg?', 'The story calls the Egg a large, white ___.'],
+      answer: 'oval', wrong: ['circle', 'square', 'star'] },
+    { id: 'a2', part: 'A', source: 'p.344',
+      sentence: ['Where was the Egg resting at the beginning?', 'Where did Mama keep the Egg?'],
+      answer: "on Mama's feet", wrong: ['in a pebbly nest', 'on the ice', "on Pip's back"] },
+    { id: 'a3', part: 'A', source: 'p.344',
+      sentence: ['Why was Pip a little sad about where the Egg was?', "Why couldn't Pip sleep in her old spot?"],
+      answer: 'She used to sleep there, but now there was no room for her.',
+      wrong: ['The Egg was too cold.', 'Papa told her to go away.', 'She wanted to sleep on the ice.'] },
+    { id: 'a4', part: 'A', source: 'p.344',
+      sentence: ['Mama and Papa asked, "What do you think, Little Pip?" What did Pip do?'],
+      answer: "She shrugged. She wasn't sure.",
+      wrong: ['She sang a happy song.', 'She hugged the Egg.', 'She ran to find Merry.'] },
+    { id: 'a5', part: 'A', source: 'p.345',
+      sentence: ['When did Mama and Papa show Pip the Egg?'],
+      answer: 'yesterday morning', wrong: ['one bright, sunny day', 'during a storm', 'at the beach'] },
+    { id: 'a6', part: 'A', source: 'p.345',
+      sentence: ['In their song, what did Mama and Papa say the Egg would be for Pip?'],
+      answer: 'a sister or brother', wrong: ['a best friend', 'a new toy', 'a new nest'] },
+    { id: 'a7', part: 'A', source: 'p.346', lemma: 'frown',
+      sentence: ['What did Pip do when she looked at the Egg?', 'How did Pip show she did not like the Egg?'],
+      answer: 'She frowned.', wrong: ['She smiled.', 'She gasped.', 'She waved.'] },
+    { id: 'a8', part: 'A', source: 'p.346',
+      sentence: ['What did Pip say about her family?', 'Pip said, "Our family is just right. That old Egg can\'t ___."'],
+      answer: 'make it better', wrong: ['keep it warm', 'go fishing', 'slide on the ice'] },
+
+    // ── B：媽媽去捕魚（第 8–15 段，p.347–350）──
+    { id: 'b1', part: 'B', source: 'p.347',
+      sentence: ['Where did Mama put the Egg when it was Papa\'s turn?'],
+      answer: "on Papa's feet", wrong: ["on Pip's feet", 'in the water', 'behind a rock'] },
+    { id: 'b2', part: 'B', source: 'p.347',
+      sentence: ['Why did Mama have to leave?', 'Where was Mama going?'],
+      answer: 'to go fish and bring food', wrong: ['to find Merry', 'to slide on the ice', 'to look for a new egg'] },
+    { id: 'b3', part: 'B', source: 'p.347',
+      sentence: ['Why must somebody always be with the Egg?'],
+      answer: 'to keep it warm', wrong: ['to sing to it', 'to stop it from rolling to the beach', 'to count the days'] },
+    { id: 'b4', part: 'B', source: 'p.347',
+      sentence: ['How did Mama and Papa take care of the Egg?', 'What was the plan for Mama and Papa?'],
+      answer: 'They took turns: one fished while the other watched the Egg.',
+      wrong: ['They both went fishing together.', 'Pip watched the Egg all by herself.', 'Merry watched the Egg for them.'] },
+    { id: 'b5', part: 'B', source: 'p.348',
+      sentence: ['Pip asked, "Can I go with you?" What did Mama say?'],
+      answer: 'Stay and help Papa keep the Egg warm and safe.',
+      wrong: ['Yes, come fishing with me.', 'Go and play with Merry.', 'Go to sleep.'] },
+    { id: 'b6', part: 'B', source: 'p.349',
+      sentence: ['Why did Pip think she could not help?', 'Pip sighed. What did she say?'],
+      answer: "I'm too little to help. I'm still your baby.",
+      wrong: ["I'm too tired to help.", "I'm scared of the Egg.", "I'm too hungry to help."] },
+    { id: 'b7', part: 'B', source: 'p.349',
+      sentence: ['What did Mama tell Pip about growing up?'],
+      answer: "She is big enough to help, but she will always be their baby.",
+      wrong: ['She is too little to help.', 'She is not their baby anymore.', 'She must go fishing by herself.'] },
+    { id: 'b8', part: 'B', source: 'p.350', lemma: 'waddle',
+      sentence: ['How did Mama walk away?', 'Pip watched her mama ___ away.'],
+      answer: 'waddle', wrong: ['fly', 'swim', 'slide'] },
+    { id: 'b9', part: 'B', source: 'p.350',
+      sentence: ['How did Pip feel when Mama left?', 'What slipped down Pip\'s cheek?'],
+      answer: 'sad — a tear slipped down her cheek', wrong: ['happy — she laughed', 'angry — she stamped her foot', 'scared — she hid behind Papa'] },
+
+    // ── C：和爸爸顧蛋（第 16–26 段，p.351–353）──
+    { id: 'c1', part: 'C', source: 'p.351', lemma: 'slide',
+      sentence: ['What did Pip want to do with Papa?', 'Pip chirped, "Papa, let\'s ___ on the ice."'],
+      answer: 'slide on the ice', wrong: ['go fishing', 'sing a song', 'go to the beach'] },
+    { id: 'c2', part: 'C', source: 'p.351',
+      sentence: ["Why couldn't Papa play with Pip?"],
+      answer: 'He could not leave the Egg.', wrong: ['He was too tired.', 'He had to go fishing.', 'It was storming.'] },
+    { id: 'c3', part: 'C', source: 'p.351',
+      sentence: ['Could Papa leave the Egg for a minute?', 'How long could Papa leave the Egg?'],
+      answer: 'Not even for a second.', wrong: ['Yes, for a minute.', 'Only for one day.', 'Only when the sun is out.'] },
+    { id: 'c4', part: 'C', source: 'p.351',
+      sentence: ['Pip asked, "But isn\'t it boring?" What did Papa say?'],
+      answer: 'A little.', wrong: ['Not at all!', 'Yes, very boring.', 'I like it best.'] },
+    { id: 'c5', part: 'C', source: 'p.351',
+      sentence: ['Why does Papa keep the Egg warm?', 'Papa said, "That\'s what ___ do."'],
+      answer: "That's what families do.", wrong: ['Mama told him to.', 'He has nothing else to do.', 'He likes the cold.'] },
+    { id: 'c6', part: 'C', source: 'p.351',
+      sentence: ['What did Papa tell Pip about when she was an egg?'],
+      answer: 'He did the same for her.', wrong: ['She was a very big egg.', 'She cracked in a storm.', 'Merry watched her.'] },
+    { id: 'c7', part: 'C', source: 'p.352',
+      sentence: ['What did Pip think about the Egg?', 'Pip thought, "I should be ___!"'],
+      answer: 'I should be enough!', wrong: ['I should go fishing!', 'I should be bigger!', 'I should sing louder!'] },
+    { id: 'c8', part: 'C', source: 'p.353',
+      sentence: ['In her sad song, what did Pip sing?'],
+      answer: 'Nobody cares about me.', wrong: ['You make our family just right.', 'What a wonderful, glorious sight.', 'Little brother, I name you Sam.'] },
+
+    // ── D：和 Merry 去溜冰（第 27–33 段，p.353–355）──
+    { id: 'd1', part: 'D', source: 'p.353',
+      sentence: ['Who is Merry?', 'Who did Pip go to find?'],
+      answer: "Pip's best friend", wrong: ["Pip's sister", "Pip's mama", 'a big bird'] },
+    { id: 'd2', part: 'D', source: 'p.353', lemma: 'alone',
+      sentence: ['Why did Pip go to look for Merry?'],
+      answer: 'She felt so all alone.', wrong: ['She was hungry.', 'Papa told her to.', 'She saw a storm.'] },
+    { id: 'd3', part: 'D', source: 'p.353', lemma: 'cheerful',
+      sentence: ['How was Merry different that day?', 'Merry did not seem her usual ___ self.'],
+      answer: 'cheerful', wrong: ['sleepy', 'hungry', 'little'] },
+    { id: 'd4', part: 'D', source: 'p.354',
+      sentence: ['What was the same about Merry and Pip?', 'Why was Merry not happy?'],
+      answer: 'Her family had an egg too.', wrong: ['She lost her mama.', 'She was cold.', 'She could not slide.'] },
+    { id: 'd5', part: 'D', source: 'p.354',
+      sentence: ['What did Merry say about the Egg?'],
+      answer: 'It just sits there and does nothing.', wrong: ['It is lovely.', 'It is too small.', 'It makes her family just right.'] },
+    { id: 'd6', part: 'D', source: 'p.354', lemma: 'forget',
+      sentence: ['What did Pip want to do about the Eggs?', 'Pip said, "I want to ___ about the Eggs."'],
+      answer: 'forget about them', wrong: ['sing about them', 'help them', 'look at them'] },
+    { id: 'd7', part: 'D', source: 'p.355',
+      sentence: ['While they were sliding, what did they not think about?'],
+      answer: 'the Eggs', wrong: ['the ice', 'the fish', 'the storm'] },
+
+    // ── E：暴風雪來了（第 34–44 段，p.356–359）──
+    { id: 'e1', part: 'E', source: 'p.356', lemma: 'storm',
+      sentence: ['What happened while Pip and Merry were sliding?', 'The sun disappeared behind a thick, black cloud. What was coming?'],
+      answer: 'a storm', wrong: ['the night', 'a flock of birds', 'Mama'] },
+    { id: 'e2', part: 'E', source: 'p.356',
+      sentence: ['What did Merry say when the storm came?'],
+      answer: "We're too little. We can't!", wrong: ['Let\'s slide!', 'I want to go fishing.', 'I want to forget about the Eggs.'] },
+    { id: 'e3', part: 'E', source: 'p.357',
+      sentence: ['Pip ruffled her feathers and puffed out her chest. This shows she felt ___.'],
+      answer: 'brave', wrong: ['sleepy', 'silly', 'cold'] },
+    { id: 'e4', part: 'E', source: 'p.357',
+      sentence: ['What did Pip remember that Mama said?', 'Why did Pip say they had to go home?'],
+      answer: "She is big enough to help the Egg.", wrong: ['She is too little to help.', 'The Egg can keep itself warm.', 'Papa will bring fish.'] },
+    { id: 'e5', part: 'E', source: 'p.357', lemma: 'race',
+      sentence: ['How did Pip and Merry get home?', 'They ___ the cloud all the way home.'],
+      answer: 'They raced the cloud all the way home.', wrong: ['They slid all the way home.', 'They swam home.', 'Mama carried them home.'] },
+    { id: 'e6', part: 'E', source: 'p.358',
+      sentence: ['What started to fall when they reached camp?'],
+      answer: 'frozen sleet', wrong: ['warm rain', 'fish', 'feathers'] },
+    { id: 'e7', part: 'E', source: 'p.358', lemma: 'shield',
+      sentence: ['How did Pip help during the storm?', 'What did Pip do at camp?'],
+      answer: 'She snuggled against Papa to shield the Egg.', wrong: ['She went fishing.', 'She hid with Merry.', 'She slid on the ice.'] },
+    { id: 'e8', part: 'E', source: 'p.358–359', lemma: 'huddle',
+      sentence: ['What did Pip and Papa do in the storm?', 'There they ___, and there they waited.'],
+      answer: 'They huddled and waited.', wrong: ['They sang and danced.', 'They ran to the beach.', 'They went to sleep.'] },
+
+    // ── F：蛋裂開了（第 45–55 段，p.360–363）──
+    { id: 'f1', part: 'F', source: 'p.360',
+      sentence: ['After the storm, who came back?', 'Who finally returned?'],
+      answer: 'Mama', wrong: ['Merry', 'Sam', 'a flock of birds'] },
+    { id: 'f2', part: 'F', source: 'p.360',
+      sentence: ["Pip's tummy growled. What does that tell us?", 'Why was Pip glad to eat the fish?'],
+      answer: 'Pip was hungry.', wrong: ['Pip was sick.', 'Pip was sleepy.', 'Pip was angry.'] },
+    { id: 'f3', part: 'F', source: 'p.361',
+      sentence: ['How long did the family huddle around the Egg?'],
+      answer: 'for many weeks', wrong: ['for one minute', 'for one day', 'for a year'] },
+    { id: 'f4', part: 'F', source: 'p.361',
+      sentence: ['Mama and Papa took turns fishing. Who ALWAYS stayed with the Egg?'],
+      answer: 'Pip', wrong: ['Merry', 'Sam', 'nobody'] },
+    { id: 'f5', part: 'F', source: 'p.362',
+      sentence: ['What sound did the Egg make?'],
+      answer: 'CHIP, CHIP, CRACK', wrong: ['WHOOP! WHISH! WHEEE!', 'squawk, squawk', 'growl, growl'] },
+    { id: 'f6', part: 'F', source: 'p.362', lemma: 'broken',
+      sentence: ['When the Egg cracked, what did Pip think at first?', 'Why did Pip bury her head in Papa\'s chest?'],
+      answer: 'She thought the Egg was broken and all their work was for nothing.',
+      wrong: ['She thought it was a storm.', 'She thought Mama was home.', 'She thought it was time to slide.'] },
+    { id: 'f7', part: 'F', source: 'p.363', lemma: 'chick',
+      sentence: ['What was in the Egg?', "What's in the Egg, Little Pip?"],
+      answer: 'a penguin chick', wrong: ['a fish', 'a pebble', 'nothing'] },
+    { id: 'f8', part: 'F', source: 'p.363', lemma: 'gasp',
+      sentence: ['What did Pip do when she saw that the Egg was gone?', 'Pip ___. The Egg was gone.'],
+      answer: 'She gasped.', wrong: ['She frowned.', 'She went to sleep.', 'She sighed.'] },
+    { id: 'f9', part: 'F', source: 'p.363',
+      sentence: ['Is the chick a boy or a girl?', 'Papa said, "Little Pip, meet your ___."'],
+      answer: 'a boy — her brother', wrong: ['a girl — her sister', 'her cousin', 'her friend'] },
+
+    // ── G：一家人剛剛好（第 56–63 段，p.364–365）──
+    { id: 'g2', part: 'G', source: 'p.364', lemma: 'flock',
+      sentence: ['What did Pip see coming back from fishing?', 'Pip saw a ___ of penguins just back from fishing.'],
+      answer: 'a flock of penguins', wrong: ['a black cloud', 'a big fish', 'a broken egg'] },
+    { id: 'g3', part: 'G', source: 'p.364', lemma: 'sigh',
+      sentence: ['How did Mama feel when she saw the chick?', 'Mama ___ with happiness.'],
+      answer: 'She sighed with happiness.', wrong: ['She frowned.', 'She was angry.', 'She was scared.'] },
+    { id: 'g4', part: 'G', source: 'p.364',
+      sentence: ['What did Mama say about the new chick?'],
+      answer: 'He looks just like Pip when she was a baby.', wrong: ['He is too small.', 'He looks like Papa.', 'He looks like Merry.'] },
+    { id: 'g5', part: 'G', source: 'p.365',
+      sentence: ['What did Pip name her brother?'],
+      answer: 'Sam', wrong: ['Merry', 'Pip', 'Papa'] },
+    { id: 'g6', part: 'G', source: 'p.365',
+      sentence: ['At the end, what did Pip sing to her brother?'],
+      answer: 'You make our family just right.', wrong: ['Nobody cares about me.', 'I liked it best before the Egg.', "That old Egg can't make it better."] },
+    { id: 'g7', part: 'G', source: 'p.365',
+      sentence: ['How did Merry feel at the end?'],
+      answer: 'happy — she had a huge smile', wrong: ['sad — she cried', 'angry — she stamped her foot', 'scared — she hid'] },
+    { id: 'g8', part: 'G', source: 'p.365',
+      sentence: ['What did Pip see all the penguin families doing at the end?'],
+      answer: 'snuggling new chicks in their pebbly nests', wrong: ['sliding on the ice', 'running from a storm', 'swimming in the sea'] },
+
+    // ── H：閱讀重點（角色、推論、順序、小說、單元問題）──
+    { id: 'h1', part: 'H', source: 'Character',
+      sentence: ['How did Pip change from the beginning to the end of the story?', "How were Pip's feelings about the Egg different at the end?"],
+      answer: 'At first she did not want the Egg, but at the end she loved her brother.',
+      wrong: ['At first she loved the Egg, but at the end she was sad.', 'She was afraid of the Egg the whole time.', 'She did not change at all.'] },
+    { id: 'h2', part: 'H', source: 'Character',
+      sentence: ['At the beginning, why did Pip not like the Egg?'],
+      answer: 'She thought Mama and Papa only cared about the Egg.',
+      wrong: ['The Egg was too heavy.', 'She was afraid it would crack.', 'Merry told her eggs are bad.'] },
+    { id: 'h3', part: 'H', source: 'Character',
+      sentence: ['Which word best describes Pip in the storm?', 'In the storm, Pip was ___.'],
+      answer: 'brave and helpful', wrong: ['lazy and sleepy', 'scared and selfish', 'silly and loud'] },
+    { id: 'h4', part: 'H', source: 'Inference',
+      sentence: ['Why did Pip run home in the storm?'],
+      answer: 'She knew the Egg had to be kept warm.', wrong: ['She wanted to eat fish.', 'She was tired of Merry.', 'Papa called her.'] },
+    { id: 'h5', part: 'H', source: 'Sequence',
+      sentence: ['Which of these happened FIRST?'],
+      answer: 'Mama went fishing.', wrong: ['The storm came.', 'Pip named her brother Sam.', 'The Egg cracked.'] },
+    { id: 'h6', part: 'H', source: 'Sequence',
+      sentence: ['What happened right after the sun disappeared behind a cloud?'],
+      answer: 'Pip and Merry ran home.', wrong: ['The Egg cracked.', 'Mama came home.', 'Pip and Merry went sliding.'] },
+    { id: 'h7', part: 'H', source: 'Fiction',
+      sentence: ['How do we know this story is fiction?', 'What makes this story fiction?'],
+      answer: 'The penguins talk and sing like people.', wrong: ['It has real photos.', 'It tells true facts only.', 'It has a map.'] },
+    { id: 'h8', part: 'H', source: 'Weekly Question',
+      sentence: ['How do penguin parents keep their egg safe?', 'What do penguin parents do to keep their egg warm?'],
+      answer: 'They take turns keeping the egg warm on their feet.',
+      wrong: ['They leave the egg on the ice.', 'They put the egg in the water.', 'They bury the egg in the sand.'] },
+  ]
+});
+</script>
+<script src="./version.js"></script>
+<script src="./menu.js"></script>
+</body>
+</html>

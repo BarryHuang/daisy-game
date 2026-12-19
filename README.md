@@ -784,6 +784,12 @@ startClozeQuiz({
 CSS 的 `none` —— 畫面整片空白，而且**測試如果只檢查 `style.display` 會驗不出來**
 （行內屬性是 `''`，確實不等於 `'none'`）。要用 `getComputedStyle()`。
 
+## FET 閱讀測驗（`daisy_fet_read_cactus.html`、`daisy_fet_read_pip.html`）
+
+`cloze_quiz.js` 的題庫模式：每課分段出題（Little Pip 是 A–G 照故事、H 考角色／推論／順序／fiction／單元問題，
+共 64 題），每次各段輪流抽 10 題，考過的先不出，約六次輪完一圈。答案都在課文裡，誘答用課文別處真的出現過的內容。
+`lemma` 只標在答案剛好是該週拼字單字的題目。
+
 ## Phonics 發音練習（`daisy_phonics_ie.html`）
 
 FET Phonics Week 13 Vowel Digraph **ie**（考前練習）：ie 大多唸 long e（field、piece），
