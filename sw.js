@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daisy-20261225-1156';
+const CACHE_NAME = 'daisy-20261226-1655';
 
 const LOCAL_ASSETS = [
   './',
@@ -96,6 +96,7 @@ const LOCAL_ASSETS = [
   './daisy_cet_cloze.html',
   './daisy_cet_dictation.html',
   './daisy_phonics_ie.html',
+  './daisy_irregular_past.html',
   './passage_cloze.js',
   './daisy_cet_wk1.html',
   './daisy_cet_wk3.html',
