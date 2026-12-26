@@ -51,7 +51,7 @@ SAMPLE_TEXT = ("Hi Daisy! Let's read the story together. "
                "Arnold watches the small buds grow on his apple tree.")
 
 LESSON_PAGES = ['lesson_dancing_around.html', 'lesson_home_prairie.html']   # 媽媽做的打包檔
-PHONICS_PAGES = ['daisy_phonics_ie.html']                                  # 發音練習頁：單字和例句在 <script id="phonics-data"> 的 JSON
+PHONICS_PAGES = ['daisy_phonics_ie.html', 'daisy_irregular_past.html']                                  # 發音練習頁：單字和例句在 <script id="phonics-data"> 的 JSON
 MYON_PAGES = []   # 媽媽做的 myON 單檔頁（Stars, Planets 已轉成 tools/lessons/stars.py，不再從頁面撈）
 EXTRA_TEXTS = ["Hi Daisy! Let's read the story together.",                  # 選單的「試聽」
                "Welcome to the prairie! Let's explore together."]           # Prairie 頁的「試聽」

@@ -790,6 +790,15 @@ CSS 的 `none` —— 畫面整片空白，而且**測試如果只檢查 `style.
 共 64 題；The Big Swim 是 A–H 照課文學習頁八段、I 考角色／順序／寫實小說／主旨，共 64 題），每次各段輪流抽 10 題，考過的先不出，約六次輪完一圈。答案都在課文裡，誘答用課文別處真的出現過的內容。
 `lemma` 只標在答案剛好是該週拼字單字的題目。
 
+## 不規則過去式（`daisy_irregular_past.html`）
+
+課本 Appendix E: Irregular Verb Forms（U3-3）的 20 個動詞（be → was/were … win → won，和老師 Wordwall 配對同一組）。
+五種模式：📘 對照表（點一行聽現在式＋過去式）、🔗 配對（一次 5 組，四組配完）、✅ 選選看（一半直接問、一半填句子）、
+✍️ 拼拼看（句子裡把括號的動詞改成過去式拼出來）、🎮 火車遊戲（火車載著現在式開過來，開走前裝上正確的過去式木箱，
+越來越快，三顆愛心，每 3 節車廂換 1 金幣，最佳紀錄存在 `daisy_irr_best`）。錯誤選項都是小朋友最常犯的「加 -ed」（eated、goed）。
+
+由 `tools/phonics/build_irregular.py`＋`irregular_template.html` 產生；例句和音檔跟 ie 頁一樣由 `build_audio.py` 的 `PHONICS_PAGES` 撈。
+
 ## Phonics 發音練習（`daisy_phonics_ie.html`）
 
 FET Phonics Week 13 Vowel Digraph **ie**（考前練習）：ie 大多唸 long e（field、piece），
