@@ -68,6 +68,15 @@
             gap: 20px;
         }
 
+        /* ===== 分類標題：CET／FET／myON ===== */
+        .sec-head { display: flex; align-items: baseline; gap: 10px; margin: 14px 4px -6px; padding-bottom: 6px; border-bottom: 3px solid; }
+        .sec-head:first-child { margin-top: 0; }
+        .sec-title { font-size: 1.35rem; font-weight: 900; }
+        .sec-sub { font-size: 0.9rem; color: #777; }
+        .sec-cet  { border-color: #43a047; } .sec-cet .sec-title  { color: #2e7d32; }
+        .sec-fet  { border-color: #1e88e5; } .sec-fet .sec-title  { color: #1565c0; }
+        .sec-myon { border-color: #ff8f00; } .sec-myon .sec-title { color: #e65100; }
+
         /* ===== 小一課文（舊）：收起來，要用再打開 ===== */
         /* details 不一定吃 flex gap，卡片間距用 margin */
         .old-books .story-card + .story-card { margin-top: 20px; }
@@ -186,6 +195,70 @@
 
 <div class="cards-container">
 
+    <div class="sec-head sec-cet"><span class="sec-title">📗 CET</span><span class="sec-sub">期末考 1/7（四）閱讀範圍</span></div>
+
+    <a class="story-card" href="lesson_dancing_around.html">
+        <div class="card-stripe stripe-orange"></div>
+        <div class="card-body">
+            <div class="card-row-top">
+                <div class="card-emoji">💃</div>
+                <div class="card-meta">
+                    <div class="card-title">Dancing Around</div>
+                    <div class="card-author">Dance &amp; Music · 跳舞繞著走</div>
+                </div>
+            </div>
+            <div class="card-desc">Let's take a dance tour! 美國各地的舞蹈：hip-hop 和更多。逐句帶讀、可以唸給妳聽。</div>
+        </div>
+        <div class="card-btn btn-orange">開始上課 ▶</div>
+    </a>
+
+    <a class="story-card" href="lesson_big_swim.html">
+        <div class="card-stripe stripe-blue"></div>
+        <div class="card-body">
+            <div class="card-row-top">
+                <div class="card-emoji">🏊</div>
+                <div class="card-meta">
+                    <div class="card-title">The Big Swim</div>
+                    <div class="card-author">Rachelle Marsan · 游到浮台去！ · CET Wk 14–17</div>
+                </div>
+            </div>
+            <div class="card-desc">Olivia 好想游到湖中間的浮台，可是水好冰、浮台好遠……74 句逐句帶讀，CET 三十個單字都在裡面。</div>
+        </div>
+        <div class="card-btn btn-blue">開始上課 ▶</div>
+    </a>
+
+    <div class="sec-head sec-fet"><span class="sec-title">📘 FET</span><span class="sec-sub">期末考 1/8（五）閱讀範圍</span></div>
+
+    <a class="story-card" href="lesson_home_prairie.html">
+        <div class="card-stripe stripe-green"></div>
+        <div class="card-body">
+            <div class="card-row-top">
+                <div class="card-emoji">🌾</div>
+                <div class="card-meta">
+                    <div class="card-title">A Home on the Prairie</div>
+                    <div class="card-author">草原上的家</div>
+                </div>
+            </div>
+            <div class="card-desc">Bison, prairie dogs, rattlesnakes… 草原上的動物和植物。看課本寫法和原形。</div>
+        </div>
+        <div class="card-btn btn-green">開始上課 ▶</div>
+    </a>
+
+    <a class="story-card" href="lesson_arnold_apple_tree.html">
+        <div class="card-stripe stripe-red"></div>
+        <div class="card-body">
+            <div class="card-row-top">
+                <div class="card-emoji">🍎</div>
+                <div class="card-meta">
+                    <div class="card-title">The Seasons of Arnold's Apple Tree</div>
+                    <div class="card-author">Gail Gibbons · 阿諾的蘋果樹四季 · FET Wk 13–14</div>
+                </div>
+            </div>
+            <div class="card-desc">春夏秋冬，阿諾和他的蘋果樹一起過一整年。37 句逐句帶讀，FET 二十個單字都在裡面。</div>
+        </div>
+        <div class="card-btn btn-red">開始上課 ▶</div>
+    </a>
+
     <a class="story-card" href="lesson_little_pip.html">
         <div class="card-stripe stripe-purple"></div>
         <div class="card-body">
@@ -200,6 +273,8 @@
         </div>
         <div class="card-btn btn-purple">開始上課 ▶</div>
     </a>
+
+    <div class="sec-head sec-myon"><span class="sec-title">📚 myON</span><span class="sec-sub">課外閱讀</span></div>
 
     <a class="story-card" href="lesson_leo_squeak.html">
         <div class="card-stripe stripe-orange"></div>
@@ -259,66 +334,6 @@
             <div class="card-desc">星座、地球自轉、為什麼有些星星比較亮、從地球看得到哪些行星。63 句逐句讀，可以搜尋英文、中文、注音。</div>
         </div>
         <div class="card-btn btn-purple">開始上課 ▶</div>
-    </a>
-
-    <a class="story-card" href="lesson_big_swim.html">
-        <div class="card-stripe stripe-blue"></div>
-        <div class="card-body">
-            <div class="card-row-top">
-                <div class="card-emoji">🏊</div>
-                <div class="card-meta">
-                    <div class="card-title">The Big Swim</div>
-                    <div class="card-author">Rachelle Marsan · 游到浮台去！ · CET Wk 14–17</div>
-                </div>
-            </div>
-            <div class="card-desc">Olivia 好想游到湖中間的浮台，可是水好冰、浮台好遠……74 句逐句帶讀，CET 三十個單字都在裡面。</div>
-        </div>
-        <div class="card-btn btn-blue">開始上課 ▶</div>
-    </a>
-
-    <a class="story-card" href="lesson_arnold_apple_tree.html">
-        <div class="card-stripe stripe-red"></div>
-        <div class="card-body">
-            <div class="card-row-top">
-                <div class="card-emoji">🍎</div>
-                <div class="card-meta">
-                    <div class="card-title">The Seasons of Arnold's Apple Tree</div>
-                    <div class="card-author">Gail Gibbons · 阿諾的蘋果樹四季 · FET Wk 13–14</div>
-                </div>
-            </div>
-            <div class="card-desc">春夏秋冬，阿諾和他的蘋果樹一起過一整年。37 句逐句帶讀，FET 二十個單字都在裡面。</div>
-        </div>
-        <div class="card-btn btn-red">開始上課 ▶</div>
-    </a>
-
-    <a class="story-card" href="lesson_dancing_around.html">
-        <div class="card-stripe stripe-orange"></div>
-        <div class="card-body">
-            <div class="card-row-top">
-                <div class="card-emoji">💃</div>
-                <div class="card-meta">
-                    <div class="card-title">Dancing Around</div>
-                    <div class="card-author">Dance &amp; Music · 跳舞繞著走</div>
-                </div>
-            </div>
-            <div class="card-desc">Let's take a dance tour! 美國各地的舞蹈：hip-hop 和更多。逐句帶讀、可以唸給妳聽。</div>
-        </div>
-        <div class="card-btn btn-orange">開始上課 ▶</div>
-    </a>
-
-    <a class="story-card" href="lesson_home_prairie.html">
-        <div class="card-stripe stripe-green"></div>
-        <div class="card-body">
-            <div class="card-row-top">
-                <div class="card-emoji">🌾</div>
-                <div class="card-meta">
-                    <div class="card-title">A Home on the Prairie</div>
-                    <div class="card-author">草原上的家</div>
-                </div>
-            </div>
-            <div class="card-desc">Bison, prairie dogs, rattlesnakes… 草原上的動物和植物。看課本寫法和原形。</div>
-        </div>
-        <div class="card-btn btn-green">開始上課 ▶</div>
     </a>
 
 </div>
