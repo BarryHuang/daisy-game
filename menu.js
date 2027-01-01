@@ -38,7 +38,7 @@ const MENU_GROUPS = [
   // 排到 Wk 20 —— 線性列下去不可能收斂。全部收進練習中心，以後加卷子
   // 只動那一頁的 PAPERS 表，選單不用改。
   { title: "練習與測驗", items: [
-    { href: "daisy_final_review.html", emoji: "🎓", name: "期末複習考", note: "4份模擬考・一頁複習卡" },
+    { href: "daisy_final_review.html", emoji: "🎓", name: "期末複習考", note: "5份模擬考・文法專門考・複習卡" },
     { href: "https://drive.google.com/drive/folders/1WLJUOOfStJMxpR8UzKmmBVWuR6zPU67L", emoji: "📖", name: "五課課文", note: "原始PDF・需登入家人帳號" },
     { href: "daisy_practice.html", emoji: "📝", name: "練習中心", note: "所有測驗・看每週進度" },
     { href: "daisy_mistakes.html", emoji: "📕", name: "錯題本", note: "答錯過的字集中重練" }
