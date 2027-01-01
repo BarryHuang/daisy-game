@@ -18,7 +18,7 @@ button{font:inherit;cursor:pointer}.tab{border:2px solid #ce93d8;background:#fff
 .why{display:none;background:#fff8e1;border-radius:12px;padding:10px 12px;line-height:1.55}.graded .why{display:block}
 .actions{position:sticky;bottom:12px;display:flex;gap:10px}.primary{flex:1;border:0;border-radius:16px;padding:16px;background:#7b1fa2;color:#fff;font-size:19px;font-weight:900;box-shadow:0 6px 18px #7b1fa255}
 .secondary{border:2px solid #7b1fa2;border-radius:16px;padding:14px;background:#fff;color:#7b1fa2;font-weight:900}
-#score{font-size:24px;font-weight:900;color:#6a1b9a}.review{display:none}.review.show{display:block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#score{font-size:24px;font-weight:900;color:#6a1b9a}.review{display:none}.review.show{display:block}body.review-mode .hero,body.review-mode #examCard{display:none!important}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .box{border:2px solid #f3e5f5;border-radius:16px;padding:14px;line-height:1.65}.box h3{margin:0 0 6px;color:#6a1b9a}.box ul{margin:6px 0;padding-left:20px}
 .small{color:#666;font-size:14px;line-height:1.6}@media(max-width:620px){.choices,.grid{grid-template-columns:1fr}.hero h1{font-size:25px}}
 @media print{body{padding:0;background:#fff}.hero,.tabs,.actions,#examCard{display:none!important}.review{display:block!important;box-shadow:none;margin:0}.card{padding:8px}}
@@ -204,14 +204,14 @@ Q("閱讀","In fall, Arnold's apples are _____.",["small and green","big, red, a
 Q("閱讀","Which sentence best describes Arnold's setting?",["It is always winter.","It changes with the seasons around his apple tree.","It is under the sea.","It is in a city school."],1,"場景隨蘋果樹四季改變。")
 ]}
 ];
-let cur=0,answers=[],graded=false;
+let cur=0,answers=[],graded=false,reviewMode=false;
 const tabs=document.getElementById('tabs'),qs=document.getElementById('questions');
 function renderTabs(){
- tabs.innerHTML=EXAMS.map((e,i)=>`<button class="tab ${i===cur?'active':''}" onclick="pick(${i})">${e.title.split('｜')[0]}<br><small>${e.title.split('｜')[1]}</small></button>`).join('')
- +`<button class="tab" onclick="toggleReview()">📌 一頁複習卡</button>`;
+ tabs.innerHTML=EXAMS.map((e,i)=>`<button class="tab ${!reviewMode&&i===cur?'active':''}" onclick="pick(${i})">${e.title.split('｜')[0]}<br><small>${e.title.split('｜')[1]}</small></button>`).join('')
+ +`<button class="tab ${reviewMode?'active':''}" onclick="toggleReview()">📌 一頁複習卡</button>`;
 }
-function pick(i){cur=i;answers=Array(EXAMS[i].questions.length).fill(null);graded=false;document.getElementById('reviewCard').classList.remove('show');render();}
-function toggleReview(){document.getElementById('reviewCard').classList.toggle('show');window.scrollTo({top:document.getElementById('reviewCard').offsetTop-70,behavior:'smooth'});}
+function pick(i){cur=i;reviewMode=false;document.body.classList.remove('review-mode');answers=Array(EXAMS[i].questions.length).fill(null);graded=false;document.getElementById('reviewCard').classList.remove('show');render();}
+function toggleReview(){reviewMode=true;document.body.classList.add('review-mode');document.getElementById('reviewCard').classList.add('show');render(false);window.scrollTo({top:0,behavior:'smooth'});}
 function choose(qi,ci){if(graded)return;answers[qi]=ci;render(false);}
 function render(scroll=true){
  renderTabs();const e=EXAMS[cur];
