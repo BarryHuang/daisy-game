@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daisy 期末複習考</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Noto Sans TC","PingFang TC",sans-serif;background:#fff7e6;color:#263238;padding:64px 14px 90px}
+.wrap{max-width:820px;margin:auto}.hero{background:linear-gradient(135deg,#7b1fa2,#ec407a);color:#fff;border-radius:24px;padding:24px;box-shadow:0 8px 24px #7b1fa233}
+.hero h1{margin:0 0 8px;font-size:30px}.hero p{margin:4px 0;line-height:1.55}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+button{font:inherit;cursor:pointer}.tab{border:2px solid #ce93d8;background:#fff;color:#6a1b9a;border-radius:999px;padding:10px 14px;font-weight:800}
+.tab.active{background:#7b1fa2;color:#fff}.card{background:#fff;border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 4px 16px #0001}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#666}.q{border-top:2px dashed #f3e5f5;padding:18px 0}.q:first-of-type{border-top:0}
+.sec{display:inline-block;background:#f3e5f5;color:#6a1b9a;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800}
+.qtext{font-size:19px;line-height:1.55;font-weight:700;margin:10px 0}.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.choice{text-align:left;border:2px solid #e0e0e0;background:#fafafa;border-radius:14px;padding:12px;font-size:17px}.choice.sel{border-color:#7b1fa2;background:#f3e5f5}
+.choice.right{border-color:#2e7d32;background:#e8f5e9}.choice.wrong{border-color:#c62828;background:#ffebee}
+.why{display:none;background:#fff8e1;border-radius:12px;padding:10px 12px;line-height:1.55}.graded .why{display:block}
+.actions{position:sticky;bottom:12px;display:flex;gap:10px}.primary{flex:1;border:0;border-radius:16px;padding:16px;background:#7b1fa2;color:#fff;font-size:19px;font-weight:900;box-shadow:0 6px 18px #7b1fa255}
+.secondary{border:2px solid #7b1fa2;border-radius:16px;padding:14px;background:#fff;color:#7b1fa2;font-weight:900}
+#score{font-size:24px;font-weight:900;color:#6a1b9a}.review{display:none}.review.show{display:block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box{border:2px solid #f3e5f5;border-radius:16px;padding:14px;line-height:1.65}.box h3{margin:0 0 6px;color:#6a1b9a}.box ul{margin:6px 0;padding-left:20px}
+.small{color:#666;font-size:14px;line-height:1.6}@media(max-width:620px){.choices,.grid{grid-template-columns:1fr}.hero h1{font-size:25px}}
+@media print{body{padding:0;background:#fff}.hero,.tabs,.actions,#examCard{display:none!important}.review{display:block!important;box-shadow:none;margin:0}.card{padding:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <h1>🎓 Daisy 期末複習考</h1>
+    <p><b>CET：1月7日（四）</b>　單字 Weeks 10–17、文法、Dancing Around、The Big Swim</p>
+    <p><b>FET：1月8日（五）</b>　單字 Weeks 10–17、Phonics、Prairie、Arnold’s Apple Tree、Little Pip</p>
+    <p>4 份都是選擇題，每份 30 題：單字 10＋文法／Phonics 10＋閱讀 10。</p>
+  </section>
+  <div class="tabs" id="tabs"></div>
+
+  <section class="card review" id="reviewCard">
+    <h2>📌 一頁 Daisy 複習卡</h2>
+    <div class="grid">
+      <div class="box"><h3>CET 文法</h3><ul>
+        <li>不規則複數：child→children、foot→feet、tooth→teeth、person→people</li>
+        <li>專有名詞大寫：Hawaii、Mary Lake、Olivia</li>
+        <li>所有格：Daisy’s book；複數 girls’ books</li>
+        <li>現在式：He swims. / They swim.</li>
+        <li>過去式：go→went、eat→ate、swim→swam、take→took</li>
+        <li>未來式：will + 原形動詞</li></ul></div>
+      <div class="box"><h3>FET Phonics</h3><ul>
+        <li>r-controlled：ar car、or corn、oar board、ore more</li>
+        <li>Long a：ai rain、ay play、ea great</li>
+        <li>ie：pie、tie</li>
+        <li>Long e：ee tree、ea beach、ey key、y happy</li>
+        <li>Long o：o go、oa boat、ow snow</li></ul></div>
+      <div class="box"><h3>CET 閱讀</h3><ul>
+        <li><b>Dancing Around</b>：舞蹈連結文化與人群；jingle、hula、clogging、quinceañera。</li>
+        <li><b>The Big Swim</b>：Olivia 害怕但做決定、努力游到 raft，最後很驕傲。</li></ul></div>
+      <div class="box"><h3>FET 閱讀</h3><ul>
+        <li><b>Prairie</b>：看照片、caption、label、index、glossary 找資訊。</li>
+        <li><b>Arnold</b>：setting 隨季節改變；夏綠蘋果、秋金葉紅蘋果、Halloween 夜。</li>
+        <li><b>Little Pip</b>：Pip 從不確定，變成開心迎接弟弟 Sam。</li></ul></div>
+    </div>
+    <p class="small">考前提醒：先看題目問什麼，再回文章找證據；文法題先找時間字（yesterday / tomorrow / every day）。</p>
+    <button class="secondary" onclick="window.print()">🖨️ 列印這一頁</button>
+  </section>
+
+  <section class="card" id="examCard">
+    <div class="meta"><div><h2 id="examTitle" style="margin:0"></h2><div id="examSub" class="small"></div></div><div id="progress"></div></div>
+    <p id="score"></p>
+    <div id="questions"></div>
+  </section>
+  <div class="actions">
+    <button class="primary" id="submitBtn">交卷看分數</button>
+    <button class="secondary" id="redoBtn">重做</button>
+  </div>
+</div>
+<script>
+const Q=(s,q,c,a,w)=>({s,q,c,a,w});
+const EXAMS=[
+{id:"cet1",title:"第 1 份｜CET 模擬考 A",sub:"Dancing Around＋文法",questions:[
+Q("單字","Dance is part of a people's _____.",["culture","cereal","cottage","company"],0,"culture 是文化。"),
+Q("單字","A _____ dance has been done for a long time.",["nervous","traditional","entire","smooth"],1,"traditional 是傳統的。"),
+Q("單字","The dancer will _____ on stage.",["gather","honor","perform","stomp"],2,"perform 是表演。"),
+Q("單字","A powwow is a _____ of Native American peoples.",["legend","rhythm","necklace","gathering"],3,"gathering 是聚會。"),
+Q("單字","Dancers try to win a dance _____.",["competition","culture","history","movement"],0,"competition 是比賽。"),
+Q("單字","Her hula movements are slow and _____.",["famous","smooth","native","fancy"],1,"smooth 是流暢、平順的。"),
+Q("單字","People _____ and drum when she dances.",["train","tour","chant","begin"],2,"chant 是吟唱。"),
+Q("單字","An old story that people tell is a _____.",["heel","metal","cone","legend"],3,"legend 是傳說。"),
+Q("單字","Clog dancers make a _____ with their feet.",["rhythm","gathering","thanks","country"],0,"rhythm 是節奏。"),
+Q("單字","The Alvin Ailey dance company is very _____.",["alive","famous","smooth","present"],1,"famous 是有名的。"),
+Q("文法","Choose the correct plural: child → _____.",["childs","childes","children","childrens"],2,"child 的複數是不規則的 children。"),
+Q("文法","My two _____ hurt after dancing.",["foot","feet","foots","feets"],1,"foot 的複數是 feet。"),
+Q("文法","Which is a proper noun?",["dancer","island","Hawaii","music"],2,"Hawaii 是地名，專有名詞要大寫。"),
+Q("文法","This is the _____ dress.",["dancer","dancers","dancer's","dancer is"],2,"一個舞者的洋裝用 dancer's。"),
+Q("文法","She _____ every Saturday.",["dance","dances","dancing yesterday","will dances"],1,"She 後面現在式動詞加 s。"),
+Q("文法","They _____ to New York yesterday.",["go","goes","went","will go"],2,"yesterday 是過去，go→went。"),
+Q("文法","Tomorrow, we _____ a show.",["watch","watched","watches yesterday","will watch"],3,"tomorrow 用 will + 原形。"),
+Q("文法","Last night, Daisy _____ an apple.",["eat","ate","eats","will eats"],1,"eat 的過去式是 ate。"),
+Q("文法","These are the _____ shoes. (more than one girl)",["girl","girl's","girls'","girls"],2,"複數所有格把 ' 放在 s 後面。"),
+Q("文法","Which is a common noun?",["Texas","city","Olivia","Mary Lake"],1,"city 是一般名詞。"),
+Q("閱讀","What is the main idea of Dancing Around?",["Dance is only for jobs.","Dance brings people and cultures together.","All dances began in Texas.","Dancers must wear metal cones."],1,"文章介紹不同文化用舞蹈連結人群。"),
+Q("閱讀","Where did hip-hop begin?",["Hawaii","Texas","the United States","New York City only"],2,"Hip-hop 起源於美國。"),
+Q("閱讀","Why does a jingle dancer make noise?",["Metal cones on her dress move.","She drums with her hands.","Her shoes have taps.","People chant loudly."],0,"洋裝上的金屬錐會發出聲音。"),
+Q("閱讀","A powwow is _____.",["a flower necklace","a gathering of Native American peoples","a birthday party","a dance school"],1,"powwow 是原住民聚會。"),
+Q("閱讀","What does a hula dancer wear?",["clogs","a lei","a metal dress","a life jacket"],1,"lei 是花項鍊。"),
+Q("閱讀","Hula dancing helps keep _____ alive.",["history and legends","sugar cereal","winter snow","school books"],0,"Hula 保存夏威夷歷史與傳說。"),
+Q("閱讀","How do clog dancers make rhythm?",["They sing.","They stomp heels and toes.","They swim.","They shake apples."],1,"他們用腳跟和腳趾踩出節奏。"),
+Q("閱讀","Why do people go to New York dance schools?",["To train to become professional dancers","To learn to swim","To make apple pies","To see prairie dogs"],0,"他們接受訓練成為專業舞者。"),
+Q("閱讀","A quinceañera celebrates a girl's _____ birthday.",["7th","10th","15th","20th"],2,"quinceañera 是15歲生日派對。"),
+Q("閱讀","According to the book, people dance most of all to _____.",["win money","have fun","go to school","stay warm"],1,"最後說最重要的是為了開心。")
+]},
+{id:"fet1",title:"第 2 份｜FET 模擬考 A",sub:"Prairie＋Arnold’s Apple Tree＋Phonics",questions:[
+Q("單字","A _____ is a large, open grassland.",["prairie","burrow","branch","fort"],0,"prairie 是大草原。"),
+Q("單字","The place where an animal usually lives is its _____.",["grazer","habitat","colony","shade"],1,"habitat 是棲息地。"),
+Q("單字","Prairie dogs live in underground holes called _____.",["branches","colonies","burrows","habitats"],2,"burrows 是地洞。"),
+Q("單字","Groups of animals living in one place are _____.",["grazers","bison","holes","colonies"],3,"colonies 是群落。"),
+Q("單字","Bison and deer are _____ because they eat grasses.",["grazers","enemies","ferrets","owls"],0,"grazers 是吃草的動物。"),
+Q("單字","Another name for an American _____ is buffalo.",["badger","bison","deer","hawk"],1,"bison 也叫 buffalo。"),
+Q("單字","The tree gives Arnold _____ from the hot sun.",["honey","company","shelter","fort"],2,"shelter 是遮蔽、保護。"),
+Q("單字","Arnold shakes a _____ and apples fall.",["branch","burrow","colony","prairie"],0,"branch 是樹枝。"),
+Q("單字","Arnold _____ red apples in a basket.",["melts","gathers","hides","peeks"],1,"gather 是收集。"),
+Q("單字","In spring, the snow _____ away.",["shakes","rustles","melts","glows"],2,"melt 是融化。"),
+Q("Phonics","Which word has the same r-controlled sound as car?",["star","corn","more","board"],0,"car / star 都是 ar。"),
+Q("Phonics","Which word has or like corn?",["car","fork","board","more"],1,"corn / fork 都是 or。"),
+Q("Phonics","Which word uses oar?",["more","car","board","corn"],2,"board 裡有 oar。"),
+Q("Phonics","Which word uses ore?",["board","star","fork","more"],3,"more 裡有 ore。"),
+Q("Phonics","Which word has long a spelled ai?",["play","rain","great","pie"],1,"rain 的 ai 發 long a。"),
+Q("Phonics","Which word has long a spelled ay?",["rain","great","play","tree"],2,"play 的 ay 發 long a。"),
+Q("Phonics","Which word has long a spelled ea?",["great","beach","tree","boat"],0,"great 的 ea 發 long a。"),
+Q("Phonics","Which word has ie like pie?",["tree","tie","rain","snow"],1,"pie / tie 都有 ie。"),
+Q("Phonics","Which word has long e spelled ee?",["beach","key","tree","boat"],2,"tree 的 ee 發 long e。"),
+Q("Phonics","Which word has long o spelled oa?",["snow","go","tree","boat"],3,"boat 的 oa 發 long o。"),
+Q("閱讀","A Home on the Prairie is an informational text because it _____.",["tells facts about a habitat","has a talking penguin","is a poem","tells a made-up story"],0,"它提供草原棲息地的事實。"),
+Q("閱讀","What does the photo caption on page 272 tell?",["Prairie dogs eat apples.","Prairie dogs got their name from a barking noise.","Prairie dogs live in trees.","Prairie dogs are buffalo."],1,"caption 說名字來自吠叫聲。"),
+Q("閱讀","How are prairie dogs and burrowing owls alike?",["Both live in trees.","Both eat deer.","Both spend time in burrows.","Both are grazers."],2,"兩者都會待在地洞裡。"),
+Q("閱讀","What can an index help you do?",["Find page numbers for a topic","Cook apples","Hear a bark","Grow grass"],0,"index 幫你找主題頁碼。"),
+Q("閱讀","Why did the author include a glossary?",["To tell a story","To explain new words","To show a map","To ask questions"],1,"glossary 解釋新單字。"),
+Q("閱讀","On pages 312–313, Arnold watches _____.",["snow melt","small green apples grow bigger","red apples glow","leaves turn golden"],1,"小綠蘋果慢慢長大。"),
+Q("閱讀","What happens to the leaves in fall?",["They turn golden and drift down.","They become flowers.","They grow bigger and green.","They melt."],0,"秋天葉子變金黃並飄落。"),
+Q("閱讀","What does Arnold's family make with apples?",["Soup and bread","Pies and cider","Cake and juice boxes","Jam only"],1,"他們做蘋果派和蘋果酒／果汁 cider。"),
+Q("閱讀","On Halloween night, decorated apples _____.",["freeze","glow in moonlight","turn into leaves","fall into a basket"],1,"裝飾的蘋果在月光下發光。"),
+Q("閱讀","The setting changes from _____ to _____.",["winter to spring","summer to fall","night to morning only","school to beach"],1,"312–317頁從夏天走到秋天。")
+]},
+{id:"cet2",title:"第 3 份｜CET 模擬考 B",sub:"The Big Swim＋文法",questions:[
+Q("單字","Olivia eats sugar _____ at the cottage.",["cereal","culture","company","cottage"],0,"cereal 是穀片。"),
+Q("單字","Her parents _____ her to drink soda at the lake.",["beg","allow","gasp","cheer"],1,"allow 是允許。"),
+Q("單字","Nana's _____ family comes to the cottage.",["wonderful","general","entire","ready"],2,"entire 是全部的。"),
+Q("單字","The family stays in a _____ at Mary Lake.",["lesson","adult","sugar","cottage"],3,"cottage 是湖邊小屋。"),
+Q("單字","Olivia thinks the lake traditions are _____.",["wonderful","nervous","deep","scared"],0,"wonderful 是很棒的。"),
+Q("單字","Olivia is _____ to swim to the raft.",["proud","excited","entire","general"],1,"excited 是興奮的。"),
+Q("單字","She paced _____ up and down the beach.",["hard","almost","nervously","even though"],2,"nervously 是緊張地。"),
+Q("單字","Olivia made a _____ to swim.",["lesson","cottage","sunscreen","decision"],3,"decision 是決定。"),
+Q("單字","At the end, Olivia feels _____.",["proud","scared","nervous","deep"],0,"proud 是驕傲的。"),
+Q("單字","Mom tells Olivia to put on more _____.",["cereal","sunscreen","sugar","company"],1,"sunscreen 是防曬乳。"),
+Q("文法","Choose the correct plural: person → _____.",["persons only","peoples","people","persones"],2,"person 的常用複數是 people。"),
+Q("文法","Brush your _____ every day.",["tooth","teeth","tooths","teeths"],1,"tooth 的複數是 teeth。"),
+Q("文法","Which is a proper noun?",["lake","cottage","Mary Lake","family"],2,"Mary Lake 是專有地名。"),
+Q("文法","This is _____ life jacket.",["Olivia","Olivia's","Olivias","Olivia is"],1,"Olivia 的救生衣用 Olivia's。"),
+Q("文法","Olivia _____ to the raft.",["swim","swims","swimming yesterday","will swims"],1,"Olivia 是單數，現在式加 s。"),
+Q("文法","Yesterday, she _____ across the lake.",["swim","swims","swam","will swim"],2,"swim 的過去式是 swam。"),
+Q("文法","Tomorrow, Sam _____ again.",["swims yesterday","swam","will swim","swimming"],2,"tomorrow 用 will swim。"),
+Q("文法","Olivia _____ a deep breath.",["take","takes now yesterday","took","will took"],2,"take 的過去式是 took。"),
+Q("文法","The children _____ in the lake every day.",["swims","swim","swam yesterday only","will swims"],1,"children 是複數，用 swim。"),
+Q("文法","Which sentence is correct?",["Nana camera is ready.","Nana's camera is ready.","Nanas camera is ready.","Camera Nana's ready is."],1,"Nana 的相機用 Nana's。"),
+Q("閱讀","Where does Olivia's family go every summer?",["A farm","Mary Lake","Hawaii","New York City"],1,"他們去 Mary Lake 的小屋。"),
+Q("閱讀","Which is a family tradition?",["Eating sugar cereal","Going to school","Making apple pies","Dancing hula"],0,"在湖邊早上吃含糖穀片是傳統。"),
+Q("閱讀","Why couldn't Olivia swim to the raft last year?",["She had no life jacket.","Dad said she was not a strong enough swimmer.","The raft was gone.","Mom was sleeping."],1,"爸爸覺得她還游得不夠好。"),
+Q("閱讀","What must Olivia wear this year?",["A flower lei","Clogs","A life jacket","A fancy dress"],2,"她要穿救生衣。"),
+Q("閱讀","Who swims beside Olivia?",["Nana","Sam","Dad","Mom"],3,"媽媽在她旁邊游。"),
+Q("閱讀","How does Olivia feel in the cold water at first?",["Proud","Scared","Sleepy","Angry"],1,"她一開始害怕。"),
+Q("閱讀","What does Olivia do after she decides?",["Goes back to bed","Takes a deep breath and pushes away from the dock","Eats cereal","Calls Nana"],1,"她深呼吸並離開碼頭開始游。"),
+Q("閱讀","How does Olivia reach the raft?",["She walks on water.","She kicks hard and grabs it.","Sam pulls her.","A boat takes her."],1,"她用力踢水，最後抓住浮台。"),
+Q("閱讀","Why is Mom proud of Olivia?",["She ate cereal.","She did something even though it was scary.","She took photos.","She slept late."],1,"她害怕但仍完成想做的事。"),
+Q("閱讀","What is different when Olivia swims back?",["She never looks back.","She wears clogs.","She is scared of Mom.","She forgets sunscreen forever."],0,"回程她不再回頭，變得有信心。")
+]},
+{id:"fet2",title:"第 4 份｜FET 模擬考 B",sub:"Little Pip＋混合閱讀＋Phonics",questions:[
+Q("單字","The Egg is large, white, and _____.",["oval","quietly","cheerful","alone"],0,"oval 是橢圓形的。"),
+Q("單字","Penguins _____ when they walk with short steps.",["stare","waddle","decorate","imagine"],1,"waddle 是搖搖擺擺地走。"),
+Q("單字","Penguins _____ together to stay warm.",["wander","sigh","huddle","slide"],2,"huddle 是擠在一起。"),
+Q("單字","A group of penguins is a _____.",["chick","storm","race","flock"],3,"flock 是一群鳥。"),
+Q("單字","Little Pip _____ at the Egg.",["stares","melts","gathers","shakes"],0,"stare 是盯著看。"),
+Q("單字","A baby penguin is a _____.",["flock","chick","habitat","branch"],1,"chick 是幼鳥。"),
+Q("單字","A happy, bright person is _____.",["broken","alone","cheerful","quiet"],2,"cheerful 是開朗快樂的。"),
+Q("單字","Close your eyes and _____ a prairie.",["forget","peek","race","imagine"],3,"imagine 是想像。"),
+Q("單字","Arnold _____ the biggest apples for Halloween.",["decorates","waddles","huddles","stares"],0,"decorate 是裝飾。"),
+Q("單字","Please walk _____ in the library.",["cheerful","quietly","oval","exciting"],1,"quietly 是安靜地。"),
+Q("Phonics","Which word uses ore like more?",["shore","star","fork","board"],0,"more / shore 都有 ore。"),
+Q("Phonics","Which word has ar like car?",["corn","star","more","board"],1,"car / star 都是 ar。"),
+Q("Phonics","Which word has or like corn?",["car","board","fork","more"],2,"corn / fork 都是 or。"),
+Q("Phonics","Which word has long a spelled ai?",["play","great","pie","train"],3,"train 的 ai 發 long a。"),
+Q("Phonics","Which word has long a spelled ay?",["day","rain","great","tree"],0,"day 的 ay 發 long a。"),
+Q("Phonics","Which word has ie like pie?",["tree","tie","rain","boat"],1,"pie / tie 都有 ie。"),
+Q("Phonics","Which word has long e spelled ee?",["beach","key","sheep","boat"],2,"sheep 的 ee 發 long e。"),
+Q("Phonics","Which word has long e spelled ea?",["great","beach","tree","snow"],1,"beach 的 ea 發 long e。"),
+Q("Phonics","Which word has long e spelled ey?",["key","beach","tree","boat"],0,"key 的 ey 發 long e。"),
+Q("Phonics","Which word has long o spelled ow?",["boat","go","snow","tree"],2,"snow 的 ow 發 long o。"),
+Q("閱讀","Why might Pip not like the Egg at first?",["It is too loud.","It takes her sleeping place.","It eats her fish.","It is a prairie dog."],1,"蛋佔了她睡覺的位置。"),
+Q("閱讀","At first, Pip feels _____ about the Egg.",["sure and proud","not sure","angry at Sam","ready to dance"],1,"她一開始不確定。"),
+Q("閱讀","How does Pip feel when Mama leaves?",["Sad","Proud","Excited to dance","Sleepy only"],0,"媽媽離開時她流淚、難過。"),
+Q("閱讀","What hatches from the Egg?",["A sister named Pippa","A brother chick","A prairie dog","An owl"],1,"孵出的是弟弟小企鵝。"),
+Q("閱讀","What name does Pip give her brother?",["Arnold","Sam","Merry","Papa"],1,"她叫弟弟 Sam。"),
+Q("閱讀","How does Pip change by the end?",["She leaves her family.","She welcomes Sam and feels happy.","She becomes a prairie dog.","She stops smiling."],1,"她開心迎接弟弟。"),
+Q("閱讀","Prairie dog burrows connect to form _____.",["colonies","branches","flocks","tree houses"],0,"地洞連成群落。"),
+Q("閱讀","Which text feature explains words like burrows and colonies?",["Index only","Glossary","Photo","Title"],1,"glossary 解釋生字。"),
+Q("閱讀","In fall, Arnold's apples are _____.",["small and green","big, red, and tasty","frozen","flowers"],1,"秋天蘋果大、紅又好吃。"),
+Q("閱讀","Which sentence best describes Arnold's setting?",["It is always winter.","It changes with the seasons around his apple tree.","It is under the sea.","It is in a city school."],1,"場景隨蘋果樹四季改變。")
+]}
+];
+let cur=0,answers=[],graded=false;
+const tabs=document.getElementById('tabs'),qs=document.getElementById('questions');
+function renderTabs(){
+ tabs.innerHTML=EXAMS.map((e,i)=>`<button class="tab ${i===cur?'active':''}" onclick="pick(${i})">${e.title.split('｜')[0]}<br><small>${e.title.split('｜')[1]}</small></button>`).join('')
+ +`<button class="tab" onclick="toggleReview()">📌 一頁複習卡</button>`;
+}
+function pick(i){cur=i;answers=Array(EXAMS[i].questions.length).fill(null);graded=false;document.getElementById('reviewCard').classList.remove('show');render();}
+function toggleReview(){document.getElementById('reviewCard').classList.toggle('show');window.scrollTo({top:document.getElementById('reviewCard').offsetTop-70,behavior:'smooth'});}
+function choose(qi,ci){if(graded)return;answers[qi]=ci;render(false);}
+function render(scroll=true){
+ renderTabs();const e=EXAMS[cur];
+ document.getElementById('examTitle').textContent=e.title;
+ document.getElementById('examSub').textContent=e.sub+'｜全部選擇題';
+ const done=answers.filter(x=>x!==null).length;
+ document.getElementById('progress').textContent=`已答 ${done} / ${e.questions.length}`;
+ document.getElementById('score').textContent=graded?document.getElementById('score').textContent:'';
+ qs.className=graded?'graded':'';
+ qs.innerHTML=e.questions.map((q,qi)=>`<div class="q"><span class="sec">${q.s}</span>
+ <div class="qtext">${qi+1}. ${q.q}</div><div class="choices">
+ ${q.c.map((c,ci)=>`<button class="choice ${answers[qi]===ci?'sel':''} ${graded&&ci===q.a?'right':''} ${graded&&answers[qi]===ci&&ci!==q.a?'wrong':''}" onclick="choose(${qi},${ci})">${'ABCD'[ci]}. ${c}</button>`).join('')}
+ </div><p class="why">${answers[qi]===q.a?'✅ 答對！':'❌ 正確答案是 '+'ABCD'[q.a]+'。'} ${q.w}</p></div>`).join('');
+ if(scroll)window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('submitBtn').onclick=()=>{
+ const e=EXAMS[cur],done=answers.filter(x=>x!==null).length;
+ if(done<e.questions.length && !confirm(`還有 ${e.questions.length-done} 題沒答，確定交卷嗎？`))return;
+ graded=true;const score=answers.reduce((n,x,i)=>n+(x===e.questions[i].a?1:0),0);
+ document.getElementById('score').textContent=`🏆 ${score} / ${e.questions.length} 分（${Math.round(score/e.questions.length*100)}%）`;
+ try{const k='daisy_final_review_best_'+e.id;const old=+localStorage.getItem(k)||0;if(score>old)localStorage.setItem(k,score);}catch(_){}
+ render(false);window.scrollTo({top:document.getElementById('examCard').offsetTop-70,behavior:'smooth'});
+};
+document.getElementById('redoBtn').onclick=()=>pick(cur);
+pick(0);
+</script>
+<script src="./version.js"></script>
+<script src="./menu.js"></script>
+</body>
+</html>
